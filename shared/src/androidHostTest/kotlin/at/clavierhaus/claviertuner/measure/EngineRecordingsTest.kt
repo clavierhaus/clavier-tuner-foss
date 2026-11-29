@@ -101,10 +101,10 @@ class EngineRecordingsTest {
         assertTrue(ms.size >= files.size - 2, "measured ${ms.size} of ${files.size}")
 
         // a sampling as a tuner might make it: every fourth semitone from the lowest key to C7
-        // and the lowest plain string, then the curve
+        // and the lowest plain string, and since 29 Nov 2026 the keys of the set, then the curve
         val s = TuningSession(a4, settings)
         ms[69]?.let { s.record(it) }
-        for (m in ((settings.lowestKeyMidi..96 step 4) + settings.lowestUnwoundMidi).filter { it != 69 }) ms[m]?.let { s.record(it) }
+        for (m in ((settings.lowestKeyMidi..96 step 4) + settings.lowestUnwoundMidi + s.required).distinct().filter { it != 69 }) ms[m]?.let { s.record(it) }
         assertTrue(s.samplingReady)
         s.finishSampling()
         val c = s.curve

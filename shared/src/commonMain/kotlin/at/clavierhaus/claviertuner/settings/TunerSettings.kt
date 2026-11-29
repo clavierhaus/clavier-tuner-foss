@@ -161,11 +161,10 @@ data class TunerSettings(
      * The order of working: on, the temperament octave is walked first and
      * each of its notes asks for Done (leaving one does not register it);
      * off, leaving any note registers it. A preference of the route only —
-     * what a tuning samples before it starts is the same either way, at
-     * least [MIN_SAMPLES] strings where the tuner sees fit (the prescribed
-     * set of 25 Sept left with it on 4 Oct 2026, Peter's word: one sampling
-     * law in both editions). The preference stays — Peter's word, 4 Oct 2026,
-     * 14:34. Off by default: the professional's way.
+     * what a tuning samples before it starts is the same either way, the keys
+     * of [SAMPLE_SET] (one sampling law in both editions, Peter's word of
+     * 4 Oct 2026; a set again since 29 Nov 2026). The preference stays —
+     * Peter's word, 4 Oct 2026, 14:34. Off by default: the professional's way.
      */
     val temperamentFirst: Boolean = false,
     // STRETCH — three octave types, no borders (29 Oct 2026): the middle's is beatless at the temperament octave's
@@ -400,14 +399,17 @@ data class TunerSettings(
         /** One signed width, the same in every region: as far narrower than beatless as it may go wider. */
         const val MIN_WIDTH_CENTS = -MAX_WIDTH_CENTS
         /**
-         * The one sampling law (docs/ENGINE.md §1): sampling, where the tuner
-         * sees fit, may end once this many strings besides A4 are in. No note
-         * is prescribed — the set of 25 Sept (A3–A4 with C1 G2 C3 and G5 C6
-         * A6) left the engine on 4 Oct 2026.
+         * The one sampling law (docs/ENGINE.md §1), since 29 Nov 2026 a set of keys, every one of them sampled, each
+         * string alone with the mutes in (Peter: "When we have a defined set of ... strings, then we have a solid ground
+         * for a real variety ... these keys get a red marker until the key with mutes is struck and this is where it
+         * turns green"): C1, C2 and C3, the wound bass and where it ends, which give the bass's octave suggestion its two
+         * octaves (OctaveSuggestion); A3, the temperament octave's foot, A4 being set first; C4 and C5, the middle; C6 and
+         * G6, the treble up to [SAMPLE_HIGHEST_MIDI]. Other keys may be sampled besides and add to the curve. On the 1886
+         * Steinway B's strings alone, three to seven bass keys predict the bass's other strings alike (CURVE.md of the
+         * private repositories, 29 Nov 2026). Before: any eight strings besides A4 (MIN_SAMPLES; six until 30 Oct 2026),
+         * from 16 Nov with one in the lowest octave and one in the top, the key to strike next offered and never asked.
          */
-        // eight since 30 Oct 2026 (Peter: "not relevant for a concert grand, but for a spinet or smaller upright it
-        // is"), six before
-        const val MIN_SAMPLES = 8
+        val SAMPLE_SET: List<Int> = listOf(24, 36, 48, 57, 60, 72, 84, 91)
 
         /**
          * The highest key sampling takes: G6 (Peter, 26 Oct 2026, 21:28). Above it a string's B does not

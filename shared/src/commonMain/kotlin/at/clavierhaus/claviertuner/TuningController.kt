@@ -579,15 +579,17 @@ class TuningController(
         val sampling: Boolean = false,
         /** Whether an earlier step can still be gone back to ([TuningSession.canStepBack]). */
         val canStepBack: Boolean = false,
-        /** Sampling: how many strings besides A4 are in, how many the sampling needs, and whether Done may end it. */
+        /**
+         * Sampling: how many strings besides A4 are in, how many keys the sampling takes and how many of them are in, and
+         * whether Done may end it (TuningSession.required, 29 Nov 2026).
+         */
         val samplesIn: Int = 0,
         val samplesNeeded: Int = 0,
+        val requiredIn: Int = 0,
         val samplingReady: Boolean = false,
-        /** Sampling: the keys Done still waits for, one from each range, null once one is sampled (TuningSession.spreadLow). */
-        val spreadLow: IntRange? = null,
-        val spreadHigh: IntRange? = null,
-        /** Sampling: the one key offered next (TuningSession.suggestedNext), null when none. */
-        val suggested: Int? = null,
+        /** Sampling: the keys the sampling takes, and those of them not sampled yet, red until each is in. */
+        val required: List<Int> = emptyList(),
+        val missing: List<Int> = emptyList(),
         /** Sampling: the key caught from the last strike, and whether Accept has kept it. */
         val caught: Int? = null,
         val caughtAccepted: Boolean = false,
@@ -953,10 +955,10 @@ class TuningController(
             canStepBack = s.canStepBack,
             samplesIn = s.samplesIn,
             samplesNeeded = s.samplesNeeded,
+            requiredIn = s.requiredIn,
             samplingReady = s.samplingReady,
-            spreadLow = s.spreadLow.takeUnless { s.reachesLow },
-            spreadHigh = s.spreadHigh.takeUnless { s.reachesHigh },
-            suggested = s.suggestedNext(),
+            required = s.required,
+            missing = s.missing,
             caught = caught?.midi,
             caughtAccepted = caught?.accepted == true,
             caughtMeasured = caught?.state ?: Measured.MEASURING,
@@ -1376,10 +1378,10 @@ class TuningController(
             deviations = deviationsOf(s),
             samplesIn = s.samplesIn,
             samplesNeeded = s.samplesNeeded,
+            requiredIn = s.requiredIn,
             samplingReady = s.samplingReady,
-            spreadLow = s.spreadLow.takeUnless { s.reachesLow },
-            spreadHigh = s.spreadHigh.takeUnless { s.reachesHigh },
-            suggested = s.suggestedNext(),
+            required = s.required,
+            missing = s.missing,
             caughtAccepted = caught?.accepted == true,
             caughtMeasured = caught?.state ?: Measured.MEASURING,
             sampled = s.measurements.keys.filter { it != TuningSession.MIDI_A4 }.toSet(),

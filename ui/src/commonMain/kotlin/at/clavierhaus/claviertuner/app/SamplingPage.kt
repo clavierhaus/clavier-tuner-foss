@@ -353,8 +353,9 @@ internal fun SamplingPage(
                             // one key offered, never an order (Peter, 18 Nov 2026: "without making him feel he's on a
                             // leash"): C1 and a key of G#5-G6 first, Done waiting for them, then the widest gap; the
                             // keyboard outlines where the curve is still blind and dots the key offered
-                            val next = view.suggested
-                            val ends = view.spreadLow != null || view.spreadHigh != null
+                            // since 29 Nov 2026 the keys the sampling still needs (TuningSession.missing), the lowest named
+                            val next = view.missing.firstOrNull()
+                            val ends = next != null
                             if (next != null && (view.caught == null || view.caughtAccepted)) {
                                 TextBlock(listOf(t(K.sampling_next, noteName(next))), Modifier.fillMaxWidth(), size = 14.sp,
                                     color = if (ends) Color(Brand.ORANGE) else muted)
@@ -381,8 +382,7 @@ internal fun SamplingPage(
             caught = view?.caught,
             referenceSet = true,
             temperament = low..high,
-            wanted = listOfNotNull(view?.spreadLow, view?.spreadHigh),
-            suggested = view?.suggested,
+            missing = view?.missing.orEmpty(),
             modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().height(keyboardH),
         )
     }
