@@ -209,16 +209,18 @@ class TuningSessionTest {
     fun aSampleTakenBackLeavesTheSamplingAndA4StaysTheReference() {
         val s = TuningSession(a4, pro)
         s.record(measuredString(69, a4, 8e-4))
-        for (m in listOf(24, 33, 40, 45, 52, 64, 76, 93)) s.record(measuredString(m, et(m), 1e-4 * 2.0.pow((m - 40) / 12.0)))
+        for (m in TunerSettings.SAMPLE_SET + 33) s.record(measuredString(m, et(m), 1e-4 * 2.0.pow((m - 40) / 12.0)))
         assertTrue(s.samplingReady)
-        assertTrue(s.forget(33), "a sampled string is taken back")
-        assertFalse(33 in s.measurements); assertEquals(7, s.samplesIn); assertFalse(s.samplingReady, "seven again: Done waits")
-        assertFalse(s.forget(33), "nothing left to take back")
+        assertTrue(s.forget(33), "a key besides the set is taken back")
+        assertFalse(33 in s.measurements); assertTrue(s.samplingReady, "the set is still in")
+        assertTrue(s.forget(36), "a key of the set is taken back")
+        assertFalse(s.samplingReady, "C2 out again: Done waits"); assertEquals(listOf(36), s.missing)
+        assertFalse(s.forget(36), "nothing left to take back")
         assertFalse(s.forget(69), "A4 is the reference, not a sample")
-        s.record(measuredString(33, et(33), 8e-5))
+        s.record(measuredString(36, et(36), 1e-4 * 2.0.pow(-4 / 12.0)))
         assertTrue(s.samplingReady, "struck anew, it counts again")
         s.finishSampling()
-        assertFalse(s.forget(52), "the tuning has begun: nothing is taken back")
+        assertFalse(s.forget(48), "the tuning has begun: nothing is taken back")
     }
 
     /**
@@ -276,24 +278,46 @@ class TuningSessionTest {
 
     @Test
     fun aNewSessionSamplesThenTunes() {
-        // one sampling law (4 Oct 2026): any eight strings besides A4 (six until 30 Oct), where the tuner sees fit —
-        // the same whether he then walks the temperament octave first or not
+        // one sampling law (4 Oct 2026), a set of keys since 29 Nov 2026 (C1 C2 C3 A3 C4 C5 C6 G6): every one of them in,
+        // whether the tuner then walks the temperament octave first or not
         for (way in listOf(foss, pro)) {
             val s = TuningSession(a4, way)
             assertTrue(s.sampling)
-            assertEquals(TunerSettings.MIN_SAMPLES, s.samplesNeeded, "no set is prescribed, temperamentFirst=${way.temperamentFirst}")
+            assertEquals(TunerSettings.SAMPLE_SET, s.required, "the set, temperamentFirst=${way.temperamentFirst}")
+            assertEquals(8, s.samplesNeeded)
             s.record(measuredString(69, a4, 8e-4))
             assertFalse(s.samplingReady)
-            // none of these is in the temperament octave; none was in the set of 25 Sept but C1 and A6
-            for (m in listOf(24, 33, 40, 45, 52, 64, 76)) s.record(measuredString(m, et(m), 1e-4 * 2.0.pow((m - 40) / 12.0)))
-            assertFalse(s.samplingReady, "seven in, eight needed"); assertEquals(7, s.samplesIn)
-            s.record(measuredString(93, et(93), 3e-3))
-            assertTrue(s.samplingReady, "eight strings, wherever they stand, end the sampling")
+            for (m in TunerSettings.SAMPLE_SET.dropLast(1)) s.record(measuredString(m, et(m), 1e-4 * 2.0.pow((m - 40) / 12.0)))
+            assertFalse(s.samplingReady, "seven of the eight in"); assertEquals(7, s.requiredIn); assertEquals(listOf(91), s.missing)
+            s.record(measuredString(91, et(91), 3e-3))
+            assertTrue(s.samplingReady, "the eight keys of the set end the sampling")
             s.finishSampling()
             assertFalse(s.sampling)
             assertTrue(s.curve.ready)
             assertEquals(68, s.current, "the tuning begins at A4's neighbour")
         }
+    }
+
+    @Test
+    fun eightStringsAnywhereNoLongerEndTheSampling() {
+        // until 29 Nov 2026 these eight ended it (any eight, one in the lowest octave and one in the top); none of them is
+        // C2, so the bass held no two keys an octave apart for its octave suggestion
+        val s = TuningSession(a4, pro)
+        s.record(measuredString(69, a4, 8e-4))
+        for (m in listOf(24, 33, 40, 45, 52, 64, 76, 88)) s.record(measuredString(m, et(m), 1e-4 * 2.0.pow((m - 40) / 12.0)))
+        assertEquals(8, s.samplesIn)
+        assertFalse(s.samplingReady, "eight strings, but not the set")
+        assertEquals(listOf(36, 48, 57, 60, 72, 84, 91), s.missing)
+    }
+
+    @Test
+    fun aRangeBelowC1sOctaveAsksForItsLowestC() {
+        // Pro's C0 (the Imperial): C1 is not in the lowest octave, so the sampling asks for C0 besides the set
+        val s = TuningSession(a4, pro.copy(lowestKeyMidi = 12))
+        assertEquals(listOf(12) + TunerSettings.SAMPLE_SET, s.required)
+        // from A0 and from F0 C1 stands in the lowest octave: the set alone
+        assertEquals(TunerSettings.SAMPLE_SET, TuningSession(a4, pro.copy(lowestKeyMidi = 21)).required)
+        assertEquals(TunerSettings.SAMPLE_SET, TuningSession(a4, pro).required)
     }
 
     /**

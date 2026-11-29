@@ -139,10 +139,9 @@ class TuningSession(a4Hz: Double, settings: TunerSettings = TunerSettings(), sam
 
     /**
      * True while the strings are being sampled (docs/ENGINE.md §1): the
-     * tuner strikes whatever key he chooses, the key is caught and Accept
-     * keeps it; Done ends the sampling once [samplingReady] — any
-     * [TunerSettings.MIN_SAMPLES] strings besides A4, in both editions. No
-     * note is prescribed (the set of 25 Sept left on 4 Oct 2026).
+     * tuner strikes a key, the key is caught and Accept keeps it; Done ends
+     * the sampling once [samplingReady] — every key of [required] in, in both
+     * editions (29 Nov 2026; any eight strings from 4 Oct to then).
      */
     var sampling: Boolean = sampling
         private set
@@ -150,45 +149,40 @@ class TuningSession(a4Hz: Double, settings: TunerSettings = TunerSettings(), sam
     /** How many strings besides A4 have been sampled. */
     val samplesIn: Int get() = measured.keys.count { it != MIDI_A4 }
 
-    /** How many a sampling needs: the minimum, the same for every tuner. */
-    val samplesNeeded: Int get() = TunerSettings.MIN_SAMPLES
-
     /**
-     * The keys the sampling must reach (16 Nov 2026; Peter: "a simple instruction that refuses Done when the samples are
-     * not spread enough"): one in the lowest octave of the range, one in the top octave the sampling takes. Measured on
-     * the 225's every key A0-G6 (Pro research/curve_spread_rule_20261116.py, 1500 random samplings of eight keys and A4):
-     * with no rule, the worst sampling put partial 6 of a key not sampled 349 c off (p90 of its keys), the curve's falling
-     * bass part carried down from the middle alone; a wound key near the break (E2, F2) did not stop it (236 c); a key in
-     * the lowest octave and one in the top octave left 18 c in the worst sampling and 8.5 c in 95 of 100.
+     * The lowest octave of the range. The sampling reaches into it (16 Nov 2026; measured on the 225's every key A0-G6,
+     * Pro research/curve_spread_rule_20261116.py, 1500 random samplings of eight keys and A4: with no key there and none
+     * in the top octave, the worst sampling put partial 6 of a key not sampled 349 c off, p90 of its keys; with one in
+     * each, 18 c in the worst and 8.5 c in 95 of 100). C1 is in it on a range from A0 or F0; on a range from C0 its own
+     * C is asked for besides ([required]).
      */
     val spreadLow: IntRange get() = lowMidi..(lowMidi + 11)
-    val spreadHigh: IntRange get() = (TunerSettings.SAMPLE_HIGHEST_MIDI - 11)..TunerSettings.SAMPLE_HIGHEST_MIDI
-
-    /** Whether a key of [spreadLow] is sampled. */
-    val reachesLow: Boolean get() = measured.keys.any { it <= spreadLow.last }
-    /** Whether a key of [spreadHigh] or above is sampled. */
-    val reachesHigh: Boolean get() = measured.keys.any { it >= spreadHigh.first }
 
     /**
-     * The one key the sampling would gain most from next, offered, never required (18 Nov 2026; Peter: "get the best
-     * necessary samples without making him feel he's on a leash"): C1 while the lowest octave has none (the octave's
-     * lowest key where the range holds no C1), C6 while G#5-G6 has none, then the middle of the widest stretch of keys
-     * with no sample between the range's lowest key and G6, A4 counting as sampled. Null outside the sampling and from
-     * the fifteenth sample on, the top of the advice's 10 to 15.
+     * The keys this sampling takes, every one: [TunerSettings.SAMPLE_SET] within the range, and the C of the lowest
+     * octave where C1 is not in it (Pro's C0). Each string alone, the mutes in; other keys may be sampled besides.
      */
-    fun suggestedNext(): Int? {
-        if (!sampling || samplesIn >= SUGGEST_UNTIL) return null
-        if (!reachesLow) return if (C1 in spreadLow) C1 else spreadLow.first
-        if (!reachesHigh) return if (C6 in spreadHigh) C6 else spreadHigh.first
-        val top = TunerSettings.SAMPLE_HIGHEST_MIDI
-        val ks = (measured.keys + MIDI_A4).filter { it in lowMidi..top }.sorted()
-        val edges = listOf(lowMidi - 1) + ks + listOf(top + 1)
-        val (a, b) = edges.zipWithNext().maxByOrNull { (x, y) -> y - x } ?: return null
-        return if (b - a < 2) null else (a + b) / 2
+    val required: List<Int> get() {
+        val lowC = spreadLow.firstOrNull { it % 12 == 0 }
+        return (listOfNotNull(lowC) + TunerSettings.SAMPLE_SET)
+            .filter { it in lowMidi..TunerSettings.SAMPLE_HIGHEST_MIDI }.distinct().sorted()
     }
 
-    /** True once the sampling may end: the minimum is in, and it reaches the lowest octave and the top one. */
-    val samplingReady: Boolean get() = samplesIn >= TunerSettings.MIN_SAMPLES && reachesLow && reachesHigh
+    /** The keys of [required] not sampled yet: red on the keyboard until each is in. */
+    val missing: List<Int> get() = required.filter { it !in measured }
+
+    /** How many keys a sampling takes: [required]'s. */
+    val samplesNeeded: Int get() = required.size
+
+    /** How many of [required] are in. */
+    val requiredIn: Int get() = required.count { it in measured }
+
+    /**
+     * True once the sampling may end: every key of [required] is in. Until 29 Nov 2026 any eight strings besides A4,
+     * one in the lowest octave and one in the top, with the key to strike next offered (suggestedNext, 18 Nov 2026);
+     * a tuner who took the offers and pressed Done at eight had no two bass keys an octave apart, so no octave suggestion.
+     */
+    val samplingReady: Boolean get() = missing.isEmpty()
 
     /**
      * Ends the sampling (Done): the inharmonicity sampled so far becomes the basis of every
@@ -510,10 +504,6 @@ class TuningSession(a4Hz: Double, settings: TunerSettings = TunerSettings(), sam
     fun isMeasured(midi: Int = current): Boolean = measured.containsKey(midi)
 
     companion object {
-        private const val C1 = 24
-        private const val C6 = 84
-        /** The suggestion stops at the top of the advice's 10 to 15 samples (suggestedNext). */
-        const val SUGGEST_UNTIL = 15
         const val MIDI_A4 = 69
         /** Top of the range. */
         const val MIDI_C8 = 108

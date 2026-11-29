@@ -7,6 +7,16 @@ reconstructed from the commit history that day.
 
 ## Unreleased
 
+### 2026-11-29
+- **The sampling takes the same eight keys on every piano:** C1, C2, C3, A3,
+  C4, C5, C6 and G6, each a single string with the others of the key muted.
+  They stand red on the keyboard until sampled, then green; the box on the
+  left lists the ones still to sample and says single strings, never all
+  strings of a key. Done waits for all eight; other keys may be added. Until
+  now any eight keys ended the sampling, and a tuner who took the keys
+  offered had no two bass keys an octave apart, so no octave suggestion for
+  the bass. Help's sampling lines say it.
+
 ### 2026-11-25
 - **The edge of the tuning screen: room for what it says.** "complete" left
   it (the keyboard, all green, says so); its room went to the octaves, which

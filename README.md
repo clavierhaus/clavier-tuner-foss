@@ -26,15 +26,15 @@ Made by [clavierhaus.at](https://clavierhaus.at), a recording studio in Vienna w
 
 ## Quickstart
 
-Clavier Tuner is a free, open-source tuning app for piano tuners. A short sampling of 8–15 notes measures your
+Clavier Tuner is a free, open-source tuning app for piano tuners. A short sampling of eight notes measures your
 piano's own strings, and from that measurement the app computes a stretched tuning for exactly this instrument.
 No account, no tracking: nothing is recorded or sent.
 
 **Getting started:** tap New Tuning. Mute A4 to one string, choose its pitch, tune the string until the strobe
-stands still, then Done. Then sample: strike single strings with the others muted, any keys up to G6, in any order.
-Let each string ring until it says measured, then tap Accept. Eight keys are the minimum, C1 and one from G#5
-to G6 among them; 10 to 15 spread from the
-low bass to G6 give the best accuracy. Before your first tuning, look at the octave types under Settings › Stretch.
+stands still, then Done. Then sample the eight keys marked red on the keyboard, C1, C2, C3, A3, C4, C5, C6 and G6,
+in any order, each as a single string with the others of the key muted. Let each string ring until it says measured,
+then tap Accept; the key turns green. Done when all eight are green. Before your first tuning, look at the octave
+types under Settings › Stretch.
 
 **Tuning:** the screen follows the key you strike and shows its target. The temperament comes first. When the
 strobe stands still within your tolerance the note is kept; there is nothing to tap. For each new piano, start a
@@ -48,9 +48,9 @@ New Tuning; Continue is only for the piano you sampled. Settings › Help has th
   stands still, then Done. The same page sets the temperament: where it
   starts (C3 to A3, A3 by default) and where it ends (A4 to C5, A4 by
   default).
-- **Measures first.** Strike single strings, mutes in, any keys up to G6 in
-  any order: eight are the minimum, C1 and one from G#5 to G6 among
-  them, and 10 to 15 spread up to G6 give the best result.
+- **Measures first.** The same eight keys on every piano, C1, C2, C3, A3,
+  C4, C5, C6 and G6, in any order, each a single string with the mutes in;
+  more keys may be added.
   From those strings the app measures the inharmonicity of the piano and
   computes where every note belongs before you tune the first one. The
   stretch comes from this instrument, not from a table. Each key says
@@ -58,8 +58,8 @@ New Tuning; Continue is only for the piano you sampled. Settings › Help has th
   "measured"; the key kept stands green on the keyboard. Above G6 a string's
   inharmonicity does not repeat from strike to strike, so the sampling stops
   there; the tuning does not.
-- **Suggests the bass's octave type from your sampling.** Sample two bass
-  keys an octave apart, A1 and A2 say, and the window behind the tuning line
+- **Suggests the bass's octave type from your sampling.** C1, C2 and C3
+  give it two octaves of the bass, and the window behind the tuning line
   says which octave type they suggest, and why. One tap uses it; the choice
   stays yours.
 - **Follows the key.** Strike a note and the screen is on it — the key is

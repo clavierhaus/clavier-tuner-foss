@@ -137,7 +137,7 @@ fun StartScreen(
                 open = if (open == "temperament") null else "temperament"
             }
             EdgeItem(t(K.edge_octaves), octaveLine(cfg), open == "stretch", Modifier.weight(1.6f)) { open = if (open == "stretch") null else "stretch" }
-            if (v != null) EdgeItem(t(K.sampling_sampledLabel), t(K.sampling_atLeast, v.samplesIn, v.samplesNeeded), false, Modifier.weight(1.2f)) { open = null }
+            if (v != null) EdgeItem(t(K.sampling_sampledLabel), t(K.sampling_ofSet, v.requiredIn, v.samplesNeeded), false, Modifier.weight(1.2f)) { open = null }
             if (onPianoIndex != null) EdgeItem(t(K.edge_piano), piano ?: t(K.edge_noPiano), open == "piano", Modifier.weight(1.6f)) {
                 open = if (pianoFields == null) { onPianoIndex(); null } else if (open == "piano") null else "piano"
             }
@@ -159,7 +159,7 @@ fun StartScreen(
                     else SamplingWork(controller, v)
                 }
                 Spacer(Modifier.height(6.dp))
-                // the keyboard leads: the key offered next dotted (A4 itself before the session), sampled keys green
+                // the keyboard leads: the keys the sampling still needs red (A4 itself before the session), sampled keys green
                 SamplingKeyboard(
                     lowestMidi = cfg.lowestKeyMidi,
                     sampled = v?.let { it.sampled + (it.measured - TuningSession.MIDI_A4) }.orEmpty(),
@@ -167,8 +167,7 @@ fun StartScreen(
                     caught = v?.caught,
                     referenceSet = v != null,
                     temperament = low..high,
-                    wanted = listOfNotNull(v?.spreadLow, v?.spreadHigh),
-                    suggested = if (v == null) TuningSession.MIDI_A4 else v.suggested,
+                    missing = if (v == null) listOf(TuningSession.MIDI_A4) else v.missing,
                     modifier = Modifier.fillMaxWidth().height(keyboardH),
                 )
             }
@@ -270,20 +269,24 @@ private fun A4Work(
     }
 }
 
-/** The sampling: the key offered next, large, with one line; the key caught with Cancel and Accept; Done. No strobe (24 Oct 2026). */
+/**
+ * The sampling: the keys still to sample, red, and that each is a single string; the key caught with Cancel and Accept;
+ * Done. No strobe (24 Oct 2026).
+ */
 @Composable
 private fun SamplingWork(controller: TuningController, v: TuningController.TuningView) {
     Row(Modifier.fillMaxSize()) {
-        // left: where to go next, the keyboard's dot named
-        Column(Modifier.weight(0.5f).fillMaxHeight().padding(end = 16.dp)) {
-            val next = v.suggested
-            val ends = v.spreadLow != null || v.spreadHigh != null
-            if (next != null) {
-                Text(t(K.start_next), color = Muted, fontFamily = DejaVuSerif, fontSize = 13.sp, softWrap = false)
-                FitText(noteName(next), 48.sp, Modifier.fillMaxWidth(), color = if (ends) Orange else White, minSize = 20.sp)
-            } else Spacer(Modifier.height(8.dp))
+        // left: the keys the sampling still needs, red as on the keyboard (29 Nov 2026), and the one rule of every strike:
+        // a single string, the others muted (Peter, 29 Nov 2026: "make it clear in the left handed box, that we need
+        // single strings")
+        Column(Modifier.weight(0.5f).fillMaxHeight().padding(end = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(t(K.start_toSample), color = Muted, fontFamily = DejaVuSerif, fontSize = 13.sp, softWrap = false)
+            if (v.missing.isNotEmpty()) FitText(v.missing.joinToString("  ") { noteName(it) }, 32.sp, Modifier.fillMaxWidth(),
+                color = Color(Brand.ALERT_RED), minSize = 14.sp)
+            else FitText(t(K.sampling_allIn), 20.sp, Modifier.fillMaxWidth(), color = Color(Brand.GO_GREEN), minSize = 12.sp)
+            TextBlock(listOf(t(K.sampling_single)), Modifier.fillMaxWidth().weight(1f), size = 17.sp, color = White)
             // one line where four orders stood (foss's last order, the one that is done at every key)
-            TextBlock(listOf(t(K.sampling_order_accept)), Modifier.fillMaxWidth(), size = 15.sp, color = Muted)
+            TextBlock(listOf(t(K.sampling_order_accept)), Modifier.fillMaxWidth().weight(1f), size = 15.sp, color = Muted)
         }
         // right: the key caught and the answers to it, the count's Done at the foot
         Column(Modifier.weight(0.5f).fillMaxHeight()) {
