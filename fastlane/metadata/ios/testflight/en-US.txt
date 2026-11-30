@@ -1,9 +1,9 @@
-0.12.0
+0.13.0
 
-Since 0.12.0 (under About, the version names the commit this build came from)
+New in 0.13.0 (under About, the version names the commit this build came from)
 - The sampling takes the same eight keys on every piano: C1, C2, C3, A3, C4, C5, C6 and G6, each a single string with the others of the key muted. They stand red on the keyboard until sampled, then green; Done waits for all eight.
 - A key turns green the moment it is caught, and only then.
-- Under the note on the tuning screen: the octave type, the key it is tuned to and how wide.
+- Under the note on the tuning screen: the octave type, the key it is tuned to and how wide. The edge of the tuning screen shows all six octave types.
 - About: Licences and thanks, the works the app is built on, with their licences and our thanks.
 
 New in 0.12.0

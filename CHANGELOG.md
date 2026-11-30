@@ -5,7 +5,7 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
-## Unreleased
+## 0.13.0 -- 2026-11-30
 
 ### 2026-11-30
 - **On the iPhone, About names the commit after the version**, as Android's
