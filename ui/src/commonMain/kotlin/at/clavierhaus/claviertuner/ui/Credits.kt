@@ -1,13 +1,9 @@
 package at.clavierhaus.claviertuner.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -17,10 +13,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import at.clavierhaus.claviertuner.Brand
 import at.clavierhaus.claviertuner.i18n.K
 import at.clavierhaus.claviertuner.i18n.t
@@ -64,26 +58,22 @@ fun fossCredits(): List<Credit> = listOf(
 expect val platformCredits: List<Credit>
 
 /**
- * About's licences and thanks: one row per work, its name a door; a tap opens its holder, our thanks and its licence in
- * full, which scrolls. [credits] are the free app's ([fossCredits]) followed by an edition's own.
+ * About's licences and thanks: one row per work, its name a door; a tap opens it in place, below its row, with its holder,
+ * our thanks and its licence in full, and a second tap closes it. It opens inside the settings tab's own list, which is
+ * the one that scrolls (Peter, 23 Nov 2026: "Strike the law about scrolling for the settings tabs"), so nothing here
+ * scrolls of its own (LawWallsTest; docs/UI.md, 30 Nov 2026). [credits] are the free app's ([fossCredits]) followed by
+ * an edition's own.
  */
 @Composable
 fun CreditsSection(credits: List<Credit>) {
-    var open by remember { mutableStateOf<Credit?>(null) }
+    var open by remember { mutableStateOf<String?>(null) }
     SettingsSection(t(K.about_credits), info = t(K.about_credits_note))
-    credits.forEach { c -> DoorRow(c.name, c.licence) { open = c } }
-    open?.let { c ->
-        // Dialog closes on a tap outside it and on Back, as the (i) windows do
-        Dialog(onDismissRequest = { open = null }) {
-            Column(
-                Modifier.widthIn(max = 560.dp).background(Color(Brand.NEAR_BLACK), RoundedCornerShape(10.dp))
-                    .verticalScroll(rememberScrollState()).padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Text(c.name, color = Color(Brand.WHITE), fontFamily = DejaVuSerif, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    credits.forEach { c ->
+        DoorRow(c.name, c.licence) { open = if (open == c.name) null else c.name }
+        if (open == c.name) {
+            Column(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(c.holder, color = Color(Brand.WHITE_MUTED), fontSize = 14.sp, lineHeight = 19.sp)
                 Text(t(c.thanks), color = Color(Brand.ORANGE), fontFamily = DejaVuSerif, fontSize = 16.sp, lineHeight = 22.sp)
-                Text(c.licence, color = Color(Brand.WHITE), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 // the licence as published, its own line breaks kept
                 Text(c.text, color = Color(Brand.WHITE_MUTED), fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 15.sp)
             }

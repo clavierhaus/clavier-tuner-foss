@@ -491,8 +491,11 @@ height below the three lines.
 ## About: licences and thanks (30 Nov 2026)
 
 About has a second page, *Licences and thanks* (`ui/Credits.kt`, `CreditsSection`): one row per work of others the app
-ships, its name a door (`DoorRow`, orange) and its licence's name beside it; a tap opens a window with whose work it is,
-our thanks in the app's language, and the licence in full as its authors published it, which scrolls. The free app's own
+ships, its name a door (`DoorRow`, orange) and its licence's name beside it; a tap opens it in place below its row, with
+whose work it is, our thanks in the app's language, and the licence in full as its authors published it, and a second tap
+closes it. *Corrected the same morning*: the first build opened a window that scrolled of its own, which no law allows
+(the X1's LawWallsTest, `ui/Credits.kt: 1 (allowed 0)`); opened in place, the licence stands in the settings tab's own
+list, the one that scrolls since 23 Nov 2026, and Credits.kt scrolls nothing. The free app's own
 works are `fossCredits()`; each platform adds what its build carries (`platformCredits`: Jetpack on Android; on the
 iPhone Skiko, Skia and the libraries Skia brings, and no other platform named there); an edition passes its own after them
 (`TunerSettingsScreen(extraCredits = ...)`). The texts are files in `ui/licenses/`, read from their sources that day
