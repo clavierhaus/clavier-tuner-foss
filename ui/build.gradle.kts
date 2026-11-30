@@ -67,4 +67,10 @@ kotlin {
 tasks.withType<Test>().configureEach {
     systemProperty("robolectric.graphicsMode", "NATIVE")
     maxHeapSize = "2g"
+    // LawWallsTest reads the screens' source from disk, comments included, to count what scrolls and what cuts text:
+    // the folders it reads are this task's inputs, so a changed screen always runs it again (30 Nov 2026)
+    inputs.dir(layout.projectDirectory.dir("src"))
+        .withPropertyName("lawWallsScreens").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(layout.projectDirectory.dir("../androidApp/src/main"))
+        .withPropertyName("lawWallsApp").withPathSensitivity(PathSensitivity.RELATIVE)
 }

@@ -16,8 +16,12 @@ import kotlin.test.fail
  * fails in both directions, so the list only ever shrinks and the record stays
  * honest. A new file starts at zero.
  *
- * It runs on the JVM (`:shared:testAndroidHostTest`) and needs no Android SDK:
- * it finds the repository by walking up to `settings.gradle.kts`.
+ * It runs on the JVM and needs no device: it finds the repository by walking up
+ * to `settings.gradle.kts`. It stands in the screens' own tests
+ * (`:ui:testAndroidHostTest`, since 30 Nov 2026; `:shared`'s until then), which
+ * name the folders it reads as their inputs, so a change to a screen runs it
+ * again without running the engine's tests, and Gradle never answers it from
+ * its cache for a screen that changed.
  */
 class LawWallsTest {
     /** What breaks which law, as it appears in Compose source. */
