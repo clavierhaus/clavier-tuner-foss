@@ -381,6 +381,23 @@ fun TextRow(name: String, value: String, modifier: Modifier = Modifier, info: St
     }
 }
 
+/**
+ * A row that opens a window when tapped (About's licences and thanks, 30 Nov 2026): the name in orange, as a door, and
+ * beside it a [value], each an element that wraps between its words as [ReadOnlyRow]'s do.
+ */
+@Composable
+fun DoorRow(name: String, value: String, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().height(ROW_HEIGHT).clickable(onClick = onClick),
+    ) {
+        TextBlock(listOf(name), Modifier.weight(0.45f), size = 15.sp, minSize = 10.sp, color = Color(Brand.ORANGE))
+        Spacer(Modifier.width(12.dp))
+        TextBlock(listOf(value), Modifier.weight(0.55f), size = 15.sp, minSize = 11.sp, color = Color(Brand.WHITE_MUTED), align = TextAlign.End)
+    }
+    HorizontalDivider(color = CONTROL)
+}
+
 /** A row that does one thing when tapped: the name in orange, as a door. */
 @Composable
 fun ActionRow(name: String, onClick: () -> Unit) {

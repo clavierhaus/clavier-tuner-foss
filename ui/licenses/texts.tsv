@@ -1,0 +1,14 @@
+# The licence texts the app shows under About › Licences and thanks, each as its authors published it: the constant's
+# name in LicenceTexts, then the files of this folder it is made of, in order (scripts/licences.py).
+APACHE_2	Apache-2.0.txt
+OFL_ALLURA	Allura-OFL.txt
+DEJAVU	DejaVu.txt
+SKIA	Skia-BSD-3-Clause.txt
+HARFBUZZ	HarfBuzz.txt	HarfBuzz-COPYING.unicode.txt
+ICU	ICU.txt
+LIBJPEG_TURBO	libjpeg-turbo-LICENSE.md	libjpeg-turbo-README.ijg
+LIBPNG	libpng.txt
+LIBWEBP	libwebp.txt
+ZLIB	zlib.txt
+EXPAT	expat.txt
+DNG_SDK	Adobe-DNG-SDK.txt

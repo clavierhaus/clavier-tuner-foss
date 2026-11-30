@@ -134,6 +134,27 @@ object K {
     const val about_icon = "about.icon"
     const val about_licence = "about.licence"
     const val about_vienna = "about.vienna"
+    const val about_credits = "about.credits"
+    const val about_credits_note = "about.credits.note"
+    const val credit_kotlin = "credit.kotlin"
+    const val credit_coroutines = "credit.coroutines"
+    const val credit_composeMultiplatform = "credit.composeMultiplatform"
+    const val credit_jetpack = "credit.jetpack"
+    const val credit_materialIcons = "credit.materialIcons"
+    const val credit_dejavu = "credit.dejavu"
+    const val credit_allura = "credit.allura"
+    const val credit_skiko = "credit.skiko"
+    const val credit_skia = "credit.skia"
+    const val credit_harfbuzz = "credit.harfbuzz"
+    const val credit_icu = "credit.icu"
+    const val credit_libjpegTurbo = "credit.libjpegTurbo"
+    const val credit_libpng = "credit.libpng"
+    const val credit_libwebp = "credit.libwebp"
+    const val credit_zlib = "credit.zlib"
+    const val credit_expat = "credit.expat"
+    const val credit_wuffs = "credit.wuffs"
+    const val credit_piex = "credit.piex"
+    const val credit_dngSdk = "credit.dngSdk"
     const val settings_temperament = "settings.temperament"
     const val settings_temperamentOctave = "settings.temperamentOctave"
     const val settings_order = "settings.order"
@@ -426,6 +447,27 @@ internal object StringsTable : Catalog {
         "about.icon" to arrayOf("Settings icon", "Einstellungssymbol", "Icône des réglages"),
         "about.licence" to arrayOf("Licence", "Lizenz", "Licence"),
         "about.vienna" to arrayOf("Vienna", "Wien", "Vienne"),
+        "about.credits" to arrayOf("Licences and thanks", "Lizenzen und Dank", "Licences et remerciements"),
+        "about.credits.note" to arrayOf("This app stands on the work of others, given freely. Each work is named here with its licence in full and our thanks: tap a name to read them.", "Diese App steht auf der Arbeit anderer, frei gegeben. Jedes Werk ist hier mit seiner vollen Lizenz und unserem Dank genannt: Tippen Sie auf einen Namen, um beides zu lesen.", "Cette application repose sur le travail d'autres, donné librement. Chaque œuvre est nommée ici avec sa licence complète et nos remerciements : touchez un nom pour les lire."),
+        "credit.kotlin" to arrayOf("Thank you to JetBrains and everyone who builds Kotlin. Every line of this app is written in it, the measurement included.", "Danke an JetBrains und alle, die Kotlin bauen. Jede Zeile dieser App ist in Kotlin geschrieben, die Messung eingeschlossen.", "Merci à JetBrains et à toutes celles et tous ceux qui font Kotlin. Chaque ligne de cette application est écrite en Kotlin, la mesure comprise."),
+        "credit.coroutines" to arrayOf("Thank you to the kotlinx.coroutines team. The microphone, the measurement and the screen keep pace with one another through your work.", "Danke an das Team von kotlinx.coroutines. Mikrofon, Messung und Bildschirm halten dank dieser Arbeit miteinander Schritt.", "Merci à l'équipe de kotlinx.coroutines. Le microphone, la mesure et l'écran avancent du même pas grâce à ce travail."),
+        "credit.composeMultiplatform" to arrayOf("Thank you to JetBrains for Compose Multiplatform: one set of screens serves every phone this app runs on.", "Danke an JetBrains für Compose Multiplatform: Dieselben Bildschirme dienen jedem Telefon, auf dem diese App läuft.", "Merci à JetBrains pour Compose Multiplatform : les mêmes écrans servent chaque téléphone sur lequel tourne cette application."),
+        "credit.jetpack" to arrayOf("Thank you to the Android Open Source Project for Jetpack, Compose and Material 3, on which every screen of this app stands.", "Danke an das Android Open Source Project für Jetpack, Compose und Material 3, auf denen jeder Bildschirm dieser App steht.", "Merci à l'Android Open Source Project pour Jetpack, Compose et Material 3, sur lesquels repose chaque écran de cette application."),
+        "credit.materialIcons" to arrayOf("Thank you to Google's Material Design team for the gear the settings open with.", "Danke an das Material-Design-Team von Google für das Zahnrad, mit dem sich die Einstellungen öffnen.", "Merci à l'équipe Material Design de Google pour la roue dentée qui ouvre les réglages."),
+        "credit.dejavu" to arrayOf("Thank you to Bitstream for Vera and to the DejaVu fonts team for carrying it on: every word of this app is set in your serif.", "Danke an Bitstream für Vera und an das Team der DejaVu-Schriften, das sie weitergeführt hat: Jedes Wort dieser App steht in dieser Serifenschrift.", "Merci à Bitstream pour Vera et à l'équipe des polices DejaVu qui l'a prolongée : chaque mot de cette application est composé dans cette police à empattements."),
+        "credit.allura" to arrayOf("Thank you to the Allura Project Authors for the script in which the edition's name is written.", "Danke an die Autoren des Allura-Projekts für die Schreibschrift, in der der Name der Ausgabe steht.", "Merci aux auteurs du projet Allura pour l'écriture cursive dans laquelle est écrit le nom de l'édition."),
+        "credit.skiko" to arrayOf("Thank you to JetBrains for Skiko, which brings Skia to this app.", "Danke an JetBrains für Skiko, das Skia in diese App bringt.", "Merci à JetBrains pour Skiko, qui apporte Skia à cette application."),
+        "credit.skia" to arrayOf("Thank you to the Skia team at Google: on this phone every line of the strobe is drawn by your graphics engine.", "Danke an das Skia-Team bei Google: Auf diesem Telefon zeichnet Skia jede Linie des Strobes.", "Merci à l'équipe Skia de Google : sur ce téléphone, chaque ligne du stroboscope est dessinée par Skia."),
+        "credit.harfbuzz" to arrayOf("Thank you to the HarfBuzz authors: every line of text on this phone is shaped by HarfBuzz.", "Danke an die Autoren von HarfBuzz: Jede Textzeile auf diesem Telefon wird von HarfBuzz gesetzt.", "Merci aux auteurs de HarfBuzz : chaque ligne de texte sur ce téléphone est mise en forme par HarfBuzz."),
+        "credit.icu" to arrayOf("Thank you to the Unicode Consortium and the ICU project, through which the app writes German, English and French correctly.", "Danke an das Unicode-Konsortium und das ICU-Projekt, durch die die App Deutsch, Englisch und Französisch richtig schreibt.", "Merci au Consortium Unicode et au projet ICU, grâce auxquels l'application écrit correctement l'allemand, l'anglais et le français."),
+        "credit.libjpegTurbo" to arrayOf("Thank you to the libjpeg-turbo project and the Independent JPEG Group. As their licence asks: “this software is based in part on the work of the Independent JPEG Group”.", "Danke an das libjpeg-turbo-Projekt und die Independent JPEG Group. Wie ihre Lizenz es verlangt: „this software is based in part on the work of the Independent JPEG Group“.", "Merci au projet libjpeg-turbo et à l'Independent JPEG Group. Comme le demande leur licence : « this software is based in part on the work of the Independent JPEG Group »."),
+        "credit.libpng" to arrayOf("Thank you to the PNG Reference Library Authors, whose code Skia carries for pictures.", "Danke an die Autoren der PNG Reference Library, deren Code Skia für Bilder mitbringt.", "Merci aux auteurs de la PNG Reference Library, dont Skia emporte le code pour les images."),
+        "credit.libwebp" to arrayOf("Thank you to Google's WebM project for libwebp, which Skia carries.", "Danke an das WebM-Projekt von Google für libwebp, das Skia mitbringt.", "Merci au projet WebM de Google pour libwebp, que Skia emporte."),
+        "credit.zlib" to arrayOf("Thank you to Jean-loup Gailly and Mark Adler for zlib, which nearly every app on earth owes something to.", "Danke an Jean-loup Gailly und Mark Adler für zlib, der fast jede App der Welt etwas verdankt.", "Merci à Jean-loup Gailly et Mark Adler pour zlib, à qui presque toutes les applications du monde doivent quelque chose."),
+        "credit.expat" to arrayOf("Thank you to Clark Cooper and the Expat maintainers for the XML reader Skia carries.", "Danke an Clark Cooper und die Betreuer von Expat für den XML-Leser, den Skia mitbringt.", "Merci à Clark Cooper et aux mainteneurs d'Expat pour le lecteur XML que Skia emporte."),
+        "credit.wuffs" to arrayOf("Thank you to the Wuffs authors at Google for the safe reading of image files inside Skia.", "Danke an die Autoren von Wuffs bei Google für das sichere Lesen von Bilddateien in Skia.", "Merci aux auteurs de Wuffs chez Google pour la lecture sûre des fichiers d'image dans Skia."),
+        "credit.piex" to arrayOf("Thank you to the piex authors at Google, whose preview reader Skia carries.", "Danke an die Autoren von piex bei Google, deren Vorschauleser Skia mitbringt.", "Merci aux auteurs de piex chez Google, dont Skia emporte le lecteur d'aperçus."),
+        "credit.dngSdk" to arrayOf("This product includes DNG technology under license by Adobe Systems Incorporated. Thank you to Adobe for the DNG SDK, which Skia carries.", "This product includes DNG technology under license by Adobe Systems Incorporated. Danke an Adobe für das DNG SDK, das Skia mitbringt.", "This product includes DNG technology under license by Adobe Systems Incorporated. Merci à Adobe pour le DNG SDK, que Skia emporte."),
         "settings.temperament" to arrayOf("Temperament", "Temperatur", "Tempérament"),
         "settings.temperamentOctave" to arrayOf("Temperament octave", "Temperaturoktave", "Partition"),
         "settings.order" to arrayOf("Tuning order", "Stimmreihenfolge", "Ordre d'accord"),
