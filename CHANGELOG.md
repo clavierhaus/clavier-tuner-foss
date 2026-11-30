@@ -8,6 +8,9 @@ reconstructed from the commit history that day.
 ## Unreleased
 
 ### 2026-11-30
+- **On the iPhone, About names the commit after the version**, as Android's
+  test builds do, so both phones say which code they run. Every push that
+  changes the code now reaches TestFlight once Android's checks are green.
 - **Licences and thanks under About.** Every work of others the app ships is
   named there: Kotlin, kotlinx.coroutines, Compose Multiplatform, Android
   Jetpack, the Material Design icons and the two typefaces, and on the iPhone

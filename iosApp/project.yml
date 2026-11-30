@@ -26,6 +26,9 @@ targets:
         # the version as Android names it; the build number is raised by every upload to TestFlight (build.yml)
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        # the commit the app was built from, shown after the version under About as Android's test builds show it
+        # (30 Nov 2026); build.yml passes it, a build without it shows the version alone
+        ClavierCommit: "$(CLAVIER_COMMIT)"
         NSMicrophoneUsageDescription: "Clavier Tuner listens to the string you strike to measure it. Nothing is recorded or sent."
         UILaunchScreen: {}
         UIRequiresFullScreen: true

@@ -9,6 +9,10 @@
 # Nothing starts by itself: no trigger. scripts/release-ios.sh starts a workflow through Codemagic's API after Peter's
 # yes on Android, as it started build.yml.
 #
+# Unused since 30 Nov 2026: every push to main reaches TestFlight by build.yml once Android is green (Peter, 06:01: "We
+# need to get this synchronized ... at every code push we do in Android foss"), on GitHub's Mac, which costs a public
+# repository nothing; release-ios.sh no longer starts this. The file stays as the record of 23-30 Nov.
+#
 # The secrets live in Codemagic, in the environment group "app_store_connect" of this app, all four secure:
 #   APPLE_TEAM_ID   the team
 #   ASC_KEY_ID      the key's ID

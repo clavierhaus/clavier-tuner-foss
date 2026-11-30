@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # release-ios.sh -- the iPhone app to TestFlight, with what its testers read (Peter, 10 Nov 2026: "Could you do this
-# as a release-ios.sh in foss as soon as new things happen?"), built on Codemagic since 23 Nov 2026 (Peter, 22:35: "Now I
-# would like to try out my new ios build service at Codemagic").
+# as a release-ios.sh in foss as soon as new things happen?"), built by build.yml on every push since 30 Nov 2026 (on
+# Codemagic 23-30 Nov 2026).
 #
 #   ./scripts/release-ios.sh          the checks, then one question
 #   ./scripts/release-ios.sh --yes    without the question: Peter's yes on Android is already given
@@ -14,15 +14,13 @@
 #   1. checks: a clean tree on main, in sync with origin; the iPhone's version the same as Android's; the notes
 #      fastlane/metadata/ios/testflight/<locale>.txt written for this version (first line the version, en-US at
 #      least, at most 4000 characters); App Store Connect ready for testers (scripts/testflight_ready.py);
-#   2. starts codemagic.yaml's foss-testflight through Codemagic's API and follows it: the framework, the archive signed,
-#      the upload;
-#   3. here, on the X1, scripts/testflight.py waits for Apple's processing, writes What to Test from the notes and gives
-#      the build to the tester groups (Beta App Review when an external group is among them): an hour of waiting costs
-#      no Mac minute.
-# Codemagic's API token: clavier-codemagic/token beside the repositories, /home/erweitert/clavier-codemagic/token on the X1
-# (Codemagic > Teams > Personal Account > Integrations > Codemagic API; Peter, 25 Nov 2026: no hidden files in his home);
-# the app's id is looked up once and kept there in app-foss. The App Store Connect key: ASC_KEY, or the newest
-# AuthKey_<ID>.p8 in Clavierhaus/Apple beside the repositories, else in ~/Downloads, as testflight_ready.py finds it. A session keeps the notes current with every
+#   2. finds the build of this commit on TestFlight: since 30 Nov 2026 build.yml uploads every push to main once Android
+#      is green, 1000 + its run's number, to the team's own testers (Peter, 06:01: "We need to get this synchronized ...
+#      at every code push we do in Android foss"); nothing is built here, and Codemagic is no longer used for foss;
+#   3. here, on the X1, scripts/testflight.py writes What to Test from the notes and gives that build to every tester
+#      group, Beta App Review when an external group is among them.
+# The App Store Connect key: ASC_KEY, or the newest AuthKey_<ID>.p8 in Clavierhaus/Apple beside the repositories, else in
+# ~/Downloads, as testflight_ready.py finds it. A session keeps the notes current with every
 # change a tester would notice, as it keeps CHANGELOG.md.
 #
 set -euo pipefail
@@ -84,56 +82,29 @@ if [ -n "$NOTES_FOR" ]; then
   exit 0
 fi
 
-# 2. Codemagic
-CM="${CLAVIER_CODEMAGIC:-$BESIDE/clavier-codemagic}"
-TOKEN="${CODEMAGIC_TOKEN:-$(cat "$CM/token" 2>/dev/null || true)}"
-APP="${CODEMAGIC_APP:-$(cat "$CM/app-foss" 2>/dev/null || true)}"
-[ -n "$TOKEN" ] || die "no Codemagic token: Codemagic > Teams > Personal Account > Integrations > Codemagic API, show, into $CM/token"
-api() {  # api GET|POST path [json]
-  curl -sS -f -X "$1" "https://api.codemagic.io$2" -H "x-auth-token: $TOKEN" -H "Content-Type: application/json" ${3:+-d "$3"}
-}
-if [ -z "$APP" ]; then
-  APP="$(api GET /apps | python3 -c '
+# 2. the build of this commit, uploaded by build.yml when it was pushed (30 Nov 2026: every push reaches TestFlight
+# for the team's own testers; foss is public and GitHub's Mac costs nothing). Nothing is built here.
+SHA="$(git rev-parse HEAD)"
+run="$(curl -sS -f "https://api.github.com/repos/clavierhaus/clavier-tuner-foss/actions/workflows/build.yml/runs?head_sha=$SHA&event=push" \
+  | python3 -c '
 import json, sys
-apps = json.load(sys.stdin).get("applications", [])
-hits = [a["_id"] for a in apps if "clavier-tuner-foss" in json.dumps(a.get("repository", {})) or a.get("appName") == "clavier-tuner-foss"]
-print(hits[0] if len(hits) == 1 else "")')" || true
-  [ -n "$APP" ] || die "Codemagic shows no single app for clavier-tuner-foss with this token: add the repository on codemagic.io first"
-  mkdir -p "$CM" && printf '%s\n' "$APP" > "$CM/app-foss"
-  ok "Codemagic app $APP, kept in $CM/app-foss"
-fi
-api GET "/apps/$APP" >/dev/null || die "Codemagic does not know app $APP with this token"
+runs = json.load(sys.stdin).get("workflow_runs", [])
+r = runs[0] if runs else None
+print("" if r is None else "|".join([r["status"], str(r.get("conclusion") or ""), str(r["run_number"]), r["html_url"]]))')" \
+  || die "GitHub did not answer for commit ${SHA:0:7}"
+[ -n "$run" ] || die "no push run of build.yml for ${SHA:0:7}: was it pushed?"
+IFS='|' read -r status conclusion number url <<<"$run"
+[ "$status" = "completed" ] || die "build.yml for ${SHA:0:7} is $status: wait for it ($url)"
+[ "$conclusion" = "success" ] || die "build.yml for ${SHA:0:7} ended $conclusion: no build on TestFlight from it ($url)"
+BUILD=$((1000 + number))
+ok "Clavier Tuner $VERSION build $BUILD, uploaded from ${SHA:0:7} ($url)"
 
 if [ "$YES" -ne 1 ]; then
-  printf '  Send Clavier Tuner %s to TestFlight? Only after the yes on Android. [y/N] ' "$VERSION"
+  printf '  Give Clavier Tuner %s build %s to every tester, the external ones by Beta App Review? Only after the yes on Android. [y/N] ' "$VERSION" "$BUILD"
   read -r answer
   [ "$answer" = "y" ] || [ "$answer" = "Y" ] || die "not sent"
 fi
 
-ID="$(api POST /builds "{\"appId\":\"$APP\",\"workflowId\":\"foss-testflight\",\"branch\":\"main\"}" \
-  | python3 -c 'import json,sys; print(json.load(sys.stdin)["buildId"])')" || die "Codemagic refused the build"
-ok "Codemagic build $ID started: https://codemagic.io/app/$APP/build/$ID"
-
-seen=""
-while :; do
-  state="$(api GET "/builds/$ID" | python3 -c '
-import json, sys
-b = json.load(sys.stdin)["build"]
-now = next((a["name"] for a in b.get("buildActions", []) if a.get("status") in ("building", "in_progress")), "")
-print(b["status"] + "|" + str(b.get("buildNumber", "")) + "|" + now)' 2>/dev/null || true)"
-  if [ -n "$state" ] && [ "$state" != "$seen" ]; then
-    printf '  .. %s  %s  %s\n' "$(date +%H:%M)" "$(cut -d'|' -f1 <<<"$state")" "$(cut -d'|' -f3 <<<"$state")"
-    seen="$state"
-  fi
-  case "$(cut -d'|' -f1 <<<"$state")" in
-    finished) break ;;
-    failed|canceled|timeout|skipped) die "Codemagic build $ID: $(cut -d'|' -f1 <<<"$state") (https://codemagic.io/app/$APP/build/$ID)" ;;
-  esac
-  sleep 30
-done
-BUILD=$((1000 + $(cut -d'|' -f2 <<<"$seen")))
-ok "uploaded: Clavier Tuner $VERSION build $BUILD"
-
 # 3. the notes and the testers, here
 notes "$BUILD"
-ok "Clavier Tuner $VERSION build $BUILD on TestFlight, notes and testers set"
+ok "Clavier Tuner $VERSION build $BUILD to every tester, notes set"

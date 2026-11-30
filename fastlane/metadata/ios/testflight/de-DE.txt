@@ -1,6 +1,12 @@
 0.12.0
 
-Neu
+Seit 0.12.0 (unter Über nennt die Version den Commit, aus dem dieser Build stammt)
+- Das Vermessen nimmt auf jedem Klavier dieselben acht Tasten: C1, C2, C3, A3, C4, C5, C6 und G6, jede als einzelne Saite, die anderen Saiten der Taste abgedämpft. Sie stehen rot auf der Tastatur, bis sie vermessen sind, dann grün; Fertig wartet auf alle acht.
+- Eine Taste wird grün, sobald sie getroffen ist, und erst dann.
+- Unter der Note im Stimmbildschirm: der Oktavtyp, die Taste, auf die sie gestimmt wird, und wie weit.
+- Über: Lizenzen und Dank, die Werke, auf denen die App gebaut ist, mit ihren Lizenzen und unserem Dank.
+
+Neu in 0.12.0
 - Ein neuer Weg durch die Stimmung. A4 und das Vermessen stehen auf einem Startbildschirm: der Rand oben (A4, Temperatur, Oktaven, die Proben), die drei Schritte darunter, unten die ganze Tastatur mit der nächsten Taste zum Vermessen, markiert und benannt. Der Stimmbildschirm hat denselben Rand (A4, Oktaven, Strobe) und unten die Tastatur mit den gestimmten Tasten in Grün; Fortschritt ist weg.
 
 Geändert
@@ -9,4 +15,4 @@ Geändert
 - Fertig beim Vermessen setzt den Bass auf den Oktavtyp, den Ihre vermessenen Saiten nahelegen, und die Stimmung beginnt.
 
 Bitte ausprobieren
-- Eine ganze Stimmung über die neuen Bildschirme: A4, Vermessen, Stimmen. Steht jeder Schritt, wo Sie ihn erwarten, und führt ein Tippen auf einen früheren Schritt zurück?
+- Ein Vermessen mit den acht Tasten, dann eine ganze Stimmung über die neuen Bildschirme: A4, Vermessen, Stimmen. Steht jeder Schritt, wo Sie ihn erwarten, und führt ein Tippen auf einen früheren Schritt zurück?

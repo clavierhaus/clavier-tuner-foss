@@ -49,8 +49,15 @@ private class UserDefaultsStore : KeyValueStore {
 }
 
 private object IosPhone : Phone {
+    // the version and, as Android's test builds show it, the commit it was built from (30 Nov 2026): one line that names
+    // the same code on both phones
     override val version: String
-        get() = (NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String) ?: "dev"
+        get() {
+            val info = NSBundle.mainBundle
+            val name = (info.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String) ?: "dev"
+            val commit = (info.objectForInfoDictionaryKey("ClavierCommit") as? String)?.trim().orEmpty()
+            return if (commit.isEmpty()) name else "$name+$commit"
+        }
 
     override fun language(): String = (NSLocale.preferredLanguages.firstOrNull() as? String) ?: "en"
 

@@ -1,6 +1,12 @@
 0.12.0
 
-New
+Since 0.12.0 (under About, the version names the commit this build came from)
+- The sampling takes the same eight keys on every piano: C1, C2, C3, A3, C4, C5, C6 and G6, each a single string with the others of the key muted. They stand red on the keyboard until sampled, then green; Done waits for all eight.
+- A key turns green the moment it is caught, and only then.
+- Under the note on the tuning screen: the octave type, the key it is tuned to and how wide.
+- About: Licences and thanks, the works the app is built on, with their licences and our thanks.
+
+New in 0.12.0
 - A new way through a tuning. A4 and the sampling are on one start screen: the edge across the top (A4, Temperament, Octaves, the samples), the three steps under it, the whole keyboard at the foot with the next key to sample dotted and named. The tuning screen has the same edge (A4, Octaves, Strobe) and the keyboard at the foot with the keys tuned in green; Progress is gone.
 
 Changed
@@ -9,4 +15,4 @@ Changed
 - Done in the sampling sets the bass to the octave type your sampled strings suggest, and the tuning starts.
 
 Please try
-- A whole tuning through the new screens: A4, sampling, tuning. Does every step stay where you expect it, and does a tap on an earlier step take you back?
+- A sampling with the eight keys, then a whole tuning through the new screens: A4, sampling, tuning. Does every step stay where you expect it, and does a tap on an earlier step take you back?
