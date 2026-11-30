@@ -53,6 +53,19 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      # one version on both phones (Peter, 30 Nov 2026, 05:57: "There needs to be full code and feature parity between
+      # Android foss and iOS testflight"): Android's versionName, the iPhone's MARKETING_VERSION and the first line of
+      # every TestFlight note are one number, or nothing is built
+      - name: One version on both phones
+        run: |
+          v="$(sed -n 's/.*versionName = "\(.*\)"/\1/p' androidApp/build.gradle.kts)"
+          i="$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' iosApp/project.yml)"
+          test -n "$v" && test "$v" = "$i" || { echo "Android says '$v', the iPhone '$i' (iosApp/project.yml)"; exit 1; }
+          for f in fastlane/metadata/ios/testflight/*.txt; do
+            h="$(head -n1 "$f" | tr -d '\r' | sed 's/[[:space:]]*$//')"
+            test "$h" = "$v" || { echo "$f is for '$h', the app is $v: write its notes first"; exit 1; }
+          done
+          echo "$v on Android and the iPhone"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -157,8 +170,12 @@ jobs:
           path: iosApp/ClavierTuner.ipa
           retention-days: 14
 
+  # every push to main that changes code reaches TestFlight once Android is green (Peter, 30 Nov 2026, 06:01: "We need to
+  # get this synchronized ... at every code push we do in Android foss"), to the team's own testers; the external ones
+  # get a build after Peter's yes on Android, by scripts/release-ios.sh. foss is public: GitHub's Mac costs nothing here
   testflight:
-    if: github.event_name == 'workflow_dispatch' && inputs.testflight && inputs.notes_for_build == ''
+    needs: android
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.testflight && inputs.notes_for_build == '')
     runs-on: macos-latest
     # the archive and the upload only; the wait for Apple's processing is the next job's, on Linux (18 Nov 2026: 0.10.0
     # waited 45 minutes here for a build Apple processed in about an hour, and failed)
@@ -204,8 +221,11 @@ jobs:
         id: archive
         run: |
           cd iosApp
-          # a build number above Android's versionCode and above every earlier upload: 100 + this run's number
-          BUILD=$((100 + ${{ github.run_number }}))
+          # a build number above every earlier upload: 1000 + this run's number (GitHub's runs gave 100 + it until 239,
+          # Codemagic's 1000 + its own small count; from 30 Nov 2026 every push builds, and only here)
+          BUILD=$((1000 + ${{ github.run_number }}))
+          COMMIT="$(git rev-parse --short HEAD)"
+          echo "commit $COMMIT"
           echo "build $BUILD"
           echo "BUILD=$BUILD" >> "$GITHUB_ENV"
           echo "build=$BUILD" >> "$GITHUB_OUTPUT"
@@ -215,7 +235,7 @@ jobs:
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
             CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_STYLE=Automatic \
             CODE_SIGN_IDENTITY="Apple Development" DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$BUILD" \
-            archive
+            CLAVIER_COMMIT="$COMMIT" archive
       - name: Signed for the App Store and uploaded to TestFlight
         run: |
           cd iosApp
@@ -256,10 +276,12 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
           printf '%s' "${{ secrets.ASC_KEY_P8 }}" > "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
+      # a push's build goes to the team's own testers only; Beta App Review and the external testers wait for Peter's yes
       - name: What to Test, and the build to the testers
         run: |
+          scope=""; [ "${{ github.event_name }}" = "push" ] && scope="--internal-only"
           python3 scripts/testflight.py --key "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" --key-id "$KEY_ID" --issuer "$ISSUER" \
-            --bundle-id at.clavierhaus.claviertuner --build "$BUILD" --notes fastlane/metadata/ios/testflight --wait 90 \
+            --bundle-id at.clavierhaus.claviertuner --build "$BUILD" --notes fastlane/metadata/ios/testflight --wait 90 $scope \
             --version "$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' iosApp/project.yml)"
       - name: The key removed
         if: always()
