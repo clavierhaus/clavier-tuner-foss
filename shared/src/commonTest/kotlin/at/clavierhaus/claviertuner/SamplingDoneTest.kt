@@ -2,6 +2,7 @@ package at.clavierhaus.claviertuner
 
 import at.clavierhaus.claviertuner.audio.AudioSource
 import at.clavierhaus.claviertuner.persistence.SessionSnapshot
+import at.clavierhaus.claviertuner.settings.TunerSettings
 import at.clavierhaus.claviertuner.tuning.measuredString
 import kotlin.math.pow
 import kotlin.test.Test
@@ -25,7 +26,8 @@ class SamplingDoneTest {
 
     @Test fun doneAtTheEndOfTheSamplingMovesIt() {
         val c = TuningController(Silent)
-        val keys = listOf(69, 21, 28, 33, 40, 45, 52, 57, 64, 76, 88)
+        // the keys of the set among them: Done ends a sampling only with all of them in (29 Nov 2026)
+        val keys = (listOf(69, 21, 28, 33, 40, 45, 52, 57, 64, 76, 88) + TunerSettings.SAMPLE_SET).distinct()
         c.restore(SessionSnapshot(0, 440.0, 69, keys.map { measuredString(it, 440.0 * 2.0.pow((it - 69) / 12.0), 2e-4) }, sampling = true))
         assertEquals(0, c.samplingDone.value)
         c.finishSampling()
