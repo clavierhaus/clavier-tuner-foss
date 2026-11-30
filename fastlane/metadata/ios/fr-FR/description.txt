@@ -4,7 +4,7 @@ A4 SUR LA CORDE DE VOTRE CHOIX
 Réglez le diapason avec − et +, ou glissez le doigt dessus. Frappez chaque corde de A4 seule et accordez-la jusqu’à ce que le stroboscope s’arrête.
 
 MESURER D’ABORD
-Frappez des cordes seules, les autres étouffées, n’importe quelles touches dans n’importe quel ordre : huit au moins, dont une dans l’octave la plus grave et une de G#5 à G6, réparties sur le clavier. Le clavier en bas marque et nomme la prochaine touche à mesurer. De ces cordes, l’app mesure l’inharmonicité de votre piano et établit où chaque note doit se tenir, avant que vous accordiez la première. L’étirement vient de cet instrument, pas d’une table.
+Frappez des cordes seules, les autres étouffées : les mêmes huit touches sur chaque piano, C1, C2, C3, A3, C4, C5, C6 et G6, en rouge sur le clavier en bas jusqu’à leur mesure, puis en vert ; d’autres touches peuvent s’y ajouter. De ces cordes, l’app mesure l’inharmonicité de votre piano et établit où chaque note doit se tenir, avant que vous accordiez la première. L’étirement vient de cet instrument, pas d’une table.
 
 ACCORDER AU STROBOSCOPE
 L’app suit la touche frappée et écoute le partiel qu’un accordeur écouterait dans ce registre. Le stroboscope montre ce partiel contre sa cible au dixième de cent, 47 fois par seconde ; une corde qui oscille est montrée oscillant. Un stroboscope, les partiels les plus graves ou chaque partiel, chacun dans sa bande : une corde propre est un motif qui s’immobilise, un partiel faux est celui qui sort du pas. Quand le stroboscope s’arrête dans votre tolérance, la note est gardée et sa touche passe au vert. Au-dessus de C6, où les cordes sonnent une demi-seconde, deux barres montrent la hauteur de chaque frappe contre la touche une octave plus bas.

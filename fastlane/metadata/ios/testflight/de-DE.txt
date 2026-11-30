@@ -1,9 +1,9 @@
-0.12.0
+0.13.0
 
-Seit 0.12.0 (unter Über nennt die Version den Commit, aus dem dieser Build stammt)
+Neu in 0.13.0 (unter Über nennt die Version den Commit, aus dem dieser Build stammt)
 - Das Vermessen nimmt auf jedem Klavier dieselben acht Tasten: C1, C2, C3, A3, C4, C5, C6 und G6, jede als einzelne Saite, die anderen Saiten der Taste abgedämpft. Sie stehen rot auf der Tastatur, bis sie vermessen sind, dann grün; Fertig wartet auf alle acht.
 - Eine Taste wird grün, sobald sie getroffen ist, und erst dann.
-- Unter der Note im Stimmbildschirm: der Oktavtyp, die Taste, auf die sie gestimmt wird, und wie weit.
+- Unter der Note im Stimmbildschirm: der Oktavtyp, die Taste, auf die sie gestimmt wird, und wie weit. Der Rand des Stimmbildschirms zeigt alle sechs Oktavtypen.
 - Über: Lizenzen und Dank, die Werke, auf denen die App gebaut ist, mit ihren Lizenzen und unserem Dank.
 
 Neu in 0.12.0

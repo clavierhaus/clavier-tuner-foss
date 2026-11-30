@@ -4,7 +4,7 @@ A4 ON THE STRING YOU CHOOSE
 Set the pitch with − and +, or slide a finger across them. Strike each string of A4 alone and tune it until the strobe stands still.
 
 MEASURE FIRST
-Strike single strings with the others muted, any keys in any order: eight at least, one in the lowest octave and one from G#5 to G6 among them, spread over the keyboard. The keyboard at the foot dots and names the next key to sample. From those strings the app measures the inharmonicity of your piano and works out where every note belongs, before you tune the first one. The stretch comes from this instrument, not from a table.
+Strike single strings with the others muted: the same eight keys on every piano, C1, C2, C3, A3, C4, C5, C6 and G6, red on the keyboard at the foot until sampled, then green; other keys may be added. From those strings the app measures the inharmonicity of your piano and works out where every note belongs, before you tune the first one. The stretch comes from this instrument, not from a table.
 
 TUNE BY THE STROBE
 The app follows the key you strike and listens to the partial a tuner would listen to in that register. The strobe shows that partial against its target to a tenth of a cent, at 47 readings a second; a string that wobbles is shown wobbling. Show one strobe, the lowest partials or every partial, each in its own band: a clean string is one pattern that comes to a standstill, a false partial is the one out of step. When the strobe stands still within your tolerance, the note is kept and its key turns green. Above C6, where strings ring for half a second, two bars show each strike's pitch against the key an octave below.
