@@ -1,8 +1,7 @@
 package at.clavierhaus.claviertuner.ui
 
 import java.io.File
-import kotlin.test.Test
-import kotlin.test.fail
+import org.junit.Test
 
 /**
  * The law walls of the screens, as a test that only tightens.
@@ -58,7 +57,7 @@ class LawWallsTest {
     private fun repoRoot(): File {
         var d: File? = File(System.getProperty("user.dir")).absoluteFile
         while (d != null && !File(d, "settings.gradle.kts").exists()) d = d.parentFile
-        return d ?: fail("not inside the repository: no settings.gradle.kts above ${System.getProperty("user.dir")}")
+        return d ?: throw AssertionError("not inside the repository: no settings.gradle.kts above ${System.getProperty("user.dir")}")
     }
 
     private fun count(text: String): Int = walls.sumOf { (needle, _) ->
@@ -92,6 +91,6 @@ class LawWallsTest {
             val n = found[file] ?: 0
             if (n < allowed) problems += "$file: $n (allowed $allowed) — mended; lower the number in LawWallsTest.ALLOWED so the wall holds"
         }
-        if (problems.isNotEmpty()) fail("the law walls:\n  " + problems.joinToString("\n  "))
+        if (problems.isNotEmpty()) throw AssertionError("the law walls:\n  " + problems.joinToString("\n  "))
     }
 }
