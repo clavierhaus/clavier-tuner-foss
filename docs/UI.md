@@ -487,3 +487,15 @@ octave partial's own reader alone.
 An edition's own left panel stands at the end of the
 third line, where the panel has width to spare; on the Pixel 4 it has no
 height below the three lines.
+
+## About: licences and thanks (30 Nov 2026)
+
+About has a second page, *Licences and thanks* (`ui/Credits.kt`, `CreditsSection`): one row per work of others the app
+ships, its name a door (`DoorRow`, orange) and its licence's name beside it; a tap opens a window with whose work it is,
+our thanks in the app's language, and the licence in full as its authors published it, which scrolls. The free app's own
+works are `fossCredits()`; each platform adds what its build carries (`platformCredits`: Jetpack on Android; on the
+iPhone Skiko, Skia and the libraries Skia brings, and no other platform named there); an edition passes its own after them
+(`TunerSettingsScreen(extraCredits = ...)`). The texts are files in `ui/licenses/`, read from their sources that day
+(`SOURCES.md`), and `scripts/licences.py` writes them into `LicenceTexts` character for character (`--check` says when the
+Kotlin and the files differ). A work brought into the app is named here, with its licence and a thank-you, in the commit
+that brings it.

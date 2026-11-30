@@ -29,6 +29,9 @@ import at.clavierhaus.claviertuner.settings.StretchPreset
 import at.clavierhaus.claviertuner.settings.TunerSettings
 import at.clavierhaus.claviertuner.tuning.Notes
 import at.clavierhaus.claviertuner.ui.ChoiceRow
+import at.clavierhaus.claviertuner.ui.Credit
+import at.clavierhaus.claviertuner.ui.CreditsSection
+import at.clavierhaus.claviertuner.ui.fossCredits
 import at.clavierhaus.claviertuner.ui.ReadOnlyRow
 import at.clavierhaus.claviertuner.ui.SettingsPage
 import at.clavierhaus.claviertuner.ui.SettingsGear
@@ -53,7 +56,7 @@ private fun tenths(x: Double) = round(x * 10.0) / 10.0
  * - App: an edition's pages, the phone's bars;
  * - Advanced: how the screen reads;
  * - Help: one page, the index of topics and the open topic, scrolling on their own;
- * - About.
+ * - About, and its licences and thanks (30 Nov 2026).
  *
  * Every row is the one it was, saying and changing the same setting; only the tabs they stand in change. Until 23 Nov 2026
  * the tabs were Tuning (Temperament, Reading, Above C6), Stretch, Piano, an edition's, Help, App (its pages, the bars, About),
@@ -88,6 +91,11 @@ fun TunerSettingsScreen(
      * 2026 (Peter: "isn't relevant anymore"): since 29 Oct it changes no target.
      */
     lowestPlainRow: Boolean = false,
+    /**
+     * The works an edition ships beside the free app's own, named after them under About › Licences and thanks (Pro:
+     * whisper.cpp, CameraX; Peter, 30 Nov 2026: "always add a proper thank you").
+     */
+    extraCredits: List<Credit> = emptyList(),
 ) {
     val s by model.settings.collectAsState()
     Strings.language.collectAsState().value                    // recompose on a language change
@@ -127,6 +135,8 @@ fun TunerSettingsScreen(
                     // which microphone the app hears through
                     MicrophoneRow()
                 }),
+            // every work of others the app ships, its licence in full and our thanks (Peter, 30 Nov 2026)
+            SettingsPage(t(K.about_credits), left = { CreditsSection(fossCredits() + extraCredits) }),
         )),
     )
     SettingsGear(
