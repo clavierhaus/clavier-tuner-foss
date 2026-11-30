@@ -30,7 +30,8 @@ Four rules bind every screen. They are checked, not remembered.
    remembered from an earlier strike, nothing is computed a second time beside
    the engine's own reading, and nothing freezes.
 
-Rules 2 and 3 are enforced by `LawWallsTest` (`shared/src/androidHostTest`),
+Rules 2 and 3 are enforced by `LawWallsTest` (`ui/src/androidHostTest` since 30 Nov 2026, `shared/`'s until then, so
+that a change to a screen runs it without the engine's tests),
 which reads the source of `ui/` and `androidApp/` and counts scroll modifiers,
 ellipses and one-line caps. Each file's count is held in the test; it may only
 go down, and lowering it is part of the commit that mends the file. The test
