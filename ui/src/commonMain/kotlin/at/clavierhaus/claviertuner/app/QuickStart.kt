@@ -16,9 +16,6 @@ import at.clavierhaus.claviertuner.ui.HelpTopic
  * 22 Nov 2026). An edition adds its own topics after these (TunerSettingsScreen's extraHelpTopics).
  */
 
-private fun line(vararg keys: String): String = keys.joinToString(" ") { t(it) }
-private fun named(label: String, vararg keys: String): String = t(label) + ": " + keys.joinToString(" ") { t(it) }
-
 /**
  * Every topic of Help, in the order of the work: the Quick start with the work's parts as its sub-topics, then the settings
  * with Advanced under them (23 Nov 2026: the Quick start's A4 line and the A4 topic read alike side by side; nested, the
@@ -26,9 +23,14 @@ private fun named(label: String, vararg keys: String): String = t(label) + ": " 
  * false where an edition sets the lowest key itself (Pro, down to C0). [temperaments]: the edition offers the temperament list
  * (Pro); the free app is equal temperament only (Peter, 23 Nov 2026, 22:00) and has no topic on them. [topOctave]: the two
  * bars above C6 are a switch under Settings › Tuning, with a topic of their own; false where an edition has them chosen
- * elsewhere and says so in its own topic.
+ * elsewhere and says so in its own topic. [own]: an edition's own line in place of one of these, key for key, where its
+ * screens are not this app's (TuningScreen's stripped), so that Help says what the tuner sees.
  */
-internal fun helpTopics(rangeFixed: Boolean, temperaments: Boolean, topOctave: Boolean = true): List<HelpTopic> = listOfNotNull(
+internal fun helpTopics(rangeFixed: Boolean, temperaments: Boolean, topOctave: Boolean = true, own: Map<String, String> = emptyMap()): List<HelpTopic> {
+    fun t(key: String): String = at.clavierhaus.claviertuner.i18n.t(own[key] ?: key)
+    fun line(vararg keys: String): String = keys.joinToString(" ") { t(it) }
+    fun named(label: String, vararg keys: String): String = t(label) + ": " + keys.joinToString(" ") { t(it) }
+    return listOfNotNull(
     HelpTopic(t(K.settings_page_quickstart), listOf(
         t("help.start.h") to (1..5).map { t("help.start.s$it") },
     )),
@@ -81,6 +83,7 @@ internal fun helpTopics(rangeFixed: Boolean, temperaments: Boolean, topOctave: B
         ),
     ), sub = true),
 )
+}
 
 /**
  * The temperaments, one line each (Plus, 23 Nov 2026; in the free app since the same day): how one is chosen, and each one's

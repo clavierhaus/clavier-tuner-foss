@@ -54,6 +54,7 @@ import at.clavierhaus.claviertuner.ui.PartialChips
 import at.clavierhaus.claviertuner.ui.ProbeButton
 import at.clavierhaus.claviertuner.ui.ProgressKeyboard
 import at.clavierhaus.claviertuner.ui.TuningPictureView
+import at.clavierhaus.claviertuner.ui.WordButton
 import at.clavierhaus.claviertuner.ui.formatHz
 import at.clavierhaus.claviertuner.ui.nowMs
 import at.clavierhaus.claviertuner.ui.num
@@ -68,9 +69,9 @@ import at.clavierhaus.claviertuner.ui.num
  *  - the edge: the info line becomes items, each a label over its value -- A4, the octave types, the strobe, and an
  *    edition's piano. A4 opens A4's window in the left panel, Octaves the octave types in the work's place, Strobe one strip
  *    over the work's foot with the strobe's three choices;
- *  - under the edge, the three steps (A4, Sampling, Tuning), an earlier one a tap back while the tuning allows it; an
- *    edition whose tuning goes back to neither A4 nor the sampling once it has begun leaves them out ([steps]), and the
- *    work takes their room;
+ *  - under the edge, the three steps (A4, Sampling, Tuning), an earlier one a tap back while the tuning allows it;
+ *  - an edition may strip the screen ([stripped]): no items on the edge and no steps, the strobe's choice one button over
+ *    the strobe's panel;
  *  - the keyboard stands at the foot in every state, the keys tuned green: the Progress button and its view go.
  */
 
@@ -123,10 +124,14 @@ fun TuningScreen(
     /** Told when A4's window opens (true) and closes (false), for an edition that judges the key on screen: A4's window is not the key. */
     onA4Window: (Boolean) -> Unit = {},
     /**
-     * The three steps under the edge (A4, Sampling, Tuning), the earlier two a tap back. False for an edition whose tuning
-     * goes back to neither once it has begun: no steps, and the work starts under the edge.
+     * The screen stripped, for an edition that asks for it (Peter, 7 Dec 2026: "When in actual tuning mode, we neither
+     * revisit A4 nor sampling"; of the edge, "remove cruft that is static and provides no value ... The strobe selection is
+     * something that should be visible as a button and bring up the window with the available options ... maybe centered
+     * above the actual strobe window"): no items on the edge (A4, Octaves, Strobe, Piano) and no steps under it; in the
+     * steps' place, centred over the strobe's panel, one button that names the strobe's choice and opens the strip with its
+     * three choices. The free app keeps the edge and the steps.
      */
-    steps: Boolean = true,
+    stripped: Boolean = false,
 ) {
     val partials by controller.livePartials.collectAsState()
     val audible by controller.liveAudible.collectAsState()
@@ -201,11 +206,13 @@ fun TuningScreen(
         ) {
             // the widths since 25 Nov 2026 (Peter: the six types of the six points showed three, "Steinway B" lost its B): the
             // room of "complete", which left the edge, to the octaves, the strobe and the piano
-            EdgeItem("A4", formatHz(a4), a4Open, Modifier.weight(0.8f)) { if (a4Open) closeA4() else openA4() }
-            // the temperament left the tuning screen's edge (Peter, 21 Nov 2026: it is set before the tuning); its room is the octaves'
-            EdgeItem(t(K.edge_octaves), octaveLine(cfg), octavesStep, Modifier.weight(3.4f)) { open = null; onOctavesStep(!octavesStep) }
-            EdgeItem(t(K.edge_strobe), strobeWord(cfg), open == "strobe", Modifier.weight(1.5f)) { open = if (open == "strobe") null else "strobe" }
-            if (onPiano != null) EdgeItem(t(K.edge_piano), piano ?: t(K.edge_noPiano), false, Modifier.weight(1.9f)) { open = null; onPiano() }
+            if (!stripped) {
+                EdgeItem("A4", formatHz(a4), a4Open, Modifier.weight(0.8f)) { if (a4Open) closeA4() else openA4() }
+                // the temperament left the tuning screen's edge (Peter, 21 Nov 2026: it is set before the tuning); its room is the octaves'
+                EdgeItem(t(K.edge_octaves), octaveLine(cfg), octavesStep, Modifier.weight(3.4f)) { open = null; onOctavesStep(!octavesStep) }
+                EdgeItem(t(K.edge_strobe), strobeWord(cfg), open == "strobe", Modifier.weight(1.5f)) { open = if (open == "strobe") null else "strobe" }
+                if (onPiano != null) EdgeItem(t(K.edge_piano), piano ?: t(K.edge_noPiano), false, Modifier.weight(1.9f)) { open = null; onPiano() }
+            } else Spacer(Modifier.weight(1f))
             // "complete" left the edge (Peter, 25 Nov 2026: "irrelevant, one can immediately see when it's complete"): the
             // keyboard under the work is all green
             recordButton?.let { Spacer(Modifier.width(6.dp)); it() }
@@ -214,7 +221,7 @@ fun TuningScreen(
 
         // ---- the work and the keyboard under it ----
         // ---- the steps, under the edge: the same four on every step of the tuning (22 Nov 2026) ----
-        if (steps) FlowStepStrip(
+        if (!stripped) FlowStepStrip(
             current = STEP_TUNING,
             back = { t.canStepBack },
             onStep = { n ->
@@ -225,9 +232,24 @@ fun TuningScreen(
                 }
             },
             modifier = Modifier.fillMaxWidth().padding(top = CORNER_BAND + 2.dp, start = 12.dp, end = 12.dp).height(FLOW_STEP_STRIP),
-        )
-        val stepsRoom = if (steps) FLOW_STEP_STRIP else 0.dp
-        BoxWithConstraints(Modifier.fillMaxSize().padding(top = CORNER_BAND + stepsRoom + 6.dp, start = 12.dp, end = 12.dp, bottom = 6.dp)) {
+        ) else Row(
+            // stripped: the strobe's choice in the steps' place, centred over the strobe's panel (TuningPictureView puts the
+            // panel at 0.52-1.00 of the width the work and this row share)
+            Modifier.fillMaxWidth().padding(top = CORNER_BAND + 2.dp, start = 12.dp, end = 12.dp).height(FLOW_STEP_STRIP),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Spacer(Modifier.weight(0.52f))
+            Box(Modifier.weight(0.48f), contentAlignment = Alignment.Center) {
+                WordButton(
+                    strobeWord(cfg),
+                    fill = Color(if (open == "strobe") Brand.ORANGE else 0xFF333333),
+                    textColor = Color(if (open == "strobe") Brand.BLACK else Brand.WHITE),
+                    enabled = true, onClick = { open = if (open == "strobe") null else "strobe" },
+                    size = 14.sp, minSize = 10.sp, padding = 18.dp, minPadding = 6.dp, height = FLOW_STEP_STRIP - 4.dp,
+                )
+            }
+        }
+        BoxWithConstraints(Modifier.fillMaxSize().padding(top = CORNER_BAND + FLOW_STEP_STRIP + 6.dp, start = 12.dp, end = 12.dp, bottom = 6.dp)) {
             val keyboardH = maxHeight * FLOW_KEYBOARD_SHARE
             Column(Modifier.fillMaxSize()) {
                 if (octavesStep) {

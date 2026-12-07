@@ -101,6 +101,11 @@ fun TunerSettingsScreen(
      * choose them on its tuning screen and says so in its own Help ([extraHelpTopics]).
      */
     topOctave: Boolean = true,
+    /**
+     * An edition's own lines in Help in place of the free app's, key for key, where its screens are not the free app's (a
+     * tuning screen stripped, TuningScreen's stripped): Help says what the tuner sees.
+     */
+    ownHelp: Map<String, String> = emptyMap(),
 ) {
     val s by model.settings.collectAsState()
     Strings.language.collectAsState().value                    // recompose on a language change
@@ -123,7 +128,7 @@ fun TunerSettingsScreen(
                 }),
         )),
         SettingsTab(t(K.settings_tab_advanced), listOf(readingPage(s, model))),
-        SettingsTab(t(K.settings_tab_help), helpPage(t(K.settings_tab_help), helpTopics(rangeFixed = lowestKeyRow == null, temperaments = !model.equalOnly, topOctave = topOctave) + extraHelpTopics)),
+        SettingsTab(t(K.settings_tab_help), helpPage(t(K.settings_tab_help), helpTopics(rangeFixed = lowestKeyRow == null, temperaments = !model.equalOnly, topOctave = topOctave, own = ownHelp) + extraHelpTopics)),
         SettingsTab(t(K.settings_page_about), listOf(
             SettingsPage(t(K.settings_page_about),
                 left = {

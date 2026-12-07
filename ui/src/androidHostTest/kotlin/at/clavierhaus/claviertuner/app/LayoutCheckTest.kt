@@ -214,6 +214,10 @@ class LayoutCheckTest {
         // tuning, on the strings sampled
         c.snapshot()?.let { c.restore(it.copy(sampling = false, currentMidi = 55)) }
         c.hear(src, strike(recordings, "G3-C-s1", -0.2, 1.5)); look(where, dir, "08-tuning")
+        // the same screen stripped, as an edition may draw it (7 Dec 2026): no edge items, no steps, the strobe's button over
+        // the strobe's panel
+        show("stripped") { TuningScreen(controller = c, onSettings = {}, onHome = {}, onChangeSettings = change, onAutoNote = {}, stripped = true) }
+        look(where, dir, "08-tuning-stripped")
         // the octave types in the work's place, from the edge's Octaves
         octavesOpen = true
         show("octaves", tune); look(where, dir, "08-octaves")
