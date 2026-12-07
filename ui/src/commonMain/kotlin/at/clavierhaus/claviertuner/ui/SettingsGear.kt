@@ -58,8 +58,10 @@ fun SettingsGear(
         Corners(onSettings = onClose, onHome = onHome, settingsOpen = true)
         Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 10.dp)) {
             CornerBand()
-            // the tab buttons: one strip, equal widths, the open one filled orange (gnubg's SettingsTabs)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            // the tab buttons: one strip, equal widths, the open one filled orange (gnubg's SettingsTabs); more than eight, and
+            // the gaps and the words' margins narrow, so that nine hold their words at the smallest phone (7 Dec 2026)
+            val many = tabs.size > 8
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (many) 4.dp else 6.dp)) {
                 tabs.forEachIndexed { i, t ->
                     val on = i == selected
                     Box(
@@ -68,7 +70,7 @@ fun SettingsGear(
                             .clickable { selected = i },
                         contentAlignment = Alignment.Center,
                     ) {
-                        FitText(t.title, 16.sp, Modifier.fillMaxWidth().padding(horizontal = 6.dp),
+                        FitText(t.title, 16.sp, Modifier.fillMaxWidth().padding(horizontal = if (many) 3.dp else 6.dp),
                             color = Color(if (on) Brand.BLACK else Brand.WHITE),
                             fontWeight = if (on) FontWeight.Bold else FontWeight.Normal, align = TextAlign.Center, minSize = 10.sp)
                     }

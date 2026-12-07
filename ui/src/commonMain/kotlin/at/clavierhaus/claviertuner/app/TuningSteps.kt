@@ -25,6 +25,7 @@ import at.clavierhaus.claviertuner.i18n.t
 import at.clavierhaus.claviertuner.settings.StretchPreset
 import at.clavierhaus.claviertuner.settings.OctaveType
 import at.clavierhaus.claviertuner.settings.TunerSettings
+import at.clavierhaus.claviertuner.TuningController
 import at.clavierhaus.claviertuner.tuning.OctaveSuggestion
 import at.clavierhaus.claviertuner.ui.Choices
 import at.clavierhaus.claviertuner.ui.DejaVuSerif
@@ -91,44 +92,14 @@ internal fun OctavesWork(
     onStart: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val white = Color(Brand.WHITE); val muted = Color(Brand.WHITE_MUTED)
+    val white = Color(Brand.WHITE)
     Row(modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(Modifier.weight(0.6f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (s.hasPlaces) StretchPlaces(s, onChange) else {
-                RegionRow(t(K.settings_page_bass), TunerSettings.BASS_OCTAVES, s.octaveBass, s.widthBass,
-                    { o -> onChange { it.copy(octaveBass = o) } }, { w -> onChange { it.copy(widthBass = w) } })
-                RegionRow(t(K.settings_page_middle), TunerSettings.MIDDLE_OCTAVES, s.octaveMiddle, s.widthMiddle,
-                    { o -> onChange { it.copy(octaveMiddle = o) } }, { w -> onChange { it.copy(widthMiddle = w) } })
-                RegionRow(t(K.settings_page_treble), TunerSettings.TREBLE_OCTAVES, s.octaveTreble, s.widthTreble,
-                    { o -> onChange { it.copy(octaveTreble = o) } }, { w -> onChange { it.copy(widthTreble = w) } })
-            }
+            OctaveTypeRows(s, onChange)
         }
         Column(Modifier.weight(0.4f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // the suggestion, strong and never set by itself (Peter, 10 Nov 2026): its reason in hertz behind the (i)
-            if (suggestion != null) {
-                val inUse = s.octaveBass == suggestion.type && s.stretchPoints.none { it.midi < s.temperamentLowMidi && it.type != suggestion.type }
-                val others = suggestion.hardestHz.filterKeys { it != suggestion.type }.entries.sortedBy { it.value }
-                    .joinToString(", ") { "${it.key.label}: ${num(it.value, 1)} Hz" }
-                // the words since the sampling's Done sets the suggestion (Plus, 22 Nov 2026, 14:18)
-                val short = t(K.octaves_suggestShort, suggestion.type.label)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextBlock(listOf(short), Modifier.weight(1f), size = 16.sp, minSize = 11.sp, color = Color(Brand.ORANGE))
-                    InfoButton(short, t(K.octaves_suggest, suggestion.type.label, num(suggestion.hardestHz.getValue(suggestion.type), 1), others,
-                        num(OctaveSuggestion.LEVEL_DB, 0)))
-                }
-                if (!inUse) Chip(t(K.tuning_suggestUse, suggestion.type.label), selected = false, enabled = true) { onChange { it.withBassOctave(suggestion.type) } }
-            } else {
-                val short = t(K.tuning_suggestNoneShort)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextBlock(listOf(short), Modifier.weight(1f), size = 14.sp, minSize = 11.sp, color = muted)
-                    InfoButton(short, t(K.tuning_suggestNone))
-                }
-            }
-            // the presets in place of the six points' switch (23 Nov 2026): three points and six
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) { Choices(stretchPresetLabels(), StretchPreset.of(s).ordinal) { i -> onChange { StretchPreset.entries[i].applyTo(it) } } }
-                InfoButton(t(K.settings_sixPoints), listOf(t(K.settings_stretchThreeNote), t(K.settings_stretchSixNote)).joinToString("\n\n"))
-            }
+            BassSuggestionRows(s, suggestion, onChange)
+            StretchPresetRow(s, onChange)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // shrinks where the column is narrow ("Temperament octave" ran past it at 829 x 392, 25 Nov 2026)
                 TextBlock(listOf(t(K.settings_temperamentOctave)), Modifier.weight(1f), size = 15.sp, minSize = 10.sp, color = white)
@@ -146,6 +117,70 @@ internal fun OctavesWork(
                 WordButton(t(K.app_done), fill = Color(Brand.GO_GREEN), textColor = Color(Brand.BLACK), enabled = true, onClick = onStart)
             }
         }
+    }
+}
+
+/**
+ * The octave types and widths, region by region, or the six places when the six points are in force: the octave types' step,
+ * and an edition's page for the tuning under way. It sets nothing itself: [onChange] does.
+ */
+@Composable
+fun OctaveTypeRows(s: TunerSettings, onChange: ((TunerSettings) -> TunerSettings) -> Unit) {
+    if (s.hasPlaces) StretchPlaces(s, onChange) else {
+        RegionRow(t(K.settings_page_bass), TunerSettings.BASS_OCTAVES, s.octaveBass, s.widthBass,
+            { o -> onChange { it.copy(octaveBass = o) } }, { w -> onChange { it.copy(widthBass = w) } })
+        RegionRow(t(K.settings_page_middle), TunerSettings.MIDDLE_OCTAVES, s.octaveMiddle, s.widthMiddle,
+            { o -> onChange { it.copy(octaveMiddle = o) } }, { w -> onChange { it.copy(widthMiddle = w) } })
+        RegionRow(t(K.settings_page_treble), TunerSettings.TREBLE_OCTAVES, s.octaveTreble, s.widthTreble,
+            { o -> onChange { it.copy(octaveTreble = o) } }, { w -> onChange { it.copy(widthTreble = w) } })
+    }
+}
+
+/**
+ * The sampling's suggestion for the bass, strong and never set by itself (Peter, 10 Nov 2026), its reason in hertz behind the
+ * (i), and Use while another type is in force; or that there is none yet. [suggestion]: [samplingSuggestion]'s.
+ */
+@Composable
+fun BassSuggestionRows(s: TunerSettings, suggestion: OctaveSuggestion.Suggestion?, onChange: ((TunerSettings) -> TunerSettings) -> Unit) {
+    if (suggestion != null) {
+        val inUse = s.octaveBass == suggestion.type && s.stretchPoints.none { it.midi < s.temperamentLowMidi && it.type != suggestion.type }
+        val others = suggestion.hardestHz.filterKeys { it != suggestion.type }.entries.sortedBy { it.value }
+            .joinToString(", ") { "${it.key.label}: ${num(it.value, 1)} Hz" }
+        // the words since the sampling's Done sets the suggestion (Plus, 22 Nov 2026, 14:18)
+        val short = t(K.octaves_suggestShort, suggestion.type.label)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextBlock(listOf(short), Modifier.weight(1f), size = 16.sp, minSize = 11.sp, color = Color(Brand.ORANGE))
+            InfoButton(short, t(K.octaves_suggest, suggestion.type.label, num(suggestion.hardestHz.getValue(suggestion.type), 1), others,
+                num(OctaveSuggestion.LEVEL_DB, 0)))
+        }
+        if (!inUse) Chip(t(K.tuning_suggestUse, suggestion.type.label), selected = false, enabled = true) { onChange { it.withBassOctave(suggestion.type) } }
+    } else {
+        val short = t(K.tuning_suggestNoneShort)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextBlock(listOf(short), Modifier.weight(1f), size = 14.sp, minSize = 11.sp, color = Color(Brand.WHITE_MUTED))
+            InfoButton(short, t(K.tuning_suggestNone))
+        }
+    }
+}
+
+/** The presets in place of the six points' switch (23 Nov 2026): three points and six, their words behind the (i). */
+@Composable
+fun StretchPresetRow(s: TunerSettings, onChange: ((TunerSettings) -> TunerSettings) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) { Choices(stretchPresetLabels(), StretchPreset.of(s).ordinal) { i -> onChange { StretchPreset.entries[i].applyTo(it) } } }
+        InfoButton(t(K.settings_sixPoints), listOf(t(K.settings_stretchThreeNote), t(K.settings_stretchSixNote)).joinToString("\n\n"))
+    }
+}
+
+/**
+ * The sampling's suggestion for the bass, from the sampled strings only (Rule 9), as the stretch window computes it; null
+ * while the tuning samples, or where no two bass keys an octave apart were sampled.
+ */
+fun samplingSuggestion(controller: TuningController, s: TunerSettings): OctaveSuggestion.Suggestion? {
+    if (controller.tuning.value?.sampling != false) return null
+    return controller.snapshot()?.let { snap ->
+        val keys = snap.basis?.keys
+        OctaveSuggestion.bass(snap.measurements.filter { keys == null || it.midi in keys }, s.temperamentLowMidi)
     }
 }
 

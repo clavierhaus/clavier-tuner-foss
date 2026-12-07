@@ -40,7 +40,6 @@ import at.clavierhaus.claviertuner.i18n.t
 import at.clavierhaus.claviertuner.picture.TuningPicture
 import at.clavierhaus.claviertuner.settings.StrobeMode
 import at.clavierhaus.claviertuner.settings.TunerSettings
-import at.clavierhaus.claviertuner.tuning.OctaveSuggestion
 import at.clavierhaus.claviertuner.ui.CORNER_BAND
 import at.clavierhaus.claviertuner.ui.CORNER_LEFT_WIDTH
 import at.clavierhaus.claviertuner.ui.CORNER_RIGHT_WIDTH
@@ -256,10 +255,7 @@ fun TuningScreen(
                     // the sampling's suggestion from the sampled strings only (Rule 9), as the stretch window computed it
                     val sampledDone = !t.sampling
                     val suggestion = remember(sampledDone, cfg.temperamentLowMidi) {
-                        if (!sampledDone) null else controller.snapshot()?.let { snap ->
-                            val keys = snap.basis?.keys
-                            OctaveSuggestion.bass(snap.measurements.filter { keys == null || it.midi in keys }, cfg.temperamentLowMidi)
-                        }
+                        if (!sampledDone) null else samplingSuggestion(controller, cfg)
                     }
                     OctavesWork(cfg, onChangeSettings, suggestion, onStart = { onOctavesStep(false) }, modifier = Modifier.weight(1f).fillMaxWidth())
                 } else {
@@ -389,7 +385,6 @@ private fun strobeWord(s: TunerSettings): String = when (s.strobeMode) {
  */
 @Composable
 private fun A4Panel(controller: TuningController, a4: Double, onClose: () -> Unit) {
-    val a4Now by androidx.compose.runtime.rememberUpdatedState(a4)
     Column(Modifier.fillMaxSize().padding(4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             FitText("A4", 18.sp, Modifier.weight(1f), color = White, minSize = 12.sp)
@@ -397,6 +392,21 @@ private fun A4Panel(controller: TuningController, a4: Double, onClose: () -> Uni
                 androidx.compose.material3.Text("\u2715", color = White, fontSize = 22.sp)
             }
         }
+        A4Pitch(controller, a4)
+        at.clavierhaus.claviertuner.ui.TextBlock(listOf(t(K.a4_window)), Modifier.fillMaxWidth(), size = 13.sp, minSize = 10.sp, color = Muted)
+    }
+}
+
+/**
+ * The pitch A4 is tuned to, [a4], with − and + a tenth of a hertz at a time (held to run on) and the slide under them, a step
+ * a tenth for every [A4_SLIDE_DP] dp: A4's window, and an edition's page for the tuning under way. It measures nothing; the
+ * pitch is the engine's reference ([TuningController.setReference]), and a change moves every target, the keys tuned with
+ * them.
+ */
+@Composable
+fun A4Pitch(controller: TuningController, a4: Double) {
+    val a4Now by androidx.compose.runtime.rememberUpdatedState(a4)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(48.dp).fillMaxWidth()) {
             HoldStepBox("−") { controller.setReference(a4Tenths(a4Now - 0.1)) }
             FitText(formatHz(a4), 26.sp, Modifier.weight(1f).padding(horizontal = 8.dp), color = White, minSize = 12.sp,
@@ -416,7 +426,6 @@ private fun A4Panel(controller: TuningController, a4: Double, onClose: () -> Uni
                 },
             contentAlignment = Alignment.Center,
         ) { androidx.compose.material3.Text("‹   ›", color = Muted, fontSize = 13.sp) }
-        at.clavierhaus.claviertuner.ui.TextBlock(listOf(t(K.a4_window)), Modifier.fillMaxWidth(), size = 13.sp, minSize = 10.sp, color = Muted)
     }
 }
 

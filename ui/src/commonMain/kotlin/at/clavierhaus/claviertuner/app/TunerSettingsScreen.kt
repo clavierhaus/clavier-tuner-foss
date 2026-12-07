@@ -106,6 +106,11 @@ fun TunerSettingsScreen(
      * tuning screen stripped, TuningScreen's stripped): Help says what the tuner sees.
      */
     ownHelp: Map<String, String> = emptyMap(),
+    /**
+     * Tabs an edition puts before Tuning: its tab for the tuning under way, where it changes what the free app changes on
+     * the tuning screen's edge. [open] counts them.
+     */
+    firstTabs: List<SettingsTab> = emptyList(),
 ) {
     val s by model.settings.collectAsState()
     Strings.language.collectAsState().value                    // recompose on a language change
@@ -113,7 +118,7 @@ fun TunerSettingsScreen(
     // Help's text size reaches every help page, whichever edition built it (HelpParts.LocalHelpText)
     CompositionLocalProvider(LocalHelpText provides HelpText(s.helpTextSp) { sp -> model.update { it.copy(helpTextSp = sp) } }) {
     val stretch = stretchPages(s, model)
-    val tabs = listOf(
+    val tabs = firstTabs + listOf(
         SettingsTab(t(K.settings_tab_tuning), listOfNotNull(temperamentPage(s, model), stretch.first(), if (topOctave) topOctavePage(s, model) else null)),
         SettingsTab(t(K.settings_tab_stretch), stretch.drop(1)),
         SettingsTab(t(K.settings_tab_piano), listOf(SettingsPage(t(K.settings_page_range), left = { RangeRows(s, model, lowestKeyRow, lowestPlainRow) })) + extraPianoPages),
