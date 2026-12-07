@@ -240,7 +240,6 @@ object K {
     const val edge_piano = "edge.piano"
     const val edge_noPiano = "edge.noPiano"
     const val a4_window = "a4.window"
-    const val a4_offset = "a4.offset"
     const val start_toSample = "start.toSample"
     const val temperament_equal = "temperament.equal"
     const val temperament_werckmeister3 = "temperament.werckmeister3"
@@ -554,7 +553,6 @@ internal object StringsTable : Catalog {
         "edge.piano" to arrayOf("Piano", "Klavier", "Piano"),
         "edge.noPiano" to arrayOf("none", "keines", "aucun"),
         "a4.window" to arrayOf("Tune A4 until the strobe stands still, or set the pitch it should stand at. A new pitch moves every target, the keys already tuned with them.", "A4 stimmen, bis der Strobe steht, oder die Tonhöhe setzen, auf der es stehen soll. Eine neue Tonhöhe verschiebt jedes Ziel, auch das der schon gestimmten Tasten.", "Accordez A4 jusqu’à ce que le stroboscope s’arrête, ou réglez le diapason auquel il doit se tenir. Un nouveau diapason déplace toutes les cibles, celles des touches déjà accordées aussi."),
-        "a4.offset" to arrayOf("The pitch the whole tuning stands on. A new pitch moves every target, the keys already tuned with them.", "Die Tonhöhe, auf der die ganze Stimmung steht. Eine neue Tonhöhe verschiebt jedes Ziel, auch das der schon gestimmten Tasten.", "Le diapason sur lequel repose tout l’accord. Un nouveau diapason déplace toutes les cibles, celles des touches déjà accordées aussi."),
         "start.toSample" to arrayOf("Still to sample", "Noch zu vermessen", "Encore à mesurer"),
         "temperament.equal" to arrayOf("Equal", "Gleichstufig", "Égal"),
         "temperament.werckmeister3" to arrayOf("Werckmeister III", "Werckmeister III", "Werckmeister III"),

@@ -73,8 +73,9 @@ import at.clavierhaus.claviertuner.ui.num
  *    edition's piano. A4 opens A4's window in the left panel, Octaves the octave types in the work's place, Strobe one strip
  *    over the work's foot with the strobe's three choices;
  *  - under the edge, the three steps (A4, Sampling, Tuning), an earlier one a tap back while the tuning allows it;
- *  - an edition may strip the screen ([stripped]): no items on the edge and no steps; A4 one button over the left panel,
- *    which opens A4's pitch with a slider over the work's foot, and the strobe's choice one button over the strobe's panel;
+ *  - an edition may strip the screen ([stripped]): no items on the edge and no steps; the strobe's choice one button over
+ *    the strobe's panel, and on the key A4 A4 one button over the left panel, which opens A4's pitch with a slider over the
+ *    work's foot;
  *  - the keyboard stands at the foot in every state, the keys tuned green: the Progress button and its view go.
  */
 
@@ -134,7 +135,8 @@ fun TuningScreen(
      * steps' place, centred over the strobe's panel, one button that names the strobe's choice and opens the strip with its
      * three choices, and centred over the left panel A4 (20:57, "hitting A4 brings up a small window that shows the current
      * frequency and a visible slider to change A4 and thus the offset of the whole tuning"), which opens [A4Window] in the
-     * strip's place. The free app keeps the edge and the steps.
+     * strip's place, while the key on screen is A4 and on no other (21:08, "Let's make this less obtrusive. The slider only
+     * gets available when you actually visit A4"). The free app keeps the edge and the steps.
      */
     stripped: Boolean = false,
 ) {
@@ -204,6 +206,9 @@ fun TuningScreen(
         pace = paceOf(t.pace),
     ))
     val follows = cfg.autoNote && (!cfg.temperamentFirst || t.temperamentComplete)
+    // the stripped screen's A4 is there on the key A4 alone (21:08): another key, and its window closes with it
+    val onA4 = t.midi == TuningSession.MIDI_A4
+    LaunchedEffect(onA4) { if (!onA4 && open == "a4") open = null }
 
     Box(Modifier.fillMaxSize().background(Color(Brand.BLACK)).safeDrawingPadding()) {
         Corners(onSettings = onSettings, onHome = onHome)
@@ -247,7 +252,7 @@ fun TuningScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.weight(0.52f), contentAlignment = Alignment.Center) {
-                WordButton(
+                if (onA4) WordButton(
                     "A4",
                     fill = Color(if (open == "a4") Brand.ORANGE else 0xFF333333),
                     textColor = Color(if (open == "a4") Brand.BLACK else Brand.WHITE),
@@ -328,9 +333,9 @@ fun TuningScreen(
                     StrobeChoice(cfg, onChangeSettings, Modifier.fillMaxSize(), pinPace = t.pace < 1.0)
                 }
             }
-            // A4's window in the same place, as high as it needs and never past the work's top; the key on screen stays,
-            // so its strobe shows the whole tuning move as A4 is moved
-            if (open == "a4") {
+            // A4's window in the same place, as high as it needs and never past the work's top, on the key A4 alone; its
+            // strobe beside the window shows A4 move as its pitch is moved
+            if (open == "a4" && onA4) {
                 Box(Modifier.fillMaxSize().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { open = null })
                 A4Window(controller, a4,
                     Modifier.align(Alignment.BottomCenter).padding(bottom = keyboardH).fillMaxWidth().heightIn(max = maxHeight - keyboardH))
@@ -447,9 +452,10 @@ private fun A4Panel(controller: TuningController, a4: Double, onClose: () -> Uni
  * A4's window on the stripped screen (Peter, 7 Dec 2026, 20:57: "hitting A4 brings up a small window that shows the current
  * frequency and a visible slider to change A4 and thus the offset of the whole tuning"): the pitch A4 is tuned to, with − and
  * + a tenth of a hertz at a time (held to run on), and under it [A4Slider], the reference's whole range with the pitch a knob
- * at its place. Unlike [A4Panel] it does not go to A4: the key on screen stays, and its strobe shows the change. It measures
- * nothing: the pitch is the engine's reference ([TuningController.setReference]), and a change moves every target, the keys
- * tuned with them, which the line says.
+ * at its place. It is there on the key A4 alone (21:08: "The slider only gets available when you actually visit A4"), so the
+ * strobe beside it is A4's: tune the string to the pitch, or set the pitch to where the string stands. It measures nothing:
+ * the pitch is the engine's reference ([TuningController.setReference]), and a change moves every target, the keys tuned
+ * with them, which the line says (A4's window's own line, [K.a4_window]).
  */
 @Composable
 internal fun A4Window(controller: TuningController, a4: Double, modifier: Modifier = Modifier) {
@@ -474,7 +480,7 @@ internal fun A4Window(controller: TuningController, a4: Double, modifier: Modifi
             A4Slider(controller, a4, Modifier.weight(0.86f).padding(horizontal = 8.dp))
             FitText(num(TuningController.MAX_REFERENCE_HZ, 0), 13.sp, Modifier.weight(0.07f), color = Muted, minSize = 10.sp)
         }
-        at.clavierhaus.claviertuner.ui.TextBlock(listOf(t(K.a4_offset)), Modifier.fillMaxWidth(), size = 13.sp, minSize = 10.sp, color = Muted)
+        at.clavierhaus.claviertuner.ui.TextBlock(listOf(t(K.a4_window)), Modifier.fillMaxWidth(), size = 13.sp, minSize = 10.sp, color = Muted)
     }
 }
 
