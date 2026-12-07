@@ -177,8 +177,35 @@ fun StartScreen(
                 Box(Modifier.fillMaxSize().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { open = null })
             }
             if (open == "temperament") Strip(Modifier.align(Alignment.BottomCenter).padding(bottom = keyboardH)) {
-                TemperamentRows(low, high, cfg.temperament, temperaments, onLow = onTemperamentLow, onHigh = onTemperamentHigh,
-                    onChoose = { named -> onChangeSettings { it.copy(temperament = named) } })
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(t(K.sampling_temperament), color = White, fontFamily = DejaVuSerif, fontSize = 15.sp, softWrap = false)
+                        NoteStep(t(K.sampling_temperamentStart), low, low > TunerSettings.MIN_TEMPERAMENT_LOW, low < TunerSettings.MAX_TEMPERAMENT_LOW, onTemperamentLow)
+                        NoteStep(t(K.sampling_temperamentEnd), high, high > TunerSettings.TEMPERAMENT_HIGH, high < TunerSettings.MAX_TEMPERAMENT_HIGH, onTemperamentHigh)
+                    }
+                    // the named temperaments (22 Nov 2026), all of them at once, one tap choosing (23 Nov 2026, Peter: "one tap on
+                    // the temperament button should bring up a list of those temperaments available"); the chosen one orange
+                    if (temperaments) NamedTemperament.entries.chunked(4).forEach { row ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            row.forEach { named ->
+                                val chosen = named == cfg.temperament
+                                Box(
+                                    Modifier.weight(1f).heightIn(min = 48.dp)
+                                        .border(1.dp, if (chosen) Orange else EdgeRule, RoundedCornerShape(6.dp))
+                                        .clickable {
+                                            onChangeSettings { it.copy(temperament = named) }
+                                        }
+                                        .padding(horizontal = 6.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    FitText(temperamentName(named), 16.sp,
+                                        color = if (chosen) Orange else White, align = TextAlign.Center)
+                                }
+                            }
+                            repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                }
             }
             // the piano's strip stands at the top, under the edge: the phone's keyboard comes up from the bottom for its fields
             if (open == "piano" && pianoFields != null) Strip(Modifier.align(Alignment.TopCenter)) {
@@ -302,49 +329,6 @@ private fun Strip(modifier: Modifier, content: @Composable () -> Unit) {
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { }
             .padding(12.dp),
     ) { content() }
-}
-
-/**
- * The temperament's start and end, each with − and +, and, where an edition offers them ([temperaments]), the named
- * temperaments all at once, [perRow] to a row, the [chosen] one orange, one tap choosing (22-23 Nov 2026, Peter: "one tap on
- * the temperament button should bring up a list of those temperaments available"). Drawn in the start screen's strip, and by
- * an edition wherever it sets them for the tuning under way. It sets nothing itself: [onLow], [onHigh] and [onChoose] do.
- */
-@Composable
-fun TemperamentRows(
-    low: Int,
-    high: Int,
-    chosen: NamedTemperament,
-    temperaments: Boolean,
-    perRow: Int = 4,
-    onLow: (Int) -> Unit,
-    onHigh: (Int) -> Unit,
-    onChoose: (NamedTemperament) -> Unit,
-) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(t(K.sampling_temperament), color = White, fontFamily = DejaVuSerif, fontSize = 15.sp, softWrap = false)
-            NoteStep(t(K.sampling_temperamentStart), low, low > TunerSettings.MIN_TEMPERAMENT_LOW, low < TunerSettings.MAX_TEMPERAMENT_LOW, onLow)
-            NoteStep(t(K.sampling_temperamentEnd), high, high > TunerSettings.TEMPERAMENT_HIGH, high < TunerSettings.MAX_TEMPERAMENT_HIGH, onHigh)
-        }
-        if (temperaments) NamedTemperament.entries.chunked(perRow).forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                row.forEach { named ->
-                    val on = named == chosen
-                    Box(
-                        Modifier.weight(1f).heightIn(min = 48.dp)
-                            .border(1.dp, if (on) Orange else EdgeRule, RoundedCornerShape(6.dp))
-                            .clickable { onChoose(named) }
-                            .padding(horizontal = 6.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        FitText(temperamentName(named), 16.sp, color = if (on) Orange else White, align = TextAlign.Center)
-                    }
-                }
-                repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
-            }
-        }
-    }
 }
 
 /** A note with − and +, as the temperament's start and end are set (foss SamplingPage's stepRow), each sign 48 dp to touch. */

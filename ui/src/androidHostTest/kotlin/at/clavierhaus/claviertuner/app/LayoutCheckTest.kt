@@ -1,8 +1,6 @@
 package at.clavierhaus.claviertuner.app
 
 import at.clavierhaus.claviertuner.ui.HomeHubItem
-import at.clavierhaus.claviertuner.ui.SettingsPage
-import at.clavierhaus.claviertuner.ui.SettingsTab
 import at.clavierhaus.claviertuner.settings.OctaveType
 import at.clavierhaus.claviertuner.tuning.OctaveSuggestion
 import android.graphics.Bitmap
@@ -235,15 +233,6 @@ class LayoutCheckTest {
         show("settings six") { TunerSettingsScreen(controller = c, model = model, version = "0.3.0", onBack = {}, onHome = {}, open = 1 to 0) }
         look(where, dir, "09-settings-six")
         model.update { it.withSixPoints(false) }
-        // nine tabs, as an edition may have them (7 Dec 2026): a tab for the tuning under way before Tuning, its name on two
-        // lines, and one of its own after Piano; an edition's tabs are its own words, so these stand in at the longest of
-        // the three languages
-        show("settings nine") {
-            TunerSettingsScreen(controller = c, model = model, version = "0.3.0", onBack = {}, onHome = {},
-                firstTabs = listOf(SettingsTab("Aktuelle\nStimmung", SettingsPage("A4", left = {}))),
-                extraTabs = listOf(SettingsTab("Customers", SettingsPage("Customers", left = {}))))
-        }
-        look(where, dir, "09-settings-nine")
         // the hub, with a tuning to continue
         show("hub") { TunerHub(last = c.snapshot()?.let { SessionStore.Load.Ok(it) } ?: SessionStore.Load.None, onContinue = {}, onNew = {}, onSettings = {}) }
         look(where, dir, "01-hub")
