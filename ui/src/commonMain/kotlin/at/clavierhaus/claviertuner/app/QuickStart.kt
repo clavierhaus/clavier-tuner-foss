@@ -24,9 +24,11 @@ private fun named(label: String, vararg keys: String): String = t(label) + ": " 
  * with Advanced under them (23 Nov 2026: the Quick start's A4 line and the A4 topic read alike side by side; nested, the
  * line is the summary and the sub-topic its detail). [rangeFixed]: the range is A0-C8 and cannot be changed (the free app);
  * false where an edition sets the lowest key itself (Pro, down to C0). [temperaments]: the edition offers the temperament list
- * (Pro); the free app is equal temperament only (Peter, 23 Nov 2026, 22:00) and has no topic on them.
+ * (Pro); the free app is equal temperament only (Peter, 23 Nov 2026, 22:00) and has no topic on them. [topOctave]: the two
+ * bars above C6 are a switch under Settings › Tuning, with a topic of their own; false where an edition has them chosen
+ * elsewhere and says so in its own topic.
  */
-internal fun helpTopics(rangeFixed: Boolean, temperaments: Boolean): List<HelpTopic> = listOfNotNull(
+internal fun helpTopics(rangeFixed: Boolean, temperaments: Boolean, topOctave: Boolean = true): List<HelpTopic> = listOfNotNull(
     HelpTopic(t(K.settings_page_quickstart), listOf(
         t("help.start.h") to (1..5).map { t("help.start.s$it") },
     )),
@@ -52,14 +54,14 @@ internal fun helpTopics(rangeFixed: Boolean, temperaments: Boolean): List<HelpTo
         t("help.scr.h3") to listOf(line("help.scr.s4"), line("help.qs.tuning.s3")),
         t("help.scr.h4") to listOf(line("help.scr.s3")),
     ), sub = true),
-    HelpTopic(t("settings.page.topOctave"), listOf(
+    if (topOctave) HelpTopic(t("settings.page.topOctave"), listOf(
         t("settings.page.topOctave") to (1..5).map { t("help.qs.top.s$it") },
-    ), sub = true),
+    ), sub = true) else null,
     HelpTopic(t("help.set.title"), listOf(
-        t(K.settings_tab_tuning) to listOf(
+        t(K.settings_tab_tuning) to listOfNotNull(
             named("settings.temperamentFirst", "help.set.s1"),
             named("settings.stretchDefault", "help.set.s2"),
-            named("settings.page.topOctave", "help.set.s3"),
+            if (topOctave) named("settings.page.topOctave", "help.set.s3") else null,
             named("settings.matchWindow", "help.adv.s5", "settings.note.reading"),
         ),
         t(K.settings_tab_stretch) to listOf(line("help.set.s4")),

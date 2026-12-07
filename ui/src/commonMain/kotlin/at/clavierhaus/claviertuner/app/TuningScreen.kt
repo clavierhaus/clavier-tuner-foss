@@ -68,7 +68,9 @@ import at.clavierhaus.claviertuner.ui.num
  *  - the edge: the info line becomes items, each a label over its value -- A4, the octave types, the strobe, and an
  *    edition's piano. A4 opens A4's window in the left panel, Octaves the octave types in the work's place, Strobe one strip
  *    over the work's foot with the strobe's three choices;
- *  - under the edge, the three steps (A4, Sampling, Tuning), an earlier one a tap back while the tuning allows it;
+ *  - under the edge, the three steps (A4, Sampling, Tuning), an earlier one a tap back while the tuning allows it; an
+ *    edition whose tuning goes back to neither A4 nor the sampling once it has begun leaves them out ([steps]), and the
+ *    work takes their room;
  *  - the keyboard stands at the foot in every state, the keys tuned green: the Progress button and its view go.
  */
 
@@ -120,6 +122,11 @@ fun TuningScreen(
     markedLine: String? = null,
     /** Told when A4's window opens (true) and closes (false), for an edition that judges the key on screen: A4's window is not the key. */
     onA4Window: (Boolean) -> Unit = {},
+    /**
+     * The three steps under the edge (A4, Sampling, Tuning), the earlier two a tap back. False for an edition whose tuning
+     * goes back to neither once it has begun: no steps, and the work starts under the edge.
+     */
+    steps: Boolean = true,
 ) {
     val partials by controller.livePartials.collectAsState()
     val audible by controller.liveAudible.collectAsState()
@@ -207,7 +214,7 @@ fun TuningScreen(
 
         // ---- the work and the keyboard under it ----
         // ---- the steps, under the edge: the same four on every step of the tuning (22 Nov 2026) ----
-        FlowStepStrip(
+        if (steps) FlowStepStrip(
             current = STEP_TUNING,
             back = { t.canStepBack },
             onStep = { n ->
@@ -219,7 +226,8 @@ fun TuningScreen(
             },
             modifier = Modifier.fillMaxWidth().padding(top = CORNER_BAND + 2.dp, start = 12.dp, end = 12.dp).height(FLOW_STEP_STRIP),
         )
-        BoxWithConstraints(Modifier.fillMaxSize().padding(top = CORNER_BAND + FLOW_STEP_STRIP + 6.dp, start = 12.dp, end = 12.dp, bottom = 6.dp)) {
+        val stepsRoom = if (steps) FLOW_STEP_STRIP else 0.dp
+        BoxWithConstraints(Modifier.fillMaxSize().padding(top = CORNER_BAND + stepsRoom + 6.dp, start = 12.dp, end = 12.dp, bottom = 6.dp)) {
             val keyboardH = maxHeight * FLOW_KEYBOARD_SHARE
             Column(Modifier.fillMaxSize()) {
                 if (octavesStep) {

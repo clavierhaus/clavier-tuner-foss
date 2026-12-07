@@ -96,6 +96,11 @@ fun TunerSettingsScreen(
      * whisper.cpp, CameraX; Peter, 30 Nov 2026: "always add a proper thank you").
      */
     extraCredits: List<Credit> = emptyList(),
+    /**
+     * Above C6 in the Tuning tab, the two bars' switch, with Help's topic on them. False for an edition that has the tuner
+     * choose them on its tuning screen and says so in its own Help ([extraHelpTopics]).
+     */
+    topOctave: Boolean = true,
 ) {
     val s by model.settings.collectAsState()
     Strings.language.collectAsState().value                    // recompose on a language change
@@ -104,7 +109,7 @@ fun TunerSettingsScreen(
     CompositionLocalProvider(LocalHelpText provides HelpText(s.helpTextSp) { sp -> model.update { it.copy(helpTextSp = sp) } }) {
     val stretch = stretchPages(s, model)
     val tabs = listOf(
-        SettingsTab(t(K.settings_tab_tuning), listOf(temperamentPage(s, model), stretch.first(), topOctavePage(s, model))),
+        SettingsTab(t(K.settings_tab_tuning), listOfNotNull(temperamentPage(s, model), stretch.first(), if (topOctave) topOctavePage(s, model) else null)),
         SettingsTab(t(K.settings_tab_stretch), stretch.drop(1)),
         SettingsTab(t(K.settings_tab_piano), listOf(SettingsPage(t(K.settings_page_range), left = { RangeRows(s, model, lowestKeyRow, lowestPlainRow) })) + extraPianoPages),
     ) + extraTabs + listOf(
@@ -118,7 +123,7 @@ fun TunerSettingsScreen(
                 }),
         )),
         SettingsTab(t(K.settings_tab_advanced), listOf(readingPage(s, model))),
-        SettingsTab(t(K.settings_tab_help), helpPage(t(K.settings_tab_help), helpTopics(rangeFixed = lowestKeyRow == null, temperaments = !model.equalOnly) + extraHelpTopics)),
+        SettingsTab(t(K.settings_tab_help), helpPage(t(K.settings_tab_help), helpTopics(rangeFixed = lowestKeyRow == null, temperaments = !model.equalOnly, topOctave = topOctave) + extraHelpTopics)),
         SettingsTab(t(K.settings_page_about), listOf(
             SettingsPage(t(K.settings_page_about),
                 left = {
