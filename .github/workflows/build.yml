@@ -214,10 +214,12 @@ jobs:
       # that was not valid XML (ITMS-91056, 8 Nov 2026)
       - name: The property lists are valid
         run: plutil -lint iosApp/iosApp/PrivacyInfo.xcprivacy
-      # automatic signing archives with the development identity (forcing 'Apple Distribution' conflicts with it, the
-      # second run of 8 Nov 2026), which needs a registered device: Peter's iPhone 15 Plus, registered that night; the
-      # export re-signs the archive for the App Store
-      - name: The archive, signed by Apple's automatic signing
+      # the archive unsigned, the export signs it for the App Store with Apple's cloud-managed distribution certificate, as
+      # Plus and Pro do on Codemagic since 25 Nov 2026. Signed with the development identity (8 Nov - 7 Dec 2026), every run
+      # on a fresh Mac made a new Apple Development certificate, its private key leaving with the Mac, until the account
+      # held the most Apple allows: from 7 Dec 2026, 18:05, "Your account has reached the maximum number of certificates"
+      # and no build (runs of 34e3dce, 0580f5f, 4637e7a)
+      - name: The archive, unsigned
         id: archive
         run: |
           cd iosApp
@@ -231,10 +233,8 @@ jobs:
           echo "build=$BUILD" >> "$GITHUB_OUTPUT"
           xcodebuild -project ClavierTuner.xcodeproj -scheme ClavierTuner -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/ClavierTuner.xcarchive \
-            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" \
-            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
-            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_STYLE=Automatic \
-            CODE_SIGN_IDENTITY="Apple Development" DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$BUILD" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" CODE_SIGN_STYLE=Automatic \
+            DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$BUILD" \
             CLAVIER_COMMIT="$COMMIT" archive
       - name: Signed for the App Store and uploaded to TestFlight
         run: |
