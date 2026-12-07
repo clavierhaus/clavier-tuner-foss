@@ -8,6 +8,9 @@ reconstructed from the commit history that day.
 ## 0.13.0 -- 2026-11-30
 
 ### 2026-12-07
+- **From C#6 to the top the strobe, as on every other key.** The two bars
+  that stood there, an experiment since 16 November, left the open source
+  app.
 - **The quick start says how a tuning goes** (issue #3): one string per key,
   the others muted, in any order; Temperament first, under Settings ›
   Tuning, walks the temperament octave first. The README's quick start says

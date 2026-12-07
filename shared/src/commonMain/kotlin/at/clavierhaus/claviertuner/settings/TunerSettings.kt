@@ -281,7 +281,8 @@ data class TunerSettings(
     /**
      * Above C6, two bars in the strobe's place (OctaveBars, an experiment, 16 Nov 2026): the key an octave below, struck
      * alone, and the key being tuned, struck alone after it, its target taken from the key below as it sounds. Off: the
-     * strobe as below C6.
+     * strobe as below C6. An edition's choice since 7 Dec 2026 (Plus and Pro's Treble octaves); the open source app holds
+     * it off ([SettingsModel.strobeOnly]).
      */
     val octaveBars: Boolean = true,
     /**
@@ -657,6 +658,13 @@ class SettingsModel(
      * temperament is equal. The engine keeps the named temperaments for the editions that offer them.
      */
     val equalOnly: Boolean = false,
+    /**
+     * The strobe from C#6 to the top as on every key, never the two bars (the open source app; Peter, 7 Dec 2026, 21:32: "a
+     * new release on f-droid should carry only the strobe and not mention the extra set up option for tuning top two
+     * octaves"): whatever is stored or asked, [TunerSettings.octaveBars] is off. The engine keeps the bars (OctaveBars,
+     * StrikePitch) for the editions that offer them, as it keeps the named temperaments.
+     */
+    val strobeOnly: Boolean = false,
 ) {
     private val _settings = MutableStateFlow(load())
     val settings: StateFlow<TunerSettings> = _settings.asStateFlow()
@@ -669,7 +677,9 @@ class SettingsModel(
 
     private fun load(): TunerSettings = fixed(loadStored())
 
-    private fun fixed(s: TunerSettings): TunerSettings = offered(unmixed(equal(lowestKeyFixed?.let { s.copy(lowestKeyMidi = it) } ?: s)))
+    private fun fixed(s: TunerSettings): TunerSettings = offered(unmixed(strobe(equal(lowestKeyFixed?.let { s.copy(lowestKeyMidi = it) } ?: s))))
+
+    private fun strobe(s: TunerSettings): TunerSettings = if (!strobeOnly) s else s.copy(octaveBars = false)
 
     private fun equal(s: TunerSettings): TunerSettings =
         if (!equalOnly) s else s.copy(temperament = at.clavierhaus.claviertuner.tuning.NamedTemperament.EQUAL)

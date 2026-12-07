@@ -6,13 +6,14 @@ New in 0.13.0 (under About, the version names the commit this build came from)
 - Under the note on the tuning screen: the octave type, the key it is tuned to and how wide. The edge of the tuning screen shows all six octave types.
 - About: Licences and thanks, the works the app is built on, with their licences and our thanks.
 - Help's quick start says how a tuning goes: one string per key, the others muted, in any order.
+- From C#6 to the top the strobe, as on every other key.
 
 New in 0.12.0
 - A new way through a tuning. A4 and the sampling are on one start screen: the edge across the top (A4, Temperament, Octaves, the samples), the three steps under it, the whole keyboard at the foot with the next key to sample dotted and named. The tuning screen has the same edge (A4, Octaves, Strobe) and the keyboard at the foot with the keys tuned in green; Progress is gone.
 
 Changed
 - Settings as one list per tab: Tuning, Stretch, Piano, App, Advanced, Help, About.
-- Help nested: a five-line Quick start with A4, the sampling, the octave types, the tuning screen and above C6 under it; then what each setting does.
+- Help nested: a five-line Quick start with A4, the sampling, the octave types and the tuning screen under it; then what each setting does.
 - Done in the sampling sets the bass to the octave type your sampled strings suggest, and the tuning starts.
 
 Please try

@@ -221,19 +221,11 @@ object K {
     const val help_qs_octaves_s4 = "help.qs.octaves.s4"
     const val help_qs_tuning_s3 = "help.qs.tuning.s3"
     const val help_qs_tuning_s5 = "help.qs.tuning.s5"
-    const val help_qs_top_s1 = "help.qs.top.s1"
-    const val help_qs_top_s2 = "help.qs.top.s2"
-    const val help_qs_top_s3 = "help.qs.top.s3"
-    const val help_qs_top_s4 = "help.qs.top.s4"
-    const val help_qs_top_s5 = "help.qs.top.s5"
     const val table_target = "table.target"
     const val table_measured = "table.measured"
     const val table_cents = "table.cents"
     const val octave_strike = "octave.strike"
     const val octave_tuned = "octave.tuned"
-    const val settings_page_topOctave = "settings.page.topOctave"
-    const val settings_octaveBars = "settings.octaveBars"
-    const val settings_note_octaveBars = "settings.note.octaveBars"
     const val edge_temperament = "edge.temperament"
     const val edge_octaves = "edge.octaves"
     const val edge_strobe = "edge.strobe"
@@ -300,7 +292,6 @@ object K {
     const val help_set_title = "help.set.title"
     const val help_set_s1 = "help.set.s1"
     const val help_set_s2 = "help.set.s2"
-    const val help_set_s3 = "help.set.s3"
     const val help_set_s4 = "help.set.s4"
     const val help_set_s5 = "help.set.s5"
     const val help_adv_s1 = "help.adv.s1"
@@ -534,19 +525,11 @@ internal object StringsTable : Catalog {
         "help.qs.octaves.s4" to arrayOf("The extra stretch, in cents, widens the octave beyond its type: the lower note flatter, the upper sharper.", "Die zusätzliche Spreizung, in Cent, macht die Oktave weiter als ihr Typ: der untere Ton tiefer, der obere höher.", "L'étirement supplémentaire, en cents, élargit l'octave au-delà de son type : la note basse plus basse, la haute plus haute."),
         "help.qs.tuning.s3" to arrayOf("Under the strobe, the string's partials: tap one to take it out of the reading, tap it again to bring it back.", "Unter dem Stroboskop die Teiltöne der Saite: ein Tippen nimmt einen aus der Messung, ein zweites holt ihn zurück.", "Sous le stroboscope, les partiels de la corde : touchez-en un pour le retirer de la lecture, touchez-le à nouveau pour le remettre."),
         "help.qs.tuning.s5" to arrayOf("Unisons are tuned by ear.", "Chöre werden nach Gehör gestimmt.", "Les unissons s'accordent à l'oreille."),
-        "help.qs.top.s1" to arrayOf("From C#6 up the strobe gives way to two bars. Strings there ring for about half a second: a display that follows every moment shows the strike's attack and its fading tail, and flutters, where the ear hears one pitch.", "Ab C#6 treten zwei Balken an die Stelle des Stroboskops. Die Saiten klingen dort nur etwa eine halbe Sekunde: eine Anzeige, die jedem Augenblick folgt, zeigt den Einschwingvorgang und das Ausklingen und flackert, wo das Ohr eine Tonhöhe hört.", "À partir de C#6, le stroboscope laisse place à deux barres. Les cordes y sonnent environ une demi-seconde : un affichage qui suit chaque instant montre l'attaque et la queue qui s'éteint, et papillote, là où l'oreille entend une seule hauteur."),
-        "help.qs.top.s2" to arrayOf("So each strike gives one value: the string's pitch over its loud part, past the attack. It stays on the bar after the sound, dimmed, until the next strike. Under the bar: the cents against the target and, in brackets, the change from the strike before.", "Darum gibt jeder Anschlag einen Wert: die Tonhöhe der Saite über ihren lauten Teil, nach dem Einschwingen. Er bleibt nach dem Klang gedimmt am Balken stehen, bis zum nächsten Anschlag. Unter dem Balken: die Cent gegen das Ziel und in Klammern die Änderung zum Anschlag davor.", "Chaque frappe donne donc une valeur : la hauteur de la corde sur sa partie forte, après l'attaque. Elle reste sur la barre après le son, atténuée, jusqu'à la frappe suivante. Sous la barre : les cents par rapport à la cible et, entre parenthèses, le changement depuis la frappe précédente."),
-        "help.qs.top.s3" to arrayOf("Above the line is sharp, below is flat. Strike, turn the pin, strike again: the bar moves by what the pin did. A strike cut short by the next one is drawn as an outline only, too brief to trust.", "Über der Linie ist zu hoch, darunter zu tief. Anschlagen, Wirbel drehen, wieder anschlagen: der Balken bewegt sich um das, was der Wirbel bewirkt hat. Ein Anschlag, den der nächste abschneidet, steht nur als Umriss da, zu kurz, um ihm zu trauen.", "Au-dessus de la ligne c'est trop haut, en dessous trop bas. Frappez, tournez la cheville, frappez à nouveau : la barre bouge de ce qu'a fait la cheville. Une frappe coupée par la suivante n'est tracée qu'en contour, trop brève pour s'y fier."),
-        "help.qs.top.s4" to arrayOf("The left bar is the key an octave below. Once it is tuned, the bar shows it as tuned, white and fixed, and the key's target is set from it by the treble's octave type. Not yet tuned: strike it alone first, then the key.", "Der linke Balken ist die Taste eine Oktave tiefer. Ist sie gestimmt, zeigt der Balken sie wie gestimmt, weiß und fest, und das Ziel der Taste wird daraus mit dem Oktavtyp des Diskants gesetzt. Noch nicht gestimmt: zuerst sie allein anschlagen, dann die Taste.", "La barre de gauche est la touche une octave plus bas. Une fois accordée, la barre la montre telle qu'accordée, blanche et fixe, et la cible de la touche en découle par le type d'octave des aigus. Pas encore accordée : frappez-la seule d'abord, puis la touche."),
-        "help.qs.top.s5" to arrayOf("One string each, the others muted. Settings › Tuning › Above C6 brings back the strobe, for every tuning.", "Je eine Saite, die anderen abgedämpft. Einstellungen › Stimmen › Über C6 bringt das Stroboskop zurück, für jede Stimmung.", "Une corde chacune, les autres étouffées. Réglages › Accord › Au-dessus de C6 ramène le stroboscope, pour chaque accord."),
         "table.target" to arrayOf("target", "Ziel", "cible"),
         "table.measured" to arrayOf("measured", "gemessen", "mesuré"),
         "table.cents" to arrayOf("cents", "Cent", "cents"),
         "octave.strike" to arrayOf("Strike {0} alone, then {1} alone: one string each", "Erst {0} allein anschlagen, dann {1} allein: je eine Saite", "Frappez {0} seule, puis {1} seule : une corde chacune"),
         "octave.tuned" to arrayOf("{0} as tuned. Strike {1}, one string", "{0} wie gestimmt. {1} anschlagen, eine Saite", "{0} telle qu'accordée. Frappez {1}, une corde"),
-        "settings.page.topOctave" to arrayOf("Above C6", "Über C6", "Au-dessus de C6"),
-        "settings.octaveBars" to arrayOf("Two bars, the octave below as reference", "Zwei Balken, die Oktave darunter als Bezug", "Deux barres, l'octave inférieure comme référence"),
-        "settings.note.octaveBars" to arrayOf("An experiment. From C#6 up the strobe gives way to two bars: left, the key an octave below, as tuned once it is; right, the key itself, one value per strike, held until the next. The key's target follows the key below by the octave type set for the treble. Help › Quick start › Above C6 says more. Off: the strobe, as below C6.", "Ein Experiment. Ab C#6 treten zwei Balken an die Stelle des Stroboskops: links die Taste eine Oktave tiefer, wie gestimmt, sobald sie es ist; rechts die Taste selbst, ein Wert je Anschlag, gehalten bis zum nächsten. Das Ziel der Taste folgt der tieferen Taste mit dem Oktavtyp des Diskants. Mehr unter Hilfe › Schnellstart › Über C6. Aus: das Stroboskop wie unter C6.", "Une expérience. À partir de C#6, le stroboscope laisse place à deux barres : à gauche, la touche une octave plus bas, telle qu'accordée une fois qu'elle l'est ; à droite, la touche elle-même, une valeur par frappe, gardée jusqu'à la suivante. La cible de la touche suit la touche inférieure par le type d'octave des aigus. Aide › Démarrage rapide › Au-dessus de C6 en dit plus. Désactivé : le stroboscope, comme sous C6."),
         "edge.temperament" to arrayOf("Temperament", "Temperatur", "Tempérament"),
         "edge.octaves" to arrayOf("Octaves", "Oktaven", "Octaves"),
         "edge.strobe" to arrayOf("Strobe", "Strobe", "Strobe"),
@@ -613,7 +596,6 @@ internal object StringsTable : Catalog {
         "help.set.title" to arrayOf("Settings: Tuning, Stretch, Piano, App", "Einstellungen: Stimmen, Spreizung, Klavier, App", "Réglages : Accord, Étirement, Piano, App"),
         "help.set.s1" to arrayOf("on, the temperament octave is tuned first, each of its notes waiting for Done; off, any note turns green as soon as the strobe stands still within your tolerance. Off unless you turn it on.", "ein, wird die Temperaturoktave zuerst gestimmt, jeder ihrer Töne wartet auf Fertig; aus, wird jeder Ton grün, sobald der Strobe innerhalb Ihrer Toleranz steht. Aus, solange Sie es nicht einschalten.", "activé, la partition est accordée d’abord, chacune de ses notes attendant Terminé ; désactivé, chaque note passe au vert dès que le stroboscope s’arrête dans votre tolérance. Désactivé tant que vous ne l’activez pas."),
         "help.set.s2" to arrayOf("three or six points, the defaults for new tunings (Octave types and stretch).", "drei oder sechs Punkte, die Vorgabe für neue Stimmungen (Oktavtypen und Spreizung).", "trois ou six points, la valeur par défaut des nouveaux accords (Types d’octave et étirement)."),
-        "help.set.s3" to arrayOf("on, the two bars from C#6 up; off, the strobe there too.", "ein, ab C#6 die zwei Balken; aus, auch dort der Strobe.", "activé, les deux barres à partir de C#6 ; désactivé, le stroboscope là aussi."),
         "help.set.s4" to arrayOf("Each region, or each of the six places: its octave type and extra stretch, the defaults for new tunings.", "Jede Lage oder jeder der sechs Punkte: sein Oktavtyp und seine zusätzliche Spreizung, die Vorgaben für neue Stimmungen.", "Chaque registre, ou chacun des six points : son type d’octave et son étirement supplémentaire, les valeurs par défaut des nouveaux accords."),
         "help.set.s5" to arrayOf("the lowest key, down to C0 for a piano that reaches below A0.", "die tiefste Taste, bis C0 für ein Klavier, das unter A0 reicht.", "la touche la plus grave, jusqu’à C0 pour un piano qui descend sous A0."),
         "help.adv.s1" to arrayOf("the screen follows the key struck. When a strike is another note and the note on screen is not heard, the screen moves to it. On by default.", "Der Bildschirm folgt der angeschlagenen Taste. Ist ein Anschlag ein anderer Ton und der Ton am Bildschirm nicht zu hören, wechselt der Bildschirm zu ihm. Standardmäßig ein.", "l’écran suit la touche frappée. Quand une frappe est une autre note et que la note à l’écran ne s’entend pas, l’écran passe à elle. Activé par défaut."),

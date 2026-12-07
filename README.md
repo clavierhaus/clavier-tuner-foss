@@ -80,14 +80,6 @@ the quick start.
   it back. From C6 up the strobe moves at the pin's pace: it slows as the
   strings get shorter, by an amount taken from the piano's own inharmonicity,
   so a turn of the pin looks alike on every key.
-- **Reads the top two octaves strike by strike, an experiment.** From C#6
-  up, where strings ring for half a second, the strobe gives way to two bars.
-  Each strike gives one value, the string's pitch over its loud part, held on
-  the bar until the next strike with the change from the one before; a turn
-  of the pin shows on the next strike. The left bar is the key an octave
-  below as tuned, and the key's target is set from it by the treble's octave
-  type. Settings › Tuning › Above C6 brings back the strobe, for every
-  tuning.
 - **Shows the tuning at a glance.** Along the top, A4, the octave types and
   the strobe, each opened with a tap. Under the note, what it is tuned to:
   the octave type and the key, and how wide; once that key is measured, how

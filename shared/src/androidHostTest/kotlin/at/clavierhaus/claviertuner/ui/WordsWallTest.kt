@@ -57,8 +57,9 @@ class WordsWallTest {
 
     /**
      * Help's lines read by name (QuickStart.kt: t("help..."), line("..."), named("...")), which the generated constants
-     * cannot check, in every language; and the two families it counts out (help.start.s1..5, help.qs.top.s1..5). Since 23 Nov
-     * 2026 the source is read for its keys rather than a written list, so a key Help names and the table lacks fails here.
+     * cannot check, in every language; and the family it counts out (help.start.s1..5; help.qs.top.s1..5 until 7 Dec 2026,
+     * when the two bars above C6 left the open source app). Since 23 Nov 2026 the source is read for its keys rather than a
+     * written list, so a key Help names and the table lacks fails here.
      */
     @Test
     fun helpsLinesAreInTheTableInEveryLanguage() {
@@ -67,7 +68,7 @@ class WordsWallTest {
             .firstOrNull { it.isFile } ?: fail("QuickStart.kt not found")
         val named = Regex("\"([a-z]+(?:\\.[A-Za-z0-9]+)+)\"").findAll(src.readText()).map { it.groupValues[1] }
             .filter { !it.endsWith(".") }.toSet()
-        val counted = (1..5).map { "help.start.s$it" } + (1..5).map { "help.qs.top.s$it" }
+        val counted = (1..5).map { "help.start.s$it" }
         val keys = named + counted
         assertTrue(keys.size > 40, "only ${keys.size} keys found in ${src.path}")
         for (lang in Strings.languages) for (key in keys) {

@@ -97,11 +97,6 @@ fun TunerSettingsScreen(
      */
     extraCredits: List<Credit> = emptyList(),
     /**
-     * Above C6 in the Tuning tab, the two bars' switch, with Help's topic on them. False for an edition that has the tuner
-     * choose them on its tuning screen and says so in its own Help ([extraHelpTopics]).
-     */
-    topOctave: Boolean = true,
-    /**
      * An edition's own lines in Help in place of the free app's, key for key, where its screens are not the free app's (a
      * tuning screen stripped, TuningScreen's stripped): Help says what the tuner sees.
      */
@@ -114,7 +109,8 @@ fun TunerSettingsScreen(
     CompositionLocalProvider(LocalHelpText provides HelpText(s.helpTextSp) { sp -> model.update { it.copy(helpTextSp = sp) } }) {
     val stretch = stretchPages(s, model)
     val tabs = listOf(
-        SettingsTab(t(K.settings_tab_tuning), listOfNotNull(temperamentPage(s, model), stretch.first(), if (topOctave) topOctavePage(s, model) else null)),
+        // Above C6 left the Tuning tab on 7 Dec 2026 (Peter, 21:32: the open source app carries only the strobe up there)
+        SettingsTab(t(K.settings_tab_tuning), listOf(temperamentPage(s, model), stretch.first())),
         SettingsTab(t(K.settings_tab_stretch), stretch.drop(1)),
         SettingsTab(t(K.settings_tab_piano), listOf(SettingsPage(t(K.settings_page_range), left = { RangeRows(s, model, lowestKeyRow, lowestPlainRow) })) + extraPianoPages),
     ) + extraTabs + listOf(
@@ -128,7 +124,7 @@ fun TunerSettingsScreen(
                 }),
         )),
         SettingsTab(t(K.settings_tab_advanced), listOf(readingPage(s, model))),
-        SettingsTab(t(K.settings_tab_help), helpPage(t(K.settings_tab_help), helpTopics(rangeFixed = lowestKeyRow == null, temperaments = !model.equalOnly, topOctave = topOctave, own = ownHelp) + extraHelpTopics)),
+        SettingsTab(t(K.settings_tab_help), helpPage(t(K.settings_tab_help), helpTopics(rangeFixed = lowestKeyRow == null, temperaments = !model.equalOnly, own = ownHelp) + extraHelpTopics)),
         SettingsTab(t(K.settings_page_about), listOf(
             SettingsPage(t(K.settings_page_about),
                 left = {
@@ -231,15 +227,6 @@ private fun readingPage(s: TunerSettings, model: SettingsModel): SettingsPage =
                 onIncrease = { model.update { it.copy(readingMemoryS = steps[i + 1]) } },
             )
         })
-
-/**
- * The two bars above C6, an experiment (OctaveBars, 16 Nov 2026), with a way back to the strobe: in the Tuning tab, what a
- * tuner chooses once for every tuning (Peter, 18 Nov 2026); its note behind the i (Plus, 21 Nov 2026).
- */
-private fun topOctavePage(s: TunerSettings, model: SettingsModel): SettingsPage = SettingsPage(t(K.settings_page_topOctave), left = {
-    SettingsSection(t(K.settings_page_topOctave), info = t(K.settings_note_octaveBars))
-    SwitchRow(t(K.settings_octaveBars), s.octaveBars) { on -> model.update { it.copy(octaveBars = on) } }
-})
 
 /** The Stretch tab: one page per region, named as the engine names them. */
 private fun stretchPages(s: TunerSettings, model: SettingsModel): List<SettingsPage> {
