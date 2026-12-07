@@ -7,6 +7,10 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -218,6 +222,17 @@ class LayoutCheckTest {
         // the strobe's panel
         show("stripped") { TuningScreen(controller = c, onSettings = {}, onHome = {}, onChangeSettings = change, onAutoNote = {}, stripped = true) }
         look(where, dir, "08-tuning-stripped")
+        // A4's window of the stripped screen (7 Dec 2026, 20:57), placed as the screen places it, over the work's foot and
+        // never past the work's top; drawn alone, for the work it covers would count as text under its text
+        show("a4 window") {
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().padding(
+                top = at.clavierhaus.claviertuner.ui.CORNER_BAND + FLOW_STEP_STRIP + 6.dp, start = 12.dp, end = 12.dp, bottom = 6.dp)) {
+                val keyboardH = maxHeight * FLOW_KEYBOARD_SHARE
+                A4Window(c, c.referenceA4Hz.value, Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(bottom = keyboardH)
+                    .fillMaxWidth().heightIn(max = maxHeight - keyboardH))
+            }
+        }
+        look(where, dir, "08-tuning-a4")
         // the octave types in the work's place, from the edge's Octaves
         octavesOpen = true
         show("octaves", tune); look(where, dir, "08-octaves")

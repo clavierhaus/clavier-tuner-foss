@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
@@ -48,6 +50,7 @@ import at.clavierhaus.claviertuner.ui.Corners
 import at.clavierhaus.claviertuner.ui.FitText
 import at.clavierhaus.claviertuner.tuning.TuningSession
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import at.clavierhaus.claviertuner.ui.OctaveBarsView
 import at.clavierhaus.claviertuner.ui.PartialChips
@@ -70,8 +73,8 @@ import at.clavierhaus.claviertuner.ui.num
  *    edition's piano. A4 opens A4's window in the left panel, Octaves the octave types in the work's place, Strobe one strip
  *    over the work's foot with the strobe's three choices;
  *  - under the edge, the three steps (A4, Sampling, Tuning), an earlier one a tap back while the tuning allows it;
- *  - an edition may strip the screen ([stripped]): no items on the edge and no steps, the strobe's choice one button over
- *    the strobe's panel;
+ *  - an edition may strip the screen ([stripped]): no items on the edge and no steps; A4 one button over the left panel,
+ *    which opens A4's pitch with a slider over the work's foot, and the strobe's choice one button over the strobe's panel;
  *  - the keyboard stands at the foot in every state, the keys tuned green: the Progress button and its view go.
  */
 
@@ -129,7 +132,9 @@ fun TuningScreen(
      * something that should be visible as a button and bring up the window with the available options ... maybe centered
      * above the actual strobe window"): no items on the edge (A4, Octaves, Strobe, Piano) and no steps under it; in the
      * steps' place, centred over the strobe's panel, one button that names the strobe's choice and opens the strip with its
-     * three choices. The free app keeps the edge and the steps.
+     * three choices, and centred over the left panel A4 (20:57, "hitting A4 brings up a small window that shows the current
+     * frequency and a visible slider to change A4 and thus the offset of the whole tuning"), which opens [A4Window] in the
+     * strip's place. The free app keeps the edge and the steps.
      */
     stripped: Boolean = false,
 ) {
@@ -148,7 +153,10 @@ fun TuningScreen(
     val pictureBuilder = remember { TuningPicture.Builder() }
     val t = tuning ?: return
 
-    /** Which edge item is open: "strobe" a strip; null none. The octave types are a step of their own (22 Nov 2026). */
+    /**
+     * Which edge item is open: "strobe" a strip; "a4" A4's pitch with its slider, on the stripped screen; null none. The
+     * octave types are a step of their own (22 Nov 2026).
+     */
     var open by remember { mutableStateOf<String?>(null) }
     var pickingNote by remember { mutableStateOf(false) }
     /**
@@ -233,12 +241,20 @@ fun TuningScreen(
             },
             modifier = Modifier.fillMaxWidth().padding(top = CORNER_BAND + 2.dp, start = 12.dp, end = 12.dp).height(FLOW_STEP_STRIP),
         ) else Row(
-            // stripped: the strobe's choice in the steps' place, centred over the strobe's panel (TuningPictureView puts the
-            // panel at 0.52-1.00 of the width the work and this row share)
+            // stripped: in the steps' place A4 centred over the left panel and the strobe's choice centred over the strobe's
+            // panel (TuningPictureView puts the panel at 0.52-1.00 of the width the work and this row share)
             Modifier.fillMaxWidth().padding(top = CORNER_BAND + 2.dp, start = 12.dp, end = 12.dp).height(FLOW_STEP_STRIP),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Spacer(Modifier.weight(0.52f))
+            Box(Modifier.weight(0.52f), contentAlignment = Alignment.Center) {
+                WordButton(
+                    "A4",
+                    fill = Color(if (open == "a4") Brand.ORANGE else 0xFF333333),
+                    textColor = Color(if (open == "a4") Brand.BLACK else Brand.WHITE),
+                    enabled = true, onClick = { open = if (open == "a4") null else "a4" },
+                    size = 14.sp, minSize = 10.sp, padding = 18.dp, minPadding = 6.dp, height = FLOW_STEP_STRIP - 4.dp,
+                )
+            }
             Box(Modifier.weight(0.48f), contentAlignment = Alignment.Center) {
                 WordButton(
                     strobeWord(cfg),
@@ -311,6 +327,13 @@ fun TuningScreen(
                 ) {
                     StrobeChoice(cfg, onChangeSettings, Modifier.fillMaxSize(), pinPace = t.pace < 1.0)
                 }
+            }
+            // A4's window in the same place, as high as it needs and never past the work's top; the key on screen stays,
+            // so its strobe shows the whole tuning move as A4 is moved
+            if (open == "a4") {
+                Box(Modifier.fillMaxSize().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { open = null })
+                A4Window(controller, a4,
+                    Modifier.align(Alignment.BottomCenter).padding(bottom = keyboardH).fillMaxWidth().heightIn(max = maxHeight - keyboardH))
             }
         }
 
@@ -417,6 +440,78 @@ private fun A4Panel(controller: TuningController, a4: Double, onClose: () -> Uni
             contentAlignment = Alignment.Center,
         ) { androidx.compose.material3.Text("‹   ›", color = Muted, fontSize = 13.sp) }
         at.clavierhaus.claviertuner.ui.TextBlock(listOf(t(K.a4_window)), Modifier.fillMaxWidth(), size = 13.sp, minSize = 10.sp, color = Muted)
+    }
+}
+
+/**
+ * A4's window on the stripped screen (Peter, 7 Dec 2026, 20:57: "hitting A4 brings up a small window that shows the current
+ * frequency and a visible slider to change A4 and thus the offset of the whole tuning"): the pitch A4 is tuned to, with − and
+ * + a tenth of a hertz at a time (held to run on), and under it [A4Slider], the reference's whole range with the pitch a knob
+ * at its place. Unlike [A4Panel] it does not go to A4: the key on screen stays, and its strobe shows the change. It measures
+ * nothing: the pitch is the engine's reference ([TuningController.setReference]), and a change moves every target, the keys
+ * tuned with them, which the line says.
+ */
+@Composable
+internal fun A4Window(controller: TuningController, a4: Double, modifier: Modifier = Modifier) {
+    val a4Now by androidx.compose.runtime.rememberUpdatedState(a4)
+    Column(
+        modifier.background(Color(0xF20B0B0B), RoundedCornerShape(8.dp)).border(1.dp, EdgeRule, RoundedCornerShape(8.dp))
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { }
+            .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(48.dp).fillMaxWidth()) {
+            FitText("A4", 18.sp, Modifier.weight(0.3f), color = White, minSize = 12.sp)
+            HoldStepBox("−") { controller.setReference(a4Tenths(a4Now - 0.1)) }
+            FitText(formatHz(a4), 26.sp, Modifier.weight(1f).padding(horizontal = 8.dp), color = White, minSize = 12.sp,
+                align = androidx.compose.ui.text.style.TextAlign.Center)
+            HoldStepBox("+") { controller.setReference(a4Tenths(a4Now + 0.1)) }
+            Spacer(Modifier.weight(0.3f))
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            FitText(num(TuningController.MIN_REFERENCE_HZ, 0), 13.sp, Modifier.weight(0.07f), color = Muted, minSize = 10.sp,
+                align = androidx.compose.ui.text.style.TextAlign.End)
+            A4Slider(controller, a4, Modifier.weight(0.86f).padding(horizontal = 8.dp))
+            FitText(num(TuningController.MAX_REFERENCE_HZ, 0), 13.sp, Modifier.weight(0.07f), color = Muted, minSize = 10.sp)
+        }
+        at.clavierhaus.claviertuner.ui.TextBlock(listOf(t(K.a4_offset)), Modifier.fillMaxWidth(), size = 13.sp, minSize = 10.sp, color = Muted)
+    }
+}
+
+/**
+ * A4's slider: the reference's range, [TuningController.MIN_REFERENCE_HZ] to [TuningController.MAX_REFERENCE_HZ] (the
+ * engine's, no range of its own), as a track, and the pitch [a4] a knob at its place on it. A tap or a drag puts the knob
+ * under the finger and A4 at the pitch there, to the tenth of a hertz; − and + over it set the tenths one by one.
+ */
+@Composable
+private fun A4Slider(controller: TuningController, a4: Double, modifier: Modifier) {
+    val lo = TuningController.MIN_REFERENCE_HZ
+    val hi = TuningController.MAX_REFERENCE_HZ
+    val knob = 24.dp
+    BoxWithConstraints(
+        modifier.height(48.dp)
+            .pointerInput(Unit) {
+                fun at(x: Float) {
+                    val k = knob.toPx()
+                    val f = ((x - k / 2) / (size.width - k)).coerceIn(0f, 1f)
+                    controller.setReference(a4Tenths(lo + f * (hi - lo)))
+                }
+                detectTapGestures { at(it.x) }
+            }
+            .pointerInput(Unit) {
+                fun at(x: Float) {
+                    val k = knob.toPx()
+                    val f = ((x - k / 2) / (size.width - k)).coerceIn(0f, 1f)
+                    controller.setReference(a4Tenths(lo + f * (hi - lo)))
+                }
+                detectHorizontalDragGestures(onDragStart = { at(it.x) }) { change, _ -> change.consume(); at(change.position.x) }
+            },
+    ) {
+        val f = ((a4 - lo) / (hi - lo)).toFloat().coerceIn(0f, 1f)
+        Box(Modifier.align(Alignment.CenterStart).padding(horizontal = knob / 2).fillMaxWidth().height(6.dp)
+            .background(Color(Brand.CONTROL), RoundedCornerShape(3.dp)))
+        Box(Modifier.align(Alignment.CenterStart).offset(x = (maxWidth - knob) * f).size(knob)
+            .background(Orange, androidx.compose.foundation.shape.CircleShape))
     }
 }
 

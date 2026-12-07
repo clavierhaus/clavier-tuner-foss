@@ -240,6 +240,7 @@ edge.strobe	Strobe	Strobe	Strobe
 edge.piano	Piano	Klavier	Piano
 edge.noPiano	none	keines	aucun
 a4.window	Tune A4 until the strobe stands still, or set the pitch it should stand at. A new pitch moves every target, the keys already tuned with them.	A4 stimmen, bis der Strobe steht, oder die Tonhöhe setzen, auf der es stehen soll. Eine neue Tonhöhe verschiebt jedes Ziel, auch das der schon gestimmten Tasten.	Accordez A4 jusqu’à ce que le stroboscope s’arrête, ou réglez le diapason auquel il doit se tenir. Un nouveau diapason déplace toutes les cibles, celles des touches déjà accordées aussi.
+a4.offset	The pitch the whole tuning stands on. A new pitch moves every target, the keys already tuned with them.	Die Tonhöhe, auf der die ganze Stimmung steht. Eine neue Tonhöhe verschiebt jedes Ziel, auch das der schon gestimmten Tasten.	Le diapason sur lequel repose tout l’accord. Un nouveau diapason déplace toutes les cibles, celles des touches déjà accordées aussi.
 start.toSample	Still to sample	Noch zu vermessen	Encore à mesurer
 temperament.equal	Equal	Gleichstufig	Égal
 temperament.werckmeister3	Werckmeister III	Werckmeister III	Werckmeister III
