@@ -36,9 +36,12 @@ in any order, each as a single string with the others of the key muted. Let each
 then tap Accept; the key turns green. Done when all eight are green. Before your first tuning, look at the octave
 types under Settings › Stretch.
 
-**Tuning:** the screen follows the key you strike and shows its target. The temperament comes first. When the
-strobe stands still within your tolerance the note is kept; there is nothing to tap. For each new piano, start a
-New Tuning; Continue is only for the piano you sampled. Settings › Help has the quick start.
+**Tuning:** one string per key, the others muted, in any order: strike a key and the screen goes to it and shows
+its target. Every target is computed from the sampling, not from the keys already tuned, so the order changes none
+of them; Settings › Tuning › Temperament first walks the temperament octave first if you prefer it. From C#6 up the
+key's target is set from the key an octave below, so tune that one first. When the strobe stands still within your
+tolerance the note is kept and its key turns green; there is nothing to tap. Unisons are tuned by ear. For each new
+piano, start a New Tuning; Continue is only for the piano you sampled. Settings › Help has the quick start.
 
 ## What it does
 

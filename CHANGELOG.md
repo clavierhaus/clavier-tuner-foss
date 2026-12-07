@@ -7,6 +7,15 @@ reconstructed from the commit history that day.
 
 ## 0.13.0 -- 2026-11-30
 
+### 2026-12-07
+- **The quick start says how a tuning goes** (issue #3): one string per key,
+  the others muted, in any order; Temperament first, under Settings ›
+  Tuning, walks the temperament octave first. The README's quick start says
+  the same, that every target comes from the sampling so the order changes
+  none of them, that from C#6 up the key an octave below is tuned first, and
+  that unisons are tuned by ear; its "The temperament comes first" went, the
+  switch being off unless turned on. No setting changed.
+
 ### 2026-11-30
 - **On the iPhone, About names the commit after the version**, as Android's
   test builds do, so both phones say which code they run. Every push that

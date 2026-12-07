@@ -5,6 +5,7 @@ New in 0.13.0 (under About, the version names the commit this build came from)
 - A key turns green the moment it is caught, and only then.
 - Under the note on the tuning screen: the octave type, the key it is tuned to and how wide. The edge of the tuning screen shows all six octave types.
 - About: Licences and thanks, the works the app is built on, with their licences and our thanks.
+- Help's quick start says how a tuning goes: one string per key, the others muted, in any order.
 
 New in 0.12.0
 - A new way through a tuning. A4 and the sampling are on one start screen: the edge across the top (A4, Temperament, Octaves, the samples), the three steps under it, the whole keyboard at the foot with the next key to sample dotted and named. The tuning screen has the same edge (A4, Octaves, Strobe) and the keyboard at the foot with the keys tuned in green; Progress is gone.
