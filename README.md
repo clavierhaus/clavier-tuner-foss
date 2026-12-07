@@ -38,10 +38,10 @@ types under Settings › Stretch.
 
 **Tuning:** one string per key, the others muted, in any order: strike a key and the screen goes to it and shows
 its target. Every target is computed from the sampling, not from the keys already tuned, so the order changes none
-of them; Settings › Tuning › Temperament first walks the temperament octave first if you prefer it. From C#6 up the
-key's target is set from the key an octave below, so tune that one first. When the strobe stands still within your
-tolerance the note is kept and its key turns green; there is nothing to tap. Unisons are tuned by ear. For each new
-piano, start a New Tuning; Continue is only for the piano you sampled. Settings › Help has the quick start.
+of them; Settings › Tuning › Temperament first walks the temperament octave first if you prefer it. When the strobe
+stands still within your tolerance the note is kept and its key turns green; there is nothing to tap. Unisons are
+tuned by ear. For each new piano, start a New Tuning; Continue is only for the piano you sampled. Settings › Help has
+the quick start.
 
 ## What it does
 
