@@ -33,6 +33,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Text
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import at.clavierhaus.claviertuner.Brand
 import at.clavierhaus.claviertuner.TuningController
 import at.clavierhaus.claviertuner.i18n.K
@@ -270,6 +273,11 @@ fun TuningScreen(
                 )
             }
         }
+        // an open strip or window closes by a tap anywhere outside it, the edge and the buttons above the work included
+        // (Peter, 9 Dec 2026, 18:22: the strobe's window "cannot be closed. Should be either by an obvious X or a tap
+        // outside the window"): this layer lies over the edge, the one in the work's box below over the work
+        if (open == "strobe" || (open == "a4" && onA4))
+            Box(Modifier.fillMaxSize().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { open = null })
         BoxWithConstraints(Modifier.fillMaxSize().padding(top = CORNER_BAND + FLOW_STEP_STRIP + 6.dp, start = 12.dp, end = 12.dp, bottom = 6.dp)) {
             val keyboardH = maxHeight * FLOW_KEYBOARD_SHARE
             Column(Modifier.fillMaxSize()) {
@@ -330,7 +338,14 @@ fun TuningScreen(
                         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { }
                         .padding(10.dp),
                 ) {
-                    StrobeChoice(cfg, onChangeSettings, Modifier.fillMaxSize(), pinPace = t.pace < 1.0)
+                    StrobeChoice(cfg, onChangeSettings, Modifier.fillMaxSize().padding(end = 48.dp), pinPace = t.pace < 1.0)
+                    // and an X that says so, in the strip's corner (18:22)
+                    Box(
+                        Modifier.align(Alignment.TopEnd).size(48.dp)
+                            .clickable { open = null }
+                            .semantics { contentDescription = t(K.crash_close) },
+                        contentAlignment = Alignment.Center,
+                    ) { Text("✕", color = Color(Brand.WHITE), fontSize = 22.sp) }
                 }
             }
             // A4's window in the same place, as high as it needs and never past the work's top, on the key A4 alone; its

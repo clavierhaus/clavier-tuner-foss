@@ -7,6 +7,11 @@ reconstructed from the commit history that day.
 
 ## 0.13.0 -- 2026-11-30
 
+### 2026-12-09
+- **The strobe's choices close as a window should.** An X in the strip's corner
+  closes it, and so does a tap anywhere outside it, the edge above the work
+  included.
+
 ### 2026-12-07
 - **From C#6 to the top the strobe, as on every other key.** The two bars
   that stood there, an experiment since 16 November, left the open source
