@@ -1,19 +1,19 @@
-Clavier Tuner ist eine Stimm-App — frei, quelloffen und auf einem Gedanken gebaut: Die einzige Wahrheit über eine Saite ist die Messung dieser Saite.
+Clavier Tuner ist die erste professionelle Open-Source-Software zum Klavierstimmen: kostenlos, für Klaviertechniker, vom Spinett bis zum Konzertflügel, auf einem Gedanken gebaut: Die einzige Wahrheit über eine Saite ist die Messung dieser Saite.
 
 A4 AUF DER SAITE IHRER WAHL
-Die erste Seite legt die Tonhöhe fest: − oder + tippen oder mit dem Finger über den Streifen darunter wischen. Jede Saite von A4 allein angeschlagen, stehen ihre Teiltöne als Stroboskope da: Bei einer sauberen Saite laufen sie gemeinsam und stehen gemeinsam still, ein falscher Teilton schwebt für sich. Nehmen Sie die sauberste als Referenz.
+Die Tonhöhe mit − und + einstellen oder mit dem Finger darüber wischen. Jede Saite von A4 allein anschlagen und stimmen, bis der Strobe stillsteht.
 
 ZUERST MESSEN
-Einzelne Saiten anschlagen, die übrigen abgedämpft: auf jedem Klavier dieselben acht Tasten, C1, C2, C3, A3, C4, C5, C6 und G6, rot auf der Tastatur unten, bis sie vermessen sind, dann grün; weitere Tasten dürfen dazukommen. Aus diesen Saiten misst die App die Inharmonizität Ihres Klaviers und bestimmt, wohin jeder Ton gehört, bevor der erste gestimmt wird. Die Spreizung kommt von diesem Instrument, nicht aus einer Tabelle. Jede Taste zeigt an, wann ihre Messung fertig ist.
+Einzelne Saiten anschlagen, die übrigen abgedämpft: auf jedem Klavier dieselben acht Tasten, C1, C2, C3, A3, C4, C5, C6 und G6, rot auf der Tastatur unten, bis sie vermessen sind, dann grün; weitere Tasten dürfen dazukommen. Aus diesen Saiten misst die App die Inharmonizität Ihres Klaviers und bestimmt, wohin jeder Ton gehört, bevor der erste gestimmt wird. Die Spreizung kommt von diesem Instrument, nicht aus einer Tabelle.
 
-NACH DEM STROBOSKOP STIMMEN
-Die App folgt der angeschlagenen Taste und hört auf den Teilton, auf den ein Stimmer in dieser Lage hört. Das Stroboskop zeigt diesen Teilton gegen sein Ziel auf ein Zehntel Cent, 47-mal in der Sekunde — eine Saite, die schwankt, wird schwankend gezeigt. Die übrigen Teiltöne der Saite stehen daneben, jeder in seinem Band: Eine saubere Saite ist ein Muster, das zum Stillstand kommt, ein falscher Teilton ist der, der aus dem Takt fällt. Steht das Stroboskop, ist der Ton drin, und die App merkt ihn sich. Kein Assistent, kein als Zahl verkleidetes Urteil.
+NACH DEM STROBE STIMMEN
+Die App folgt der angeschlagenen Taste und hört auf den Teilton, auf den ein Stimmer in dieser Lage hört. Der Strobe zeigt diesen Teilton gegen sein Ziel auf ein Zehntel Cent, 47-mal in der Sekunde; eine Saite, die schwankt, wird schwankend gezeigt. Ein Strobe, die tiefsten Teiltöne oder jeder Teilton, jeder in seinem Band: Eine saubere Saite ist ein Muster, das zum Stillstand kommt, ein falscher Teilton ist der, der aus dem Takt fällt. Steht der Strobe innerhalb Ihrer Toleranz still, ist der Ton gestimmt und seine Taste wird grün.
 
-IHR KLAVIER, IHR TELEFON
-Der Rand oben zeigt, worauf diese Stimmung gestimmt wird — A4, die Temperaturoktave, die Oktavtypen —, ein Tippen ändert sie. Oktavtyp und Weite je Lage (2:1 bis 10:5, die Doppeloktave 4:1, die Duodezime 3:1), der Übergang von umsponnenen zu blanken Saiten, die Toleranz: Die App führt sie als Einstellungen, die Messung entscheidet den Rest. Die Sitzung bleibt in einer versiegelten Datei auf dem Telefon; morgen geht es weiter, wo Sie aufgehört haben. Kein Konto, kein Server, nichts verlässt das Telefon. Das Mikrofon wird roh gelesen, jede Klangbearbeitung ist abgeschaltet.
+IHR KLAVIER, IHR GERÄT
+Der Rand oben zeigt, worauf diese Stimmung gestimmt wird: A4, die Temperaturoktave, die Oktavtypen. Ein Tippen ändert sie. Oktavtyp und zusätzliche Spreizung an drei oder sechs Punkten des Tonumfangs, von 2:1 bis 10:5, die Doppeloktave 4:1 und die Duodezime 3:1; das Vermessen schlägt den Oktavtyp des Basses aus Ihren Saiten vor. Gleichstufige Temperatur. Die Stimmung bleibt in einer versiegelten Datei auf dem Gerät; morgen geht es weiter, wo Sie aufgehört haben. Kein Konto, kein Server, nichts verlässt das Gerät. Das Mikrofon wird unbearbeitet gelesen, ohne Pegelregelung und Rauschunterdrückung, wo immer das Gerät es zulässt.
 
 EHRLICH DARIN, WAS SIE NICHT IST
-Vorstimmen ist mit Absicht nicht vorgesehen: Ein Klavier weit weg von der Stimmhöhe braucht zuerst ein Vorstimmen. Chöre werden nach dem Gehör gestimmt, wie es sich gehört.
+Vorstimmen ist mit Absicht nicht vorgesehen: Ein Klavier weit weg von der Stimmhöhe braucht zuerst ein Vorstimmen. Chöre werden nach dem Gehör gestimmt.
 
-OFFEN
-Die ganze Engine ist veröffentlicht, mit ihren Tests und den Dokumenten, an denen sie gemessen wird. Wer wissen will, wie eine Zahl auf dem Schirm zustande kam, kann es nachlesen.
+KOSTENLOS UND OPEN SOURCE
+Clavier Tuner ist kostenlos: kein Preis, kein In-App-Kauf, kein Abo, keine Werbung, kein Konto. Und der Code ist offen (Apache 2.0): die Engine, ihre Tests und die Dokumente, an denen sie gemessen wird, sind öffentlich, für jeden zum Lesen, Prüfen und Bauen. Professionelle Software für Klaviertechniker, kostenlos.
