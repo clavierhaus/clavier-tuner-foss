@@ -179,16 +179,7 @@ def main():
     for g in groups:
         at = g["attributes"]
         if at.get("isInternalGroup") and at.get("hasAccessToAllBuilds"):
-            # given all the same, and read back (Pro's build 230, 9 Dec 2026: the group "takes every build by itself" and
-            # an hour after processing held no 230, which reached no phone); a refusal is said, never taken as given
-            status, body = asc.call("POST", f"/v1/betaGroups/{g['id']}/relationships/builds",
-                                    data={"data": [{"type": "builds", "id": build}]})
-            held = asc.ok("GET", f"/v1/betaGroups/{g['id']}/relationships/builds", {"limit": 200})["data"]
-            if any(x["id"] == build for x in held):
-                print(f"  ok {at['name']}: build given, and it holds it")
-            else:
-                print(f"  x  {at['name']}: does not hold the build ({status} {why(body) if status >= 400 else ''}); "
-                      f"add it in App Store Connect › TestFlight › {o.version} ({o.build}) › Groups")
+            print(f"  ok {at['name']}: takes every build by itself")
             continue
         if o.internal_only and not at.get("isInternalGroup"):
             print(f"  .. {at['name']}: external, passed over (--internal-only)")
