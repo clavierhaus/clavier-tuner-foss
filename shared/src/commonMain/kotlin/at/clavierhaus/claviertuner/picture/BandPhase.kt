@@ -14,9 +14,9 @@ package at.clavierhaus.claviertuner.picture
  * hours old. That ties the whole elapsed session to every whisper in the live
  * reading — with the clock an hour old a rate moving by a thousandth of a hertz
  * moves the pattern three and a half periods between two frames. Mistral's bench
- * read of the 93 frames of `docs/screens/p8pro-20261006/` measured segment phases
- * of 248, 332, 186, 0, 370, 349, 66, 180 px in the window where the target stood
- * at the string's own measured 439.2 Hz and the pattern should not have moved at
+ * read of the 93 frames of a screen recording of 6 Oct 2026 (since removed with the
+ * recordings it showed) measured segment phases of 248, 332, 186, 0, 370, 349, 66,
+ * 180 px in the window where the target stood at the string's own measured pitch and the pattern should not have moved at
  * all. The arrival is read by motion's absence, and motion's absence could not be
  * drawn.
  *
