@@ -17,7 +17,7 @@ import kotlin.test.fail
 /**
  * A sampled string struck again, and the next strike before the new measurement is complete: what is
  * kept is the string measured from everything heard up to that strike, not the measurement of the
- * decision 0.85 s after its own (PIANO findings §29: in the bass 10.6 % off the full measurement,
+ * decision 0.85 s after its own (Pro docs/FINDINGS.md §29: in the bass 10.6 % off the full measurement,
  * median of 209 recordings, where the strikes of one string agree to 1.3 %). The 225's B0, left string
  * (22 Sept): struck, measured in full and accepted; struck again, and that strike struck again 1.1 s
  * after itself, before the half second of history the measurement needs to call itself complete

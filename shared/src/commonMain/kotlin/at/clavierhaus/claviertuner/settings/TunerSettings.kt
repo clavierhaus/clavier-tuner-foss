@@ -175,7 +175,7 @@ data class TunerSettings(
     val octaveMiddle: OctaveType = OctaveType.O4_2,
     /**
      * 4:1 by default since 23 Oct 2026 (Peter, at the Steinway B: "4:2 should stay, but treble default
-     * should go to 4:1"); 4:2 from 4 Oct stood 3.4 c sharp of the 225 as tuned (PIANO findings §32)
+     * should go to 4:1"); 4:2 from 4 Oct stood 3.4 c sharp of the 225 as tuned (Pro docs/FINDINGS.md §32)
      * and stays a choice, as do 3:1 and the rest.
      */
     val octaveTreble: OctaveType = OctaveType.O4_1,
@@ -344,7 +344,7 @@ data class TunerSettings(
         /**
          * With [strobeTogether], the row waits for its slowest band no longer than this, seconds, after its first band
          * came up; a band read later joins on its own. The slowest first readings of the strobe on the 225's single
-         * strings were 0.77 s (C3, partial 8) and 0.83 s (C2, partial 8) after the strike (PIANO findings §34).
+         * strings were 0.77 s (C3, partial 8) and 0.83 s (C2, partial 8) after the strike (Pro docs/FINDINGS.md §34).
          */
         const val STROBE_TOGETHER_WAIT_S = 0.8
         /** Help's text size runs from [MIN_HELP_SP] to [MAX_HELP_SP] in steps of [HELP_SP_STEP] (Peter, 12 Oct 2026: 12 to 22). */
@@ -356,9 +356,9 @@ data class TunerSettings(
         /**
          * The octave types offered per region (30 Oct 2026, Peter: "check our offered choices against real usability
          * in the respective registers and reduce those choices"). Every type was offered everywhere until then. What
-         * is kept is what the strings of three small pianos and that piano sound: of each type's two meeting partials,
+         * is kept is what the strings of three small pianos sound: of each type's two meeting partials,
          * how often both stand within 20 dB of their string's loudest, per register (Pro research/ProbeOctaveStyle.kt;
-         * the Knight upright of VCSL, BiVib's Yamaha DU1A at two strengths, the a small grand A0-A4; Pro docs/STRETCH.md
+         * the Knight upright of VCSL, BiVib's Yamaha DU1A at two strengths; Pro docs/STRETCH.md
          * §8). In the bass A0-B1, 4:2, 6:3 and 10:5 are heard in 62-100 % of the octaves, 2:1 in 37-73 % (the first
          * partial is weak there) and 8:4 in 6-62 %; at the temperament octave A3-A4, 2:1 in 72-100 %, 4:2 in 18-42 %,
          * 6:3 in 0-16 %; in the treble A#4-B5, 2:1 in 75-100 %, 4:1 in 66-85 %, 3:1 in 64-66 %, 4:2 in 16-28 % on the
@@ -439,7 +439,7 @@ data class TunerSettings(
      * at C8 above, in equal steps by key between. Every octave's target lies this share of the way from where the
      * middle's type makes it beatless to where the outer type does ([TuningSession.curveTargetF1]), so no key
      * differs from its neighbour by more than one step and there is no border anywhere. Measured, not chosen:
-     * TuneLab's targets on that piano (9 Oct, 3-part tuning 6:3 / 4:2 / 4:1, its own inharmonicity samples) put
+     * TuneLab's targets (9 Oct, 3-part tuning 6:3 / 4:2 / 4:1, its own inharmonicity samples; recordings since removed from the corpus, to be measured again) put
      * the octaves on this straight line from G#3 (share −0.05) to A0 (1.00) within 0.05 from F1 to G#3 except at
      * its own inharmonicity breaks (Pro `docs/STRETCH.md`); its manual says the same in words —
      * the lowest and highest intervals beatless, the rest blended gradually, note by note. 0 in the temperament

@@ -41,7 +41,7 @@ class FalseBeatTallyTest {
 
     /**
      * A rate that does not repeat is not a rate (the Core Directive; FALSE-BEATS §3): three strikes
-     * agreeing on 0.63 / 0.63 / 0.68 Hz are that piano's E6 and are claimed; three at 0.74, 0.59
+     * agreeing on 0.63 / 0.63 / 0.68 Hz are a false E6 and are claimed; three at 0.74, 0.59
      * and 1.01 are the Bösendorfer A3's slow fundamental caught in early windows and are not.
      */
     @Test

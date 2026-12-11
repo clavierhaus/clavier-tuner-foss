@@ -181,14 +181,14 @@ rule is taken out:
   spread (median absolute deviation × 1.4826) of its last half second of
   shown readings, kept by the controller per shown partial (`ReadingSpread`),
   cleared at a strike, dropped with the partial. A loud partial is a needle
-  (0.01–0.3 c on that piano's F3), a partial at the room's floor a wide, low
+  (0.01–0.3 c on a clean F3), a partial at the room's floor a wide, low
   bell (0.5–1.4 c of spread, ±2–3 c of wander). A bell more than
   `WIDE_FACTOR` (3×) wider than the narrowest counted one, and over
   `WIDE_CENTS` (0.5 c), is *wide*: it does not anchor the line and does not
   veto "on" — a needle outranks a wide bell. The picture says only the width;
   it does not say why a bell is wide (the floor, a false string and three
   strings struck together all widen it, and width and depth over the floor
-  do not tell them apart on that piano session).
+  do not tell them apart).
 - **the anchor is a trusted reading** (3 Oct, evening): a partial standing
   less than `ANCHOR_DEPTH_DB` (25 dB, the depth `CleanReading` trusts a
   reading at) over the noise beside it does not anchor the line, however

@@ -702,7 +702,7 @@ reconstructed from the commit history that day.
   gone with the sound. A loud partial is a needle; a partial at the room's
   floor is a wide, low bell whose wandering says "I am quiet", not "the string
   moved". A bell much wider than the narrowest neither anchors the line nor
-  vetoes "on" — a needle outranks a wide bell. Measured on that piano's F3:
+  vetoes "on" — a needle outranks a wide bell. Measured on a clean F3:
   the loudest partial 0.01–0.17 c wide, the loud ones under half a cent, the
   floor-huggers 0.5–1.4 c.
 - **A4 leaves the settings.** It is the piano's, set at the hub from a single
@@ -729,7 +729,7 @@ reconstructed from the commit history that day.
 - **A partial decaying onto the room's floor is no longer called false.** The
   false-beat verdict is the spread of a partial's readings over two seconds;
   as a partial fades to within 15 dB of the noise beside it, the floor's phase
-  scatters the reading by a cent and more, and on that piano's clean F3 the
+  scatters the reading by a cent and more, and on a clean F3 the
   engine called 22 partials false over nine single-string recordings, every one of
   them past 4.6 s into the strike — the red-violet bells and chips Peter saw on
   a string with no false beat. Now a reading counts towards the spread only
@@ -823,7 +823,7 @@ reconstructed from the commit history that day.
 ### 2026-10-01 (evening)
 - **Reverted within the hour: taking the reference from `measurements[A4]`.** It
   replaced a reference that was knowably wrong (the 440 default) with one nobody
-  can vouch for: on that piano session it found 439.6 Hz, a figure Peter had
+  can vouch for: on one session it found 439.6 Hz, a figure Peter had
   never seen and 0.7 cents from the 439.418 the recordings measure across nine
   single-string recordings. A reference from an unidentified strike is not a
   measurement — it only looks like one, which is worse. **Where the reference
@@ -907,7 +907,7 @@ reconstructed from the commit history that day.
 - Reverted within the hour: a guard that placed a measured partial by the
   string's fitted inharmonicity when the stored reading disagreed with the fit.
   It rested on a claim that is false — that partial 2 cannot sit below twice
-  partial 1 — and that piano's own clean F3 does exactly that, by 0.3 c,
+  partial 1 — and a clean F3 does exactly that, by 0.3 c,
   because a real string's fundamental runs about a cent sharp of the
   stiff-string model (measured: every other partial within 0.13 c, the
   fundamental +0.99). The guard then substituted a fitted series for good
@@ -919,7 +919,7 @@ reconstructed from the commit history that day.
   Its target comes from the interval it must make; the note's place on the curve
   and a measured string's own table are different numbers, and the screen was
   taking the fundamental from one and the rest from another. The row being tuned
-  could therefore disagree with the bell directly above it — on that piano's F3,
+  could therefore disagree with the bell directly above it — on an F3,
   697.0 against 697.77 — and the partials of one clean string scattered over
   2.5 cents. Anchored, the same string's partials stand together within 0.24 c.
   The partials' cents were also measured against the bare harmonic k·f1, which
@@ -933,7 +933,7 @@ reconstructed from the commit history that day.
   seconds and the hop, not written as a count.
 - A reading stands for half a second after its partial was last read, then
   goes: numbers no longer sit on the screen looking live seconds after the
-  sound has died. Found at that piano, where it made the screen unusable as
+  sound has died. Found at the piano, where it made the screen unusable as
   a measuring instrument.
 - A partial called false stays false until its spread has clearly fallen
   (0.5 c out, 0.3 c back in): the list under the bell no longer flickers at
@@ -965,7 +965,7 @@ reconstructed from the commit history that day.
   the same way, each carrying a language whole or not at all), the regional
   chain de-CH → de → en, `Strings.missing()` for "not available yet",
   gettext .po export and import in `scripts/i18n.py`, a version per table.
-- Record Strikes: the piano *a small grand*; the study *Every string* — left,
+- Record Strikes: the study *Every string* — left,
   centre and right of every key alone, then the key as it stands, only the
   strings the key has (the two- and three-string floors); the study *Drift*
   — the A's and C's as they stand, sixteen keys.

@@ -76,7 +76,7 @@ class CleanReadingTest {
      * floor is built as the recordings show it — not white, but many weak
      * steady components spread over the ±85 c the reader's neighbour probes
      * cover, together [floorDb] under each partial's first level. On the
-     * that piano's nine F3 recordings (30 Sept, read with the engine on 3 Oct) the
+     * nine F3 recordings (30 Sept, read with the engine on 3 Oct; no longer in the corpus) the
      * largest two-second spread of any partial was 0.22–0.30 c while it
      * stood 25 dB or more over the noise beside it, 0.27–0.52 c at 20 dB
      * and 0.32–0.88 c at 15 dB, and the engine called 22 partials false over

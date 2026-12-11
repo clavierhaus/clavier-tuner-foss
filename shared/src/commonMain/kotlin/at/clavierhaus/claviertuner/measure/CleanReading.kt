@@ -24,7 +24,7 @@ import kotlin.math.sqrt
  * is judged only from readings in which the partial stands
  * [JUDGE_OVER_NOISE_DB] over the noise beside it. A partial decaying onto
  * the room's floor scatters by the floor's phase, not the string's: on the
- * that piano's clean F3 (nine single-string recordings of 30 Sept 2026, read 3 Oct)
+ * clean F3 (nine single-string recordings of 30 Sept 2026, read 3 Oct; recordings since removed from the corpus, to be measured again)
  * the largest two-second spread of any partial was 0.22–0.30 c while it
  * stood 25 dB or more over the noise beside it, 0.27–0.52 c at 20 dB, and
  * 0.32–0.88 c at 15 dB — three partials of one recording were called false for
@@ -80,7 +80,7 @@ class CleanReading(
         val disagrees: Boolean,
         /**
          * Beating on its own: the band power swings at 0.5-8 Hz with the second plane within 10 dB
-         * ([BeatMeasure], the ear's criterion from PIANO findings §8), called from a window of
+         * ([BeatMeasure], the ear's criterion), called from a window of
          * sustained readings and held until the index has fallen under [CLEAR_INDEX]. Until 8 Oct
          * 2026 this was a spread of the frequency reading over 0.5 c, which coloured clean strings
          * and missed audible beats (§20, §21).
@@ -249,7 +249,7 @@ class CleanReading(
         // Steady enough to be averaged in: read within STEADY_CENTS over the strike and not beating
         // on its own. The two are different questions -- a partial dying through its reader's filter
         // scatters by whole cents and must not anchor the string (the test of the stand-in), while a
-        // false partial can read within 0.35 c and still beat audibly (E6 on that piano's left A4) --
+        // false partial can read within 0.35 c and still beat audibly --
         // and until 8 Oct 2026 one spread line answered both.
         val steady = parts.filter { it.present && it.cents != null && it.spreadCents != null && it.spreadCents < STEADY_CENTS && !((alone && falseNow[it.k]) || it.k in known) }
         if (steady.isEmpty()) return Result(null, parts)
@@ -289,13 +289,13 @@ class CleanReading(
         /**
          * A reading goes into the beat's window only while the partial stands this far over the
          * noise beside it. The reader's own gate is 10 dB and the spread's judge 25; the beat sits
-         * between, measured on the recordings (8 Oct 2026): that piano's E6 stands 22-24 dB over the
+         * between, measured on recordings of 8 Oct 2026 since removed from the corpus, to be measured again: a false E6 stood 22-24 dB over the
          * noise through its one window and must be kept, and the strays -- a clean F3's partial
          * at 7 s into its decay, C7's listened partial at the end of a session -- are read in the
          * 10-15 dB tail, where the power is as much the room's as the string's.
          */
         const val BEAT_OVER_NOISE_DB = 15.0
-        /** The beat is measured from readings this long after the strike: the attack's transient is not a plane (PIANO findings §3, §8). */
+        /** The beat is measured from readings this long after the strike: the attack's transient is not a plane. */
         const val SUSTAIN_S = 1.0
         /** … and every this many hops, a quarter second: a verdict four times a second is as often as the eye reads it. */
         const val BEAT_EVERY_HOPS = 12L

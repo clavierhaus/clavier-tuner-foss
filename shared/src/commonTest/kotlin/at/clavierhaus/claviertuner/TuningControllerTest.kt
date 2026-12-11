@@ -257,7 +257,7 @@ class TuningControllerTest {
      * the dead one, is the same string seen another way: it must not move.
      * Until 3 Oct 2026 the clean partials were read against the model's
      * series for the whole strike, and the stand-in carried the model's
-     * error at its partial — on that piano's F3-C-s1 through the probe the
+     * error at its partial — on a recorded F3 through the probe the
      * reading hopped 8 c as partial 1 stood in for partial 4 at 5.76 s.
      */
     @Test
@@ -449,7 +449,7 @@ class TuningControllerTest {
     /**
      * Superseded 4 Oct 2026. This test asserted the opposite — that a string
      * 70 cents off its target is *not* read and only placed coarsely by the
-     * finder ("70 cents off is outside the band"). At that piano that evening
+     * finder ("70 cents off is outside the band"). At the piano that evening
      * Peter found what that costs: "In the beginning there was nothing except
      * 'flat'. Only when tuning up did the bells appear." The band is the
      * reader's, around where it listens, and is no statement about what the
@@ -459,7 +459,7 @@ class TuningControllerTest {
     /**
      * Superseded 4 Oct 2026. This test asserted the opposite — that a string
      * 70 cents off its target is *not* read and only placed coarsely by the
-     * finder ("70 cents off is outside the band"). At that piano that evening
+     * finder ("70 cents off is outside the band"). At the piano that evening
      * Peter found what that costs: "In the beginning there was nothing except
      * 'flat'. Only when tuning up did the bells appear." The reader's band is
      * the reader's and says nothing about what the piano may be standing at
@@ -778,7 +778,7 @@ class TuningControllerTest {
         // the partial table of a measured string is its own. The two are not the same
         // number, and before 30 Sept the table showed the second while the bell used
         // the first, so the row being tuned disagreed with the bell above it -- on the
-        // that piano's F3, 697.0 against 697.77, and a clean string's partials scattered
+        // F3 of 30 Sept 2026, 697.0 against 697.77, and a clean string's partials scattered
         // over 2.5 cents instead of standing together within 0.24.
         val (c, _) = controller()
         c.restore(SessionSnapshot(0, a4, 53, listOf(
@@ -817,7 +817,7 @@ class TuningControllerTest {
      * reasonably fast, significantly faster than now"). G#4 is read on its fundamental, 418 Hz here:
      * until then the reader's four stages waited twenty time constants after the strike, 0.52 s,
      * before reading anything. The strobe's reader is a window now whose length is the time the
-     * neighbouring key needs to lie outside it, 0.16 s at 418 Hz (PIANO findings §27). And it
+     * neighbouring key needs to lie outside it, 0.16 s at 418 Hz (Pro docs/FINDINGS.md §27). And it
      * reads the string from its first reading on: a wrong number shown earlier in place of a right
      * one later is what Amendment 3 forbids, and the faster strobe must not buy its speed with one.
      */
@@ -844,7 +844,7 @@ class TuningControllerTest {
      * Another key struck: the screen follows it once the identifier has named it, 0.28 s after the
      * strike, and the strobe's reader is moved there. Until 17 Oct 2026 the move emptied its filter
      * while the wait still ran from the strike, which is where the walk's wrong first readings in the
-     * bass came from (PIANO findings §27: B1 +8.2 c with half the wait). The window holds the
+     * bass came from (B1 +8.2 c with half the wait, on recordings since removed from the corpus). The window holds the
      * samples it has heard and reads them again at the new key's partial, so the strobe is up as soon
      * as the key is named, and right.
      */
@@ -861,7 +861,7 @@ class TuningControllerTest {
         val g4 = curveF1(67, listOf(measuredString(69, a4, 8e-4), measuredString(68, et(68), 7e-4), measuredString(67, et(67), 7e-4)), settings)
         c.hear(src, SyntheticString.strike(g4 * 2.0.pow(3.0 / 1200), 7e-4, 3.0))
         val followedAt = midi.first { it.first > 0.3 && it.second == 67 }.first
-        // named from the fourth hop after the strike (30 Oct 2026, PIANO findings §35): from the eighth, 0.26 s
+        // named from the fourth hop after the strike (30 Oct 2026, Pro docs/FINDINGS.md §35): from the eighth, 0.26 s
         assertTrue(followedAt - 0.3 <= 0.22, "G4 named %.2f s after the strike".format(followedAt - 0.3))
         val live = trail.filter { it.first >= followedAt && it.second.live }
         val first = live.first()

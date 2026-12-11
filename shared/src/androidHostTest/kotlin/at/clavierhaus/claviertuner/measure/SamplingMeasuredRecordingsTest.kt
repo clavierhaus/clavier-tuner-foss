@@ -18,7 +18,7 @@ import kotlin.test.fail
 
 /**
  * A sampled string is measured when more sound no longer changes it (Peter, 18 Oct 2026, 15:52;
- * PIANO findings §30), and the page is told: measuring while it still changes, measured once it
+ * Pro docs/FINDINGS.md §30), and the page is told: measuring while it still changes, measured once it
  * does not. On the 225's strings of 22 Sept, C4's centre string and A#1's left string: each is
  * measured before the fixed 2.5 s that stood until then and not before the half second of history
  * the criterion needs after the decision (0.853 + 0.512 s) -- both at 1.38 s on 18 Oct 2026, the

@@ -344,7 +344,7 @@ internal fun SamplingPage(
                         }
                         Spacer(Modifier.width(12.dp))
                         // how far the caught string's measurement has got (18 Oct 2026: a tuner could not
-                        // know that the string must ring on until it is measured; PIANO findings §29-30):
+                        // know that the string must ring on until it is measured; Pro docs/FINDINGS.md §29-30):
                         // measuring while more sound still changes it, measured once it does not, and
                         // short when the next strike came first
                         Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {

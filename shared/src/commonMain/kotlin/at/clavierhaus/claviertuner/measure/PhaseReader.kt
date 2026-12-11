@@ -55,7 +55,7 @@ import kotlin.math.sqrt
  * neighbouring key, and everything beyond lies under the window's -92 dB sidelobes. After a
  * strike the rates are read once the window holds nothing from before it, which is its own
  * length and no longer: 0.38 s on A0-B1, 0.23 s on the temperament octave, the same string once
- * settled (0.01 c median on 197 readings; PIANO findings §27). A struck test tone is read
+ * settled (0.01 c median on 197 readings; Pro docs/FINDINGS.md §27). A struck test tone is read
  * exactly from the first reading on, so what the window shows in a strike's first moments is
  * those moments, which the four stages wait out. The level, the noise beside the partial and
  * the presence gate stay the four stages' (Law 4). The window keeps the samples it has heard,
@@ -353,14 +353,14 @@ class PhaseReader(
          * After a strike, rates are skipped for this many time constants of each filter stage,
          * times the stages: twenty in all, 3.2 / bandHz seconds -- 1.33 s at A0's sixth partial
          * (165 Hz, band 2.4 Hz), 0.5 s at 220 Hz, 0.2 s at 525 Hz. This is the strike-to-strobe
-         * latency the tuner sees, measured on that piano's strings of 9 Oct 2026 as exactly this
-         * number plus the memory (PIANO findings §24: 1.37 s at A0, 0.60 at C2, 0.36 from G#2 up).
+         * latency the tuner sees, measured on 9 Oct 2026 as exactly this number plus the memory
+         * (1.37 s at A0, 0.60 at C2, 0.36 from G#2 up; recordings since removed from the corpus, to be measured again).
          * Halving it was tried that day: the first readings after the skip were then the
          * transient and not the string -- +27 c decaying to +2 over half a second on B1, −13 to
          * −1 on C2 -- a wrong number shown earlier in place of a right one later, which Amendment
          * 3 forbids. The latency is the price of the band's width in hertz at low frequencies,
          * and a change goes through the band, measured, not through this number.
-         * Corrected 17 Oct 2026 (PIANO findings §27): those first readings were the reader's
+         * Corrected 17 Oct 2026 (Pro docs/FINDINGS.md §27): those first readings were the reader's
          * [retarget] when the walk's key was named, 0.28 s after the strike, emptying the filter
          * while the skip still counted from the strike; with the skip counted from the move as
          * well, half of it read B1 −0.3 c. The skip stays for the four stages; the strobe reads

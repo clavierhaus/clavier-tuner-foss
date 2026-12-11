@@ -137,7 +137,7 @@ fun TuningPictureView(
             // partials came to a complete standstill on new Heller strings; "even if it worked, what help
             // would it give to a tuner?"). The strobe stays where it is; the left side is left blank, and
             // Their drawing was taken out on 24 Oct 2026 (Peter: "Die Glocken entfernen"); why they moved where
-            // the strobe stood is not shown from a recording (PIANO findings §33).
+            // the strobe stood is not shown from a recording (Pro docs/FINDINGS.md §33).
             if (left != null) Place(0.00f, 0.24f, 0.48f, 0.74f) { Panel { left() } }
             Place(0.52f, 0.00f, 0.48f, 0.98f) { Panel { if (strobe != null) strobe() else Bands(p, marks, together) } }
         } else if (hint != null) Place(0.00f, HINT_BAND + 0.02f, 1.00f, 0.98f - HINT_BAND) {

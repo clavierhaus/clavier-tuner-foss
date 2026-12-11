@@ -79,7 +79,7 @@ private val sample = SessionSnapshot(
     currentMidi = 66,
     measurements = listOf(
         NoteMeasurement(69, 443.02, 4.1e-4, 0.12, listOf(MeasuredPartial(1, 0.0, 0.0, 3.2), MeasuredPartial(2, 0.713, -4.5, 2.9)), 1_789_000_000_000L,
-            // the string's false beats as sampling claimed them: that piano's left A4 (findings §8)
+            // the string's false beats as sampling claimed them: a left A4 string, 30 Sept 2026
             falseBeats = listOf(FalseBeat(2, 0.549, 9.2), FalseBeat(3, 0.685, 3.5))),
         NoteMeasurement(68, 418.11, 3.9e-4, 0.31, listOf(MeasuredPartial(1, 0.0, 0.0, 2.7)), 1_789_000_100_000L),
     ),

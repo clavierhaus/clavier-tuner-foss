@@ -76,7 +76,7 @@ class TuningController(
         const val DETECT_SAMPLES = 16384
         /**
          * ... from this many hops after the strike to this many (1.5 s) ... Four hops (85 ms) since 30 Oct 2026, eight
-         * (half the window) before: on every key of the 225 (22 Sept, 193 recordings; PIANO findings §35) the key is
+         * (half the window) before: on every key of the 225 (22 Sept, 193 recordings; Pro docs/FINDINGS.md §35) the key is
          * named at 171 ms median instead of 256, a wrong key named first on 1 recording as before, none fewer named.
          * Asked every hop, or two in a row instead of three, it named the key sooner still and a wrong key first on 5-17 % of them.
          */
@@ -126,7 +126,7 @@ class TuningController(
          * can say: I have captured all measurable partials"). Until then it was measured once more
          * at a fixed 2.5 s, and an Accept followed by the next strike sooner kept the measurement of
          * the decision: in the bass B 10.6 % off the full one (median of 209 recordings), where a
-         * string's strikes agree to 1.3 % (PIANO findings §29).
+         * string's strikes agree to 1.3 % (Pro docs/FINDINGS.md §29).
          */
         const val SAMPLE_STEP_HOPS = 12L
         /**
@@ -855,7 +855,7 @@ class TuningController(
      * with where it actually heard each partial as soon as it arrives. A
      * place to listen is not a reading and never reaches the screen.
      *
-     * Earned at that piano, 4 Oct 2026, 17:11 (Peter): "In the beginning
+     * Earned at the piano, 4 Oct 2026, 17:11 (Peter): "In the beginning
      * there was nothing except 'flat'. Only when tuning up did the bells
      * appear" — a string 45 cents below its target was outside every one of
      * the ±25 cent bands, so the picture had nothing to draw.
@@ -975,8 +975,7 @@ class TuningController(
         // curve, and they differ by the width the tuner asked for. Left unanchored
         // the table contradicted the bell -- partial 4 shown 0.8 Hz from the target
         // it was actually being tuned to -- and the partials of one clean string
-        // scattered over 2.5 cents (30 Sept, F3 on that piano, where the same
-        // string's partials agree to 0.24 c once anchored).
+        // scattered over 2.5 cents (30 Sept 2026).
         _targets.value = anchored(
             s.predictedPartials(midi, highestPartial(f1).coerceAtLeast(listening.k)),
             listening.k, listening.targetHz,
@@ -1301,9 +1300,8 @@ class TuningController(
      * generation, and the rest of the hop it falls in returns at the generation check (the note
      * may have changed): the clean partials and the bells then missed that hop of sound, and their
      * readers lost their phase across it. Sampling published twice per strike that way, at the catch
-     * and at the remeasure, and that piano A4 left string's partial-3 false beat, which stands at
-     * the detector's line on its first strike, was claimed or not by whether a hop was lost at
-     * 1.4 or at 2.5 s. Sampling's catch and its remeasure are published here.
+     * and at the remeasure, so a false beat standing at the detector's line on its first strike was
+     * claimed or not by whether a hop was lost. Sampling's catch and its remeasure are published here.
      */
     private val afterHop = ArrayList<() -> Unit>()
 
@@ -1481,8 +1479,8 @@ class TuningController(
         var cleanStrike = -1L
         val shownHeld = HashMap<Int, PhaseReader.Reading>()
         // when each shown partial was last actually read: a reading not refreshed within
-        // HOLD_HOPS is stale and is dropped rather than stood there looking live (30 Sept,
-        // at that piano: numbers still on screen seconds after the sound had died)
+        // HOLD_HOPS is stale and is dropped rather than stood there looking live (30 Sept
+        // 2026: numbers still on screen seconds after the sound had died)
         val shownAt = HashMap<Int, Long>()
         // how well each shown partial is read: the spread of its last half second, cleared
         // at a strike and dropped with the partial (the bell's width, docs/UI.md)
@@ -1780,8 +1778,8 @@ class TuningController(
                 // false beats are measured (Peter, 6 Oct 2026, 10:26: "in measurement we only measure
                 // inharmonicity and partial truth/false beats"). It ran "only while tuning" from 28 Sept
                 // (dfe615a, written about the combined hz, before the sampling page had a picture to put a
-                // false beat on), and so the page could never mark one -- that piano's left A4 string beats
-                // at E6 at 0.67 Hz on all three strikes of 30 Sept and the screen had nowhere to say so.
+                // false beat on), and so the page could never mark one, and a string's false beat found while
+                // sampling had nowhere on the screen to be said.
                 // Nothing kept depends on the reading here: while sampling, Accept keeps the strike's own
                 // StringMeasure and the key is caught by the identifier, not read from _liveHz.
                 var combinedHz: Double? = null
@@ -1796,7 +1794,7 @@ class TuningController(
                         // read, said against the new targets (CleanReading.target's own shift). While
                         // sampling, a strike is published twice -- caught, then remeasured with the
                         // decay in -- and each publish minted a generation; with reset on every one the
-                        // window was wiped mid-strike, partial 3 of that piano's left A4 left the
+                        // window was wiped mid-strike, a false partial left the
                         // presence gate before a window could stand again, and no false beat was ever
                         // tallied in sampling (the probe of 6 Oct 2026: k3 spread 0.19 c at 2.1 s,
                         // gone at 3.0 s on every strike; partial 1 tallied on 2 strikes of 3 where it
@@ -1937,7 +1935,7 @@ class TuningController(
         activeHz?.let { read[activeK] = it }
         for ((k, r) in held) read[k] = r.hz
         // against the partial's own target, not against k * f1: the harmonic is not
-        // where a piano string puts its partials (F3 on that piano stands 11.7 c above
+        // where a piano string puts its partials (a middle string stands some 12 c above
         // it at partial 8), so measuring from it made every clean string read sharp
         // the level of each partial from the finder when it ran this hop, else the last known
         if (finder != null) {

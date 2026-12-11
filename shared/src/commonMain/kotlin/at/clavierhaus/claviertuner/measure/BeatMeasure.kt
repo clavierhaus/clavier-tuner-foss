@@ -19,13 +19,13 @@ import kotlin.math.sqrt
  * which gives the planes' ratio ρ = a2/a1 through m = 2ρ/(1+ρ²).
  *
  * Why this and not the spread of the frequency reading, which decided until
- * 8 October 2026: the ear's criterion (PIANO findings §8, `false_beats.py`) is
+ * 8 October 2026: the ear's criterion (`false_beats.py`) is
  * a rate of 0.5-8 Hz with the second plane within 10 dB, and the spread in cents
  * is neither -- it read 0.35 c on an audible 0.67 Hz beat with planes 3.5 dB
  * apart and 0.5 c on inaudible polarisation doublets, wrong both ways (§20, §21).
  * On the readers' own series the power swing separates the classes outright:
- * the clean F3's partials give m of 0.02-0.32 on 36 partials of the recordings, that piano's
- * left A4 gives m ≥ 1.0 at 0.63-0.67 Hz on both its false partials on all three
+ * the clean F3's partials give m of 0.02-0.32 on 36 partials of the recordings (recordings since removed from the corpus, to be measured again), a
+ * false left A4 gives m ≥ 1.0 at 0.63-0.67 Hz on both its false partials on all three
  * strikes, and the 16 Sept A3's partials 3 and 4 measure 0.63-0.68 and
  * 0.86-0.92 Hz where ESPRIT found 0.595 and 0.932 (FALSE-BEATS §6). A beat
  * slower than half the window is removed with the decay and is not a beat.
@@ -124,7 +124,7 @@ object BeatMeasure {
         return Triple(x, y, z)
     }
 
-    /** The ear's range for a beat (PIANO findings §8): slower is a wow, faster a roughness. */
+    /** The ear's range for a beat: slower is a wow, faster a roughness. */
     const val MIN_RATE_HZ = 0.5
     const val MAX_RATE_HZ = 8.0
     /** The rate grid starts below the ear's floor so a beat at the floor is not forced up onto it. */
@@ -136,8 +136,8 @@ object BeatMeasure {
     /** The sinusoid at the chosen rate must explain this share of the swing: one beat, not scatter. */
     const val MIN_FIT = 0.5
     /**
-     * … and this much more of it than a parabola does. A beat slower than the window -- the 0.25 Hz
-     * wow of that piano's A4, the Bösendorfer A3's 0.23 Hz -- leaves a bump a parabola explains
+     * … and this much more of it than a parabola does. A beat slower than the window -- the
+     * Bösendorfer A3's 0.23 Hz -- leaves a bump a parabola explains
      * as well as the best sinusoid; a beat inside the window does not. On the recordings the real
      * beats stand 0.17-0.92 over the parabola, the wows under 0.2 on every window but a few early
      * ones, and those the tally's repeatability rule refuses.

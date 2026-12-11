@@ -107,8 +107,8 @@ class PhaseReaderStrikeTest {
         // for is the loop below -- the readings shown after the skip are the new string, not the
         // old one dragged through the memory and not the filter's transient -- so the range is
         // left wide and the loop does the checking. Halving the skip was tried on 9 Oct and
-        // showed the transient on that piano's B1 (+27 c for half a second): the five stay
-        // (PhaseReader.SETTLE_TIME_CONSTANTS, PIANO findings §24).
+        // showed the transient on a B1 (+27 c for half a second): the five stay
+        // (PhaseReader.SETTLE_TIME_CONSTANTS).
         assertTrue(firstShown in 15..50, "shown again after $firstShown hops")
         for (i in firstShown until minOf(firstShown + 5, afterSecond.size)) {
             assertTrue(abs(afterSecond[i].hz - 220.38) < 0.05, "reading ${i - firstShown} after the skip is the new string: %.3f".format(afterSecond[i].hz))
@@ -196,7 +196,7 @@ class PhaseReaderStrikeTest {
     }
 
     /**
-     * The strobe's reader (window, 17 Oct 2026; PIANO findings §27). A string struck at 165 Hz, A0's
+     * The strobe's reader (window, 17 Oct 2026; Pro docs/FINDINGS.md §27). A string struck at 165 Hz, A0's
      * sixth partial, three cents sharp: the four stages read nothing for twenty of their time
      * constants after the strike, 1.33 s there; the window is read once it holds nothing from before
      * the strike, its own length, 0.41 s. Both read the string from their first reading on.

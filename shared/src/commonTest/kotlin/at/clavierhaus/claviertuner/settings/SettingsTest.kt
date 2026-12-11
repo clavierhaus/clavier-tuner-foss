@@ -119,7 +119,7 @@ class SettingsTest {
      * The treble's default octave is 4:1 (Peter, 23 Oct 2026, at the Steinway B: "4:2 should stay, but
      * treble default should go to 4:1"). 4:2 since 4 Oct stood 3.4 c (median) sharp of the 225 as tuned
      * and C7 10.6 c sharp, as a forum tester found against Verituner; 4:1 met it within half a cent
-     * (PIANO findings §32). 4:2 stays a choice.
+     * (Pro docs/FINDINGS.md §32). 4:2 stays a choice.
      */
     @Test
     fun theTreblesDefaultOctaveIs4To1() {

@@ -19,7 +19,7 @@ data class FalseBeat(val k: Int, val rateHz: Double, val depthDb: Double)
  * a rate that does not repeat is not a rate." The engine's judgement of a
  * single strike is evidence towards that claim and is not the claim.
  *
- * Earned at that piano on 5 Oct 2026, 15:47. On one clean G#4 held for eleven
+ * Earned at the piano on 5 Oct 2026, 15:47. On one clean G#4 held for eleven
  * seconds a partial was marked false on 7 of 22 frames, while 4 further frames
  * that had bells at all marked none — the same string called false and clean
  * by turns, and the violet the loudest thing on the screen.
@@ -46,7 +46,7 @@ class FalseBeatTally(private val strikesNeeded: Int = STRIKES) {
      * matters, which is the claim: the median over the strike's windows claimed the Bösendorfer
      * A3's slow fundamental (a 0.23 Hz wow, FALSE-BEATS §6) and its partial 7; the window in
      * which the partial stood loudest claimed both as well. The best-fitting window claims what
-     * ESPRIT hears on that string and on that piano's A4 and nothing else -- at the cost of the
+     * ESPRIT hears on that string and nothing else -- at the cost of the
      * rate, which it takes from the tail on a partial whose first plane dies fast (A3's k5:
      * 0.69 Hz kept, 1.13 by ESPRIT, 0.93-1.01 in the loud windows). The rate's limits are the
      * window's and are written in the findings; the claim is the tally's business.
@@ -59,10 +59,9 @@ class FalseBeatTally(private val strikesNeeded: Int = STRIKES) {
 
     /**
      * The partials heard beating on at least [strikesNeeded] separate strikes **at one rate**, in
-     * order. The findings' rule (FALSE-BEATS §3, PIANO §8): a false beat is real only when the
+     * order. The findings' rule (FALSE-BEATS §3): a false beat is real only when the
      * fitted rate repeats across strikes. Since 8 Oct 2026 the tally applies it: the strikes'
-     * rates must lie within [RATE_AGREE] of their median -- that piano's E6 reads 0.63 / 0.63 /
-     * 0.68 Hz, the Bösendorfer A3's k3 and k4 0.63 ×3 and 0.80 ×3, while the A3's slow k1 gave
+     * rates must lie within [RATE_AGREE] of their median -- the Bösendorfer A3's k3 and k4 0.63 ×3 and 0.80 ×3, while the A3's slow k1 gave
      * early windows at 0.74, 0.59 and nothing, which three strikes at one rate they are not.
      * Rates recorded as 0 (a caller without one) are not held to agree.
      */
@@ -73,7 +72,7 @@ class FalseBeatTally(private val strikesNeeded: Int = STRIKES) {
      * median depth over the strikes that made the claim. A median, not a mean: three strikes is
      * the minimum, and one window that fitted a harmonic of the rate must not pull the figure.
      * The rate is as fine as a two-second window reads it, which on the recordings is within a
-     * quarter of the ESPRIT figure and no finer (PIANO findings, 8 Oct 2026).
+     * quarter of the ESPRIT figure and no finer (8 Oct 2026, recordings since removed from the corpus, to be measured again).
      */
     fun claims(): List<FalseBeat> = claimed().map { k ->
         val by = strikes.getValue(k).values

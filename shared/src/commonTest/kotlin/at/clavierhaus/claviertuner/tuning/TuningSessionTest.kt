@@ -418,7 +418,7 @@ class TuningSessionTest {
  * The twelfth, 3:1, as an octave type (Peter, 23 Oct 2026, at the Steinway B: "in the treble I would
  * go for 4:1 or 3:1, the 3:1 is missing"): a treble note's partial 1 meets partial 3 of the note a
  * twelfth below, chained from the temperament as every type is. On the 225 as tuned it stood
- * -1.04 c (median) from the treble, against +0.48 c for 4:1 (PIANO findings §32, 19 Oct 2026).
+ * -1.04 c (median) from the treble, against +0.48 c for 4:1 (Pro docs/FINDINGS.md §32, 19 Oct 2026).
  */
 class TwelfthOctaveTypeTest {
     @Test

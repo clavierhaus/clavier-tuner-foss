@@ -66,8 +66,8 @@ class TuningPictureTest {
     /**
      * The width is how well a partial is read. A bell much wider than the
      * narrowest is wide: it neither anchors the line nor vetoes "on" — a
-     * needle outranks a wide bell (blueprint §14, 3 Oct 2026). Measured on the
-     * piano: loud partials 0.2–0.5 c, floor-huggers 2–6 c.
+     * needle outranks a wide bell (blueprint §14, 3 Oct 2026). Measured on
+     * recordings no longer in the corpus: loud partials 0.2–0.5 c, floor-huggers 2–6 c.
      */
     @Test
     fun aWideBellNeitherAnchorsNorVetoesOn() {

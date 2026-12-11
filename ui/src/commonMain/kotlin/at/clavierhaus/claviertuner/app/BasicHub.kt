@@ -70,7 +70,7 @@ import kotlin.math.abs
 /**
  * Whether the tuning screen colours a partial by the engine's false-beat claim. Off from 7 Oct
  * 2026, 15:56: the claim was a spread in cents and the ear's criterion is a rate in hertz, and the
- * two disagree in both directions on the recordings (PIANO-2026-09-30-FINDINGS §20, §21). On again
+ * two disagree in both directions on the recordings. On again
  * since 8 Oct 2026: the claim is the rate, measured from the band power (BeatMeasure) with the
  * string alone while sampling and kept as the string's facts, and in tuning the colour is those
  * facts -- never a beat heard with other strings sounding, which could be theirs. Off again since 10 Nov 2026
@@ -329,8 +329,8 @@ fun BasicHub(
                     // (0.5-8 Hz, second plane within 10 dB): at partial 2 of G#4, 0.5 c is 0.24 Hz,
                     // under the audible floor, so the line catches the inaudible polarisation doublets
                     // and coloured a clean string on three strikes (Peter at the piano, 7 Oct 2026,
-                    // 15:53-15:56: "the sudden change to red-blue made the whole thing moot"); on the
-                    // that piano's A4 it missed an audible 0.67 Hz (PIANO findings §20). The detection
+                    // 15:53-15:56: "the sudden change to red-blue made the whole thing moot"); it
+                    // missed an audible 0.67 Hz. The detection
                     // and the tally run on and the claim stays in the picture; only the colour waits
                     // for a verdict that is a measurement.
                     marks = FALSE_MARKS_ON_TUNING,
