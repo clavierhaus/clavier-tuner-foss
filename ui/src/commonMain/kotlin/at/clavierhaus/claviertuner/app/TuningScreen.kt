@@ -142,6 +142,8 @@ fun TuningScreen(
      * gets available when you actually visit A4"). The free app keeps the edge and the steps.
      */
     stripped: Boolean = false,
+    /** An edition's own line over the two bars for what its rule draws (TuningController.octaveRule); null: the engine's. */
+    octaveLine: ((TuningController.OctaveView) -> String?)? = null,
 ) {
     val partials by controller.livePartials.collectAsState()
     val audible by controller.liveAudible.collectAsState()
@@ -307,7 +309,7 @@ fun TuningScreen(
                             }
                         },
                         together = cfg.strobeTogether, afterNote = afterNote,
-                        strobe = octave?.takeIf { it.midi == t.midi }?.let { o -> @Composable { OctaveBarsView(o) } },
+                        strobe = octave?.takeIf { it.midi == t.midi }?.let { o -> @Composable { OctaveBarsView(o, octaveLine?.invoke(o)) } },
                         marks = false,
                         // a tap opens the keyboard, whatever the switch says (22 Nov 2026); the switch is in it
                         onNoteTap = { pickingNote = true },

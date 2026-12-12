@@ -21,6 +21,35 @@ object OctaveBars {
     /** The key an octave below [midi]. */
     fun refOf(midi: Int): Int = midi - 12
 
-    /** Whether [midi] is tuned by the two bars under [s]. */
-    fun on(s: TunerSettings, midi: Int): Boolean = s.octaveBars && midi >= FROM
+    /** Whether [midi] is tuned by the two bars under [s] and an edition's [rule]. */
+    fun on(s: TunerSettings, midi: Int, rule: OctaveRule = OctaveRule.Default): Boolean = s.octaveBars && rule.on(midi)
+}
+
+/**
+ * An edition's rule for the two bars, which the engine holds for the editions that offer them and the open source app does
+ * not show ([at.clavierhaus.claviertuner.settings.SettingsModel.strobeOnly]): which keys the bars tune, which of them take
+ * their target from the key an octave below, where a key struck while another stands on screen takes the screen, and on
+ * which keys the bars' place stands with nothing read. An edition hands its own to the controller
+ * ([at.clavierhaus.claviertuner.TuningController.octaveRule]); [Default] is the bars as they came on 16 Nov 2026.
+ */
+interface OctaveRule {
+    /** Whether [midi] is tuned by the two bars while they are switched on. */
+    fun on(midi: Int): Boolean
+
+    /** Whether the key an octave below sets [midi]'s target; where it does not, it is drawn to compare only. */
+    fun referenced(midi: Int): Boolean
+
+    /** The key the screen goes to for [heard], struck while another key stands on screen; null: it goes nowhere. */
+    fun follow(heard: Int): Int?
+
+    /** Whether, with the bars switched on, the bars' place stands on [midi] with nothing read. */
+    fun placeOnly(midi: Int): Boolean
+
+    /** From C#6 up, every key's target from the key below, the screen going to any key struck. */
+    object Default : OctaveRule {
+        override fun on(midi: Int): Boolean = midi >= OctaveBars.FROM
+        override fun referenced(midi: Int): Boolean = true
+        override fun follow(heard: Int): Int? = heard
+        override fun placeOnly(midi: Int): Boolean = false
+    }
 }

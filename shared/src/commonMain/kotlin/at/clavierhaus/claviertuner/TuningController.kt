@@ -20,6 +20,7 @@ import at.clavierhaus.claviertuner.tuning.MeasuredPartial
 import at.clavierhaus.claviertuner.tuning.KeyIdentifier
 import at.clavierhaus.claviertuner.tuning.NoteMeasurement
 import at.clavierhaus.claviertuner.tuning.OctaveBars
+import at.clavierhaus.claviertuner.tuning.OctaveRule
 import at.clavierhaus.claviertuner.tuning.StrikePitch
 import at.clavierhaus.claviertuner.tuning.Notes
 import at.clavierhaus.claviertuner.tuning.PredictedPartial
@@ -624,6 +625,10 @@ class TuningController(
         val midi: Int, val refMidi: Int, val refHz: Double?, val refTargetHz: Double, val taken: Boolean,
         val held: StrikePitch.Value? = null, val keyTargetHz: Double = 0.0, val keyK: Int = 1,
         val refHeld: StrikePitch.Value? = null,
+        /** Whether the key below sets the key's target under the edition's rule ([octaveRule]); else drawn to compare only. */
+        val referenced: Boolean = true,
+        /** The bars' place on a key the rule gives no bars, nothing read ([OctaveRule.placeOnly]). */
+        val placeOnly: Boolean = false,
         /**
          * The key below as it was tuned in this session: its partial 1 as recorded when its strobe stood still, the stiff
          * left bar, and the source of the key's target (Peter, 18 Nov 2026, 21:19: "a fixed place that represents the tuned
@@ -634,13 +639,16 @@ class TuningController(
     )
 
     private val _octave = MutableStateFlow<OctaveView?>(null)
+
+    /** An edition's rule for the two bars ([OctaveRule]); the bars as they came on 16 Nov 2026 until one is handed in. */
+    var octaveRule: OctaveRule = OctaveRule.Default
     /** Null below C#6, while sampling, or with the two bars switched off. */
     val octave: StateFlow<OctaveView?> = _octave.asStateFlow()
 
     /** The key below [note], read alone over [refHz], sets [note]'s target (OctaveBars). */
     private fun takeOctaveReference(note: Int, refHz: Double) {
         val s = session ?: return
-        if (s.sampling || s.current != note) return
+        if (s.sampling || s.current != note || !octaveRule.referenced(note)) return
         val ref = OctaveBars.refOf(note)
         val asked = s.curveTargetF1(ref) * 2.0.pow((s.editionOffset(ref) + s.temperamentCents(ref)) / 1200.0)
         s.octaveShiftCents = s.octaveShiftCents + (note to TuningSession.centsOff(refHz, asked))
@@ -1661,7 +1669,9 @@ class TuningController(
                 // once it stops, moves that key's target. Nothing of it reaches the key's own reading: the key below's
                 // partial 2 lies where the key on screen is read. Each bar holds its strike's pitch after the sound, until
                 // the next strike (Law 3 set aside here, an experiment; Peter, 18 Nov 2026, 21:09).
-                val oNote = if (s != null && !s.sampling && s.curve.ready && OctaveBars.on(_settings.value, s.current)) s.current else -1
+                val oNote = if (s != null && !s.sampling && s.curve.ready && OctaveBars.on(_settings.value, s.current, octaveRule)) s.current else -1
+                // the bars' place with nothing read, where the edition's rule asks for it: nothing recorded there either
+                val placeOnly = s != null && !s.sampling && s.curve.ready && _settings.value.octaveBars && oNote < 0 && octaveRule.placeOnly(s.current)
                 val refSounding = oNote > 0 && heard == OctaveBars.refOf(oNote)
                 if (oNote > 0 && s != null) {
                     val ref = OctaveBars.refOf(oNote)
@@ -1691,7 +1701,8 @@ class TuningController(
                     }
                     // the key's own strike: its listened partial, by the strobe's reader, while the key below is not what
                     // sounds; a strike named as the key below after its first readings gives nothing to the key
-                    if (refSounding) keyPitch.cancel()
+                    // a key the edition's rule takes nowhere gives nothing to the key either
+                    if (refSounding || (heard != null && octaveRule.follow(heard) == null)) keyPitch.cancel()
                     else keyPitch.push(rd?.takeIf { it.shown && (heard == null || heard == oNote) }?.hz, rd?.levelDbfs ?: -400.0, hopS)
                     // the key is tuned when its strike's one pitch stands within the match window: recorded as the strike
                     // ends, not when the next key is struck (Peter, 21 Nov 2026: "key should turn green when it's actually
@@ -1708,9 +1719,11 @@ class TuningController(
                         }
                     }
                     _octave.value = OctaveView(oNote, ref, refHzNow, s.targetF1(ref), s.octaveShiftCents.containsKey(oNote),
-                        held = keyPitch.value, keyTargetHz = w.hz, keyK = w.k, refHeld = refPitch.value, refTunedHz = refTunedHz)
-                } else if (octaveNote != -1) {
-                    octaveNote = -1; octaveReader = null; keyPitch.reset(); refPitch.reset(); refTaken = true; octaveTunedHz = null; _octave.value = null
+                        held = keyPitch.value, keyTargetHz = w.hz, keyK = w.k, refHeld = refPitch.value, refTunedHz = refTunedHz,
+                        referenced = octaveRule.referenced(oNote))
+                } else {
+                    if (octaveNote != -1) { octaveNote = -1; octaveReader = null; keyPitch.reset(); refPitch.reset(); refTaken = true; octaveTunedHz = null }
+                    _octave.value = if (placeOnly && s != null) OctaveView(s.current, OctaveBars.refOf(s.current), null, 0.0, false, placeOnly = true) else null
                 }
                 // sampling: the key of this strike, decided once — at the onset for the treble, past the thump for the rest
                 if (s != null && s.sampling && !decided && strikeHop > 0) {
@@ -1764,10 +1777,13 @@ class TuningController(
                 // temperament-first gate, and the wait for the note on screen to stop reading, which
                 // held the screen on the last key while it still rang. Never while sampling: the
                 // string just kept is still ringing when the screen moves on.
-                if (!followed && heard != null && s != null && heard != s.current && !refSounding &&
-                    _settings.value.autoNote && !s.sampling && s.selectable(heard)) {
+                // With the bars switched on, the edition's rule says where a struck key takes the screen (OctaveRule.follow;
+                // the key itself under the default): a key on screen in the bars' place, struck again, may go on too.
+                val goTo = heard?.let { h -> if (s != null && s.curve.ready && _settings.value.octaveBars) octaveRule.follow(h) else h }
+                if (!followed && heard != null && goTo != null && s != null && (heard != s.current || placeOnly) && goTo != s.current &&
+                    !refSounding && _settings.value.autoNote && !s.sampling && s.selectable(goTo)) {
                     followed = true
-                    selectNote(heard)
+                    selectNote(goTo)
                 }
                 if (w.generation != generation) return@start      // the note changed meanwhile
                 val held = lastShown?.takeIf { it.generation == w.generation && hop - it.hop <= holdHops(sr) }?.hz
@@ -1852,7 +1868,7 @@ class TuningController(
                 // that's for the tuner to decide" (Peter at the piano, 7 Oct 2026, 16:20). The screen
                 // does not move: with the key followed, the next strike is the next note. A string
                 // left flat on purpose is never still inside the window and is never recorded by this.
-                if (t != null && s != null && !s.sampling && !refSounding) {
+                if (t != null && s != null && !s.sampling && !refSounding && !placeOnly) {
                     if (stillNote != t.midi) { stillNote = t.midi; stillSince = -1L; stillRecorded = -1L }
                     if (matchedNow()) {
                         if (stillSince < 0) stillSince = hop
