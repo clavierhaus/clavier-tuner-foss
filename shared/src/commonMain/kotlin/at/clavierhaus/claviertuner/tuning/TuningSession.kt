@@ -322,8 +322,8 @@ class TuningSession(a4Hz: Double, settings: TunerSettings = TunerSettings(), sam
     var targetOffsetCents: Map<Int, Double> = emptyMap()
 
     /**
-     * Above C6, how far the key an octave below, struck alone, stood from its own target when last read (OctaveBars, an
-     * experiment, 16 Nov 2026): the key's target moves with it, so the octave stands as the stretch sets it on the key
+     * From C6 to D7 (OctaveBars.referenced, since 12 Dec 2026; from C#6 up before), how far the key an octave below, struck
+     * alone, stood from its own target when last read (OctaveBars, an experiment, 16 Nov 2026): the key's target moves with it, so the octave stands as the stretch sets it on the key
      * below as it sounds. Laws 5 and 9 are set aside for these keys on Peter's word ("We must break the law on not using
      * notes as reference"). Kept for the session only, never saved: the next strike of the key below sets it afresh.
      */

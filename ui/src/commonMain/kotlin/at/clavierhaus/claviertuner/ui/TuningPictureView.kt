@@ -86,7 +86,7 @@ fun TuningPictureView(
     together: Boolean = false,
     /** What an edition draws after the note's name, up to the strobe's panel (14 Nov 2026); none in the free app. */
     afterNote: (@Composable () -> Unit)? = null,
-    /** Drawn in the strobe's panel in place of the bands: the two bars above C6 (OctaveBarsView, 16 Nov 2026). */
+    /** Drawn in the strobe's panel in place of the bands: the two bars from C6 up (OctaveBarsView, 16 Nov 2026). */
     strobe: (@Composable () -> Unit)? = null,
 ) {
     Pane(modifier) {

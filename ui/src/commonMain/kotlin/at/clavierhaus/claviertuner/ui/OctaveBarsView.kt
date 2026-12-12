@@ -26,7 +26,7 @@ import at.clavierhaus.claviertuner.tuning.StrikePitch
 import at.clavierhaus.claviertuner.tuning.TuningSession
 
 /**
- * The two bars in the strobe's place above C6 (OctaveBars, an experiment, 16 Nov 2026; Peter: "we switch to two separate
+ * The two bars in the strobe's place from C6 up (OctaveBars, an experiment, 16 Nov 2026; Peter: "we switch to two separate
  * bars: Left one is the tuned reference tone, one string"). Left, the key an octave below against its own target; right,
  * the key on screen against its target, which that key below has set.
  *
@@ -42,6 +42,10 @@ import at.clavierhaus.claviertuner.tuning.TuningSession
  * tuned note ... a stiff bar that represents what was tuned before"): the key below as recorded when its strobe stood
  * still, drawn white and full, not moved by a strike of it; the right bar is tuned to stand with it. Until the key below
  * is tuned, the left bar is its strike, as before.
+ *
+ * Since 12 Dec 2026 the key below sets the target from C6 to D7 only (OctaveBars.referenced; Peter: "the note is not
+ * registered as a reference note"): from D#7 up the left bar is drawn as before, the line above says it is there to
+ * compare, and the key's name stands white, its target being the tuning's own from the start.
  */
 @Composable
 fun OctaveBarsView(octave: TuningController.OctaveView) {
@@ -54,7 +58,13 @@ fun OctaveBarsView(octave: TuningController.OctaveView) {
     val leftC = left?.let { TuningSession.centsOff(it.hz, octave.refTargetHz) }
     val rightC = right?.let { TuningSession.centsOff(it.hz, octave.keyTargetHz) }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        TextBlock(listOf(if (stiff != null) t(K.octave_tuned, refName, name) else t(K.octave_strike, refName, name)), Modifier.fillMaxWidth().weight(0.14f), size = 13.sp, color = muted)
+        val line = when {
+            !octave.referenced && stiff != null -> t(K.octave_compareTuned, refName, name)
+            !octave.referenced -> t(K.octave_compareStrike, refName, name)
+            stiff != null -> t(K.octave_tuned, refName, name)
+            else -> t(K.octave_strike, refName, name)
+        }
+        TextBlock(listOf(line), Modifier.fillMaxWidth().weight(0.14f), size = 13.sp, color = muted)
         Row(Modifier.fillMaxWidth().weight(0.62f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Canvas(Modifier.weight(1f).fillMaxSize()) { bar(leftC, left, stiff = stiff != null) }
             Canvas(Modifier.weight(1f).fillMaxSize()) { bar(rightC, right) }
@@ -65,7 +75,7 @@ fun OctaveBarsView(octave: TuningController.OctaveView) {
         }
         Row(Modifier.fillMaxWidth().weight(0.12f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             FitText(refName, 18.sp, Modifier.weight(1f), color = Color(Brand.WHITE), fontWeight = FontWeight.Bold, align = TextAlign.Center)
-            FitText(name, 18.sp, Modifier.weight(1f), color = if (octave.taken) Color(Brand.WHITE) else muted, fontWeight = FontWeight.Bold, align = TextAlign.Center)
+            FitText(name, 18.sp, Modifier.weight(1f), color = if (octave.taken || !octave.referenced) Color(Brand.WHITE) else muted, fontWeight = FontWeight.Bold, align = TextAlign.Center)
         }
     }
 }

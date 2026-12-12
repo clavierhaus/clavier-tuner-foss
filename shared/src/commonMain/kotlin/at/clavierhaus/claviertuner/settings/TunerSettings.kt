@@ -279,7 +279,7 @@ data class TunerSettings(
      */
     val strobeTogether: Boolean = false,
     /**
-     * Above C6, two bars in the strobe's place (OctaveBars, an experiment, 16 Nov 2026): the key an octave below, struck
+     * From C6 up, two bars in the strobe's place (OctaveBars, an experiment, 16 Nov 2026): the key an octave below, struck
      * alone, and the key being tuned, struck alone after it, its target taken from the key below as it sounds. Off: the
      * strobe as below C6. An edition's choice since 7 Dec 2026 (Plus and Pro's Treble octaves); the open source app holds
      * it off ([SettingsModel.strobeOnly]).
@@ -659,7 +659,7 @@ class SettingsModel(
      */
     val equalOnly: Boolean = false,
     /**
-     * The strobe from C#6 to the top as on every key, never the two bars (the open source app; Peter, 7 Dec 2026, 21:32: "a
+     * The strobe from C6 to the top as on every key, never the two bars (the open source app; Peter, 7 Dec 2026, 21:32: "a
      * new release on f-droid should carry only the strobe and not mention the extra set up option for tuning top two
      * octaves"): whatever is stored or asked, [TunerSettings.octaveBars] is off. The engine keeps the bars (OctaveBars,
      * StrikePitch) for the editions that offer them, as it keeps the named temperaments.

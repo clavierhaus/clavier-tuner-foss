@@ -614,7 +614,7 @@ class TuningController(
     private var session: TuningSession? = null
 
     /**
-     * The two bars above C6 (OctaveBars, an experiment, 16 Nov 2026): the key on screen, the key an octave below, that key
+     * The two bars from C6 up (OctaveBars, an experiment, 16 Nov 2026): the key on screen, the key an octave below, that key
      * as read now while it sounds alone ([refHz], null when it does not), the target it is read against, and whether a
      * strike of it has set the key's target ([taken]). Each bar shows one pitch per strike, held after the sound (StrikePitch,
      * 18 Nov 2026): the key's partial [keyK] against [keyTargetHz] ([held]), and the key below's partial 1 against
@@ -625,6 +625,12 @@ class TuningController(
         val held: StrikePitch.Value? = null, val keyTargetHz: Double = 0.0, val keyK: Int = 1,
         val refHeld: StrikePitch.Value? = null,
         /**
+         * Whether the key below sets the key's target (OctaveBars.referenced: C6 to D7). From D#7 up it is drawn to compare
+         * only, and the key stands against the tuning's own target (Peter, 12 Dec 2026: "the note is not registered as a
+         * reference note").
+         */
+        val referenced: Boolean = true,
+        /**
          * The key below as it was tuned in this session: its partial 1 as recorded when its strobe stood still, the stiff
          * left bar, and the source of the key's target (Peter, 18 Nov 2026, 21:19: "a fixed place that represents the tuned
          * note ... The constant is a measured value, so we can make it a stiff bar that represents what was tuned before").
@@ -634,13 +640,16 @@ class TuningController(
     )
 
     private val _octave = MutableStateFlow<OctaveView?>(null)
-    /** Null below C#6, while sampling, or with the two bars switched off. */
+    /** Null below C6, while sampling, or with the two bars switched off. */
     val octave: StateFlow<OctaveView?> = _octave.asStateFlow()
 
-    /** The key below [note], read alone over [refHz], sets [note]'s target (OctaveBars). */
+    /**
+     * The key below [note], read alone over [refHz], sets [note]'s target (OctaveBars), from C6 to D7 only: from D#7 up the
+     * key below is drawn to compare and moves nothing (Peter, 12 Dec 2026), so Laws 5 and 9 hold there.
+     */
     private fun takeOctaveReference(note: Int, refHz: Double) {
         val s = session ?: return
-        if (s.sampling || s.current != note) return
+        if (s.sampling || s.current != note || !OctaveBars.referenced(note)) return
         val ref = OctaveBars.refOf(note)
         val asked = s.curveTargetF1(ref) * 2.0.pow((s.editionOffset(ref) + s.temperamentCents(ref)) / 1200.0)
         s.octaveShiftCents = s.octaveShiftCents + (note to TuningSession.centsOff(refHz, asked))
@@ -1496,7 +1505,7 @@ class TuningController(
         var identifier = KeyIdentifier(sr, DETECT_SAMPLES)
         var identifierLong = KeyIdentifier(sr, SAMPLE_LONG_SAMPLES)
         var strikeHop = -1_000_000L
-        // the two bars above C6 (OctaveBars): the key below's reader, the key it serves, and its readings while it sounds
+        // the two bars from C6 up (OctaveBars): the key below's reader, the key it serves, and its readings while it sounds
         var octaveReader: PhaseReader? = null
         var octaveNote = -1
         // one pitch per strike on each bar, held after the sound (StrikePitch, 18 Nov 2026)
@@ -1655,10 +1664,11 @@ class TuningController(
                 if (_liveLevel.value == 0.0) _heardMidi.value = null
                 val heard = _heardMidi.value
                 val s = session
-                // Above C6 the two bars (OctaveBars, an experiment, 16 Nov 2026): the key an octave below, struck alone and
+                // From C6 up the two bars (OctaveBars, an experiment, 16 Nov 2026): the key an octave below, struck alone and
                 // named by the identifier, is read on its partial 1 against its own target, and the screen stays on the key
                 // it serves. Its one pitch for the strike (StrikePitch, 18 Nov 2026; the mean of its readings until then),
-                // once it stops, moves that key's target. Nothing of it reaches the key's own reading: the key below's
+                // once it stops, moves that key's target, from C6 to D7; from D#7 up it is drawn to compare and moves nothing
+                // (takeOctaveReference; Peter, 12 Dec 2026). Nothing of it reaches the key's own reading: the key below's
                 // partial 2 lies where the key on screen is read. Each bar holds its strike's pitch after the sound, until
                 // the next strike (Law 3 set aside here, an experiment; Peter, 18 Nov 2026, 21:09).
                 val oNote = if (s != null && !s.sampling && s.curve.ready && OctaveBars.on(_settings.value, s.current)) s.current else -1
@@ -1708,7 +1718,8 @@ class TuningController(
                         }
                     }
                     _octave.value = OctaveView(oNote, ref, refHzNow, s.targetF1(ref), s.octaveShiftCents.containsKey(oNote),
-                        held = keyPitch.value, keyTargetHz = w.hz, keyK = w.k, refHeld = refPitch.value, refTunedHz = refTunedHz)
+                        held = keyPitch.value, keyTargetHz = w.hz, keyK = w.k, refHeld = refPitch.value, refTunedHz = refTunedHz,
+                        referenced = OctaveBars.referenced(oNote))
                 } else if (octaveNote != -1) {
                     octaveNote = -1; octaveReader = null; keyPitch.reset(); refPitch.reset(); refTaken = true; octaveTunedHz = null; _octave.value = null
                 }

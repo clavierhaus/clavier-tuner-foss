@@ -1,7 +1,7 @@
 package at.clavierhaus.claviertuner.tuning
 
 /**
- * One pitch per strike, held, for the keys of the two bars (OctaveBars, from C#6 up; Peter, 18 Nov 2026, 21:00: "What if we
+ * One pitch per strike, held, for the keys of the two bars (OctaveBars, from C6 up since 12 Dec 2026, C#6 before; Peter, 18 Nov 2026, 21:00: "What if we
  * don't clear it but keep it as a reference value that does not change as long as the same note is struck with the same
  * pitch. But when the pin is turned, the measured pitch changes and our measurement is fast enough to catch it"; 21:09,
  * "Yes, it's worth a try"). An experiment; Law 3 and Amendment 3 are set aside for these keys (CLAUDE.md, Law 9's note).
