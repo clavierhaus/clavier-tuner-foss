@@ -1204,16 +1204,21 @@ class TuningController(
      * partial [k] as it was just read at [hz]: that partial was tuned, and
      * the reading is what the notes linked to it are tuned against. Null
      * when not even the first partial can be placed.
+     *
+     * In the bass section (the Stretch settings' bass page, below the temperament octave) partial 1 is not read
+     * and the fundamental is placed from partials 2 and 3 ([StringMeasure.measure]'s readFundamental; Peter,
+     * 12 Dec 2026, 16:14: "Drop the fundamental in reading, take p2 and p3"), unless partial 1 is the one tuned.
      */
     private fun measureNote(t: TuningView, k: Int, hz: Double, upToHop: Long = hops): NoteMeasurement? {
         val f1Guess = hz / (k * Inharmonicity.ratio(k, t.b))
         val all = ringSnapshot()
         val cut = ((hops - upToHop).coerceAtLeast(0) * HOP).coerceAtMost(all.size.toLong()).toInt()
-        val m = StringMeasure.measure(all.copyOfRange(0, all.size - cut), audioSource.sampleRateHz, t.midi, f1Guess, t.b, timeMs = clock())
+        val readFundamental = _settings.value.regionOf(t.midi) != 0
+        val m = StringMeasure.measure(all.copyOfRange(0, all.size - cut), audioSource.sampleRateHz, t.midi, f1Guess, t.b, timeMs = clock(), readFundamental = readFundamental)
         val f1 = m?.f1Hz ?: f1Guess
         val own = MeasuredPartial(k, TuningSession.centsOff(hz, k * f1), 0.0, 0.0)
         if (m == null) {
-            val partials = if (k == 1) listOf(own) else listOf(MeasuredPartial(1, 0.0, 0.0, 0.0), own)
+            val partials = if (k == 1 || !readFundamental) listOf(own) else listOf(MeasuredPartial(1, 0.0, 0.0, 0.0), own)
             return NoteMeasurement(t.midi, f1, t.b, 0.0, partials, clock())
         }
         val level = m.partials.firstOrNull { it.k == k }?.levelDb ?: 0.0

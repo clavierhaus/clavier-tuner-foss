@@ -27,6 +27,19 @@ object StringMeasure {
      * input, a strike in them). [f1Guess] is where its first partial is
      * roughly (from the note and the reading); [bGuess] a start for B.
      * Null when too little of the string could be read.
+     *
+     * [readFundamental] false: partial 1 is not read at all, and the
+     * fundamental is placed from partials 2 and 3, B held at what every
+     * partial read gives ([InharmonicityFit.fitWithFixedB], weighted by
+     * level as the fit is); with neither read, from the fit alone. On Peter's
+     * word for the bass (12 Dec 2026, 16:14, Pro on the iPhone: "the
+     * fundamental seems to be the problem in the bass section. Drop the
+     * fundamental in reading, take p2 and p3"), where a microphone hears
+     * partial 1 weakly or not at all and the strongest peak within
+     * [SEARCH_CENTS] of it can be something else: read as the fundamental, a
+     * peak more than half a semitone off names the next key and the note is
+     * refused ([at.clavierhaus.claviertuner.tuning.TuningSession.record]), and
+     * every partial is judged against it. No recording shows it yet.
      */
     fun measure(
         samples: FloatArray,
@@ -36,13 +49,14 @@ object StringMeasure {
         bGuess: Double = DEFAULT_B,
         maxK: Int = Partials.MAX,
         timeMs: Long = 0L,
+        readFundamental: Boolean = true,
     ): NoteMeasurement? {
         val seg = decay(samples, sampleRate) ?: return null
         val finder = PartialFinder(seg, sampleRate)
         val found = LinkedHashMap<Int, Pair<Double, Double>>()   // k -> (hz, level dB)
         var f0 = f1Guess / sqrt(1 + bGuess)
         var b = bGuess
-        for (k in 1..maxK) {
+        for (k in (if (readFundamental) 1 else 2)..maxK) {
             val predicted = k * f0 * sqrt(1 + b * k * k)
             if (predicted > sampleRate * 0.45) break
             val peak = finder.near(predicted, SEARCH_CENTS) ?: continue
@@ -60,7 +74,10 @@ object StringMeasure {
         val weights = found.values.map { 10.0.pow(it.second / 20) }
         val model = InharmonicityFit.fit(found.map { (k, v) -> k to v.first }, weights)
         if (model != null && model.b in 0.0..MAX_B) { f0 = model.f0Hz; b = model.b }
-        val f1 = found[1]?.first ?: (f0 * sqrt(1 + b))
+        val low = listOf(2, 3).mapNotNull { k -> found[k]?.let { k to it } }
+        val fromLow = if (readFundamental || low.isEmpty()) null
+        else InharmonicityFit.fitWithFixedB(low.map { (k, v) -> k to v.first }, b, low.map { (_, v) -> 10.0.pow(v.second / 20) })
+        val f1 = found[1]?.first ?: fromLow?.let { it.f0Hz * sqrt(1 + b) } ?: (f0 * sqrt(1 + b))
         val loudest = found.values.maxOf { it.second }
         val partials = found.map { (k, v) ->
             MeasuredPartial(k, 1200 * ln(v.first / (k * f1)) / ln(2.0), v.second - loudest, 0.0)

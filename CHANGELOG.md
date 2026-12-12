@@ -7,6 +7,14 @@ reconstructed from the commit history that day.
 
 ## 0.13.0 -- 2026-11-30
 
+### 2026-12-12
+- **In the bass a tuned key is recorded from its partials 2 and 3.** Below
+  the temperament octave the fundamental is not read when a key is
+  recorded as tuned; it is placed from partials 2 and 3. A phone's
+  microphone hears the fundamental weakly there, and a peak beside it
+  could name the next key, which left the key white with its strobe
+  still. The sampling is unchanged.
+
 ### 2026-12-09
 - **The strobe's choices close as a window should.** An X in the strip's corner
   closes it, and so does a tap anywhere outside it, the edge above the work

@@ -8,6 +8,7 @@ New in 0.13.0 (under About, the version names the commit this build came from)
 - Help's quick start says how a tuning goes: one string per key, the others muted, in any order.
 - From C#6 to the top the strobe, as on every other key.
 - The strobe's choices close with the X in their corner or a tap anywhere outside them.
+- In the bass a key is recorded as tuned from its partials 2 and 3, not from its fundamental, which a phone's microphone hears weakly there.
 
 New in 0.12.0
 - A new way through a tuning. A4 and the sampling are on one start screen: the edge across the top (A4, Temperament, Octaves, the samples), the three steps under it, the whole keyboard at the foot with the next key to sample dotted and named. The tuning screen has the same edge (A4, Octaves, Strobe) and the keyboard at the foot with the keys tuned in green; Progress is gone.

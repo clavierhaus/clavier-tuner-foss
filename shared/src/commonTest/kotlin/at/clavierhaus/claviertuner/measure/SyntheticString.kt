@@ -30,6 +30,8 @@ object SyntheticString {
         seed: Int = 1,
         /** Hz of drift per second of partial 1 (a pin moving); the other partials follow in proportion. */
         driftHzPerS: Double = 0.0,
+        /** Cents partial 1 sounds from where the stiff string puts it: a peak a microphone takes for the fundamental. */
+        firstCents: Double = 0.0,
     ): FloatArray {
         val rng = Random(seed)
         val n = (seconds * sampleRate).toInt()
@@ -43,7 +45,7 @@ object SyntheticString {
                 val env = exp(-t / decayS) * (1 - exp(-t / 0.002))
                 val f1Now = f1 + driftHzPerS * t
                 for (k in 1..partials) {
-                    val hz = partialHz(f1Now, b, k)
+                    val hz = partialHz(f1Now, b, k) * if (k == 1) 2.0.pow(firstCents / 1200) else 1.0
                     if (hz > sampleRate * 0.45) break
                     phase[k] += 2 * PI * hz / sampleRate
                     x += amplitude * env * 10.0.pow(-3.0 * (k - 1) / 20) * sin(phase[k])
