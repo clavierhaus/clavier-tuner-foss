@@ -4,6 +4,7 @@ import at.clavierhaus.claviertuner.settings.TunerSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -36,5 +37,20 @@ class OctaveBarsTest {
         assertTrue(OctaveBars.referenced(d7), "D7 from D6, the last")
         assertFalse(OctaveBars.referenced(d7 + 1), "D#7: D#6 drawn to compare only")
         assertFalse(OctaveBars.referenced(108), "C8: C7 drawn to compare only")
+    }
+
+    /**
+     * Peter, 12 Dec 2026, 15:02: the mode chosen on any key shows the bars, "Reference notes start at C5", "and hitting notes
+     * below that simply doesn't do anything". On the code before, follow did not exist: the screen went to any key struck.
+     */
+    @Test
+    fun aKeyStruckFromC5ToD6TakesTheScreenAnOctaveUpAndBelowC5Nowhere() {
+        assertEquals(72, OctaveBars.REF_FROM, "the reference notes start at C5")
+        assertNull(OctaveBars.follow(71), "B4 struck does nothing")
+        assertNull(OctaveBars.follow(21), "A0 struck does nothing")
+        assertEquals(c6, OctaveBars.follow(72), "C5 is C6's left bar")
+        assertEquals(d7, OctaveBars.follow(86), "D6 is D7's left bar")
+        assertEquals(87, OctaveBars.follow(87), "D#6 is a key of its own")
+        assertEquals(108, OctaveBars.follow(108), "C8 is a key of its own")
     }
 }

@@ -22,6 +22,7 @@ import at.clavierhaus.claviertuner.TuningController
 import at.clavierhaus.claviertuner.i18n.K
 import at.clavierhaus.claviertuner.i18n.noteName
 import at.clavierhaus.claviertuner.i18n.t
+import at.clavierhaus.claviertuner.tuning.OctaveBars
 import at.clavierhaus.claviertuner.tuning.StrikePitch
 import at.clavierhaus.claviertuner.tuning.TuningSession
 
@@ -46,12 +47,34 @@ import at.clavierhaus.claviertuner.tuning.TuningSession
  * Since 12 Dec 2026 the key below sets the target from C6 to D7 only (OctaveBars.referenced; Peter: "the note is not
  * registered as a reference note"): from D#7 up the left bar is drawn as before, the line above says it is there to
  * compare, and the key's name stands white, its target being the tuning's own from the start.
+ *
+ * Below C6, with the bars switched on, the bars' place stands as on every key (Peter, 12 Dec 2026, 15:02: "it immerdiately
+ * switche to the Treble Octave screen for consistency. Just add a short note that "Reference notes start at C5""): the
+ * line above says where the reference notes start, the two bars stand empty, and nothing is read there.
  */
 @Composable
 fun OctaveBarsView(octave: TuningController.OctaveView) {
     val refName = noteName(octave.refMidi)
     val name = noteName(octave.midi)
     val muted = Color(Brand.WHITE_MUTED)
+    if (octave.midi < OctaveBars.FROM) {
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            TextBlock(listOf(t(K.octave_refsFrom, noteName(OctaveBars.REF_FROM))), Modifier.fillMaxWidth().weight(0.14f), size = 13.sp, color = muted)
+            Row(Modifier.fillMaxWidth().weight(0.62f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Canvas(Modifier.weight(1f).fillMaxSize()) { bar(null, null) }
+                Canvas(Modifier.weight(1f).fillMaxSize()) { bar(null, null) }
+            }
+            Row(Modifier.fillMaxWidth().weight(0.12f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FitText(" ", 16.sp, Modifier.weight(1f), color = muted, align = TextAlign.Center)
+                FitText(" ", 16.sp, Modifier.weight(1f), color = muted, align = TextAlign.Center)
+            }
+            Row(Modifier.fillMaxWidth().weight(0.12f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FitText(" ", 18.sp, Modifier.weight(1f), color = muted, align = TextAlign.Center)
+                FitText(name, 18.sp, Modifier.weight(1f), color = muted, fontWeight = FontWeight.Bold, align = TextAlign.Center)
+            }
+        }
+        return
+    }
     val stiff = octave.refTunedHz
     val left = if (stiff != null) StrikePitch.Value(stiff, StrikePitch.ROUGH_S, sounding = true, previousHz = null) else octave.refHeld
     val right = octave.held

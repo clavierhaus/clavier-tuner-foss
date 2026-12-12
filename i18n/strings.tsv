@@ -228,6 +228,7 @@ octave.strike	Strike {0} alone, then {1} alone: one string each	Erst {0} allein 
 octave.tuned	{0} as tuned. Strike {1}, one string	{0} wie gestimmt. {1} anschlagen, eine Saite	{0} telle qu'accordée. Frappez {1}, une corde
 octave.compareStrike	Strike {0} alone to compare, then {1} alone: one string each	{0} allein zum Vergleich anschlagen, dann {1} allein: je eine Saite	Frappez {0} seule pour comparer, puis {1} seule : une corde chacune
 octave.compareTuned	{0} as tuned, to compare. Strike {1}, one string	{0} wie gestimmt, zum Vergleich. {1} anschlagen, eine Saite	{0} telle qu'accordée, pour comparer. Frappez {1}, une corde
+octave.refsFrom	Reference notes start at {0}	Referenztöne beginnen bei {0}	Les notes de référence commencent à {0}
 edge.temperament	Temperament	Temperatur	Tempérament
 edge.octaves	Octaves	Oktaven	Octaves
 edge.strobe	Strobe	Strobe	Strobe

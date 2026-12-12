@@ -18,6 +18,11 @@ import at.clavierhaus.claviertuner.settings.TunerSettings
  * "without returning to the strobe ... but the note is not registered as a reference note"): the bars start at C6, a key
  * lower than the C#6 of 16 Nov, and the key below sets the target up to D7 only ([referenced]); from D#7 up the bars stay,
  * the key below drawn to compare, and the key's target is the tuning's own, as on every key below C6.
+ *
+ * Peter, 12 Dec 2026, 15:02, of the mode chosen on a lower key: "it immerdiately switche to the Treble Octave screen for
+ * consistency. Just add a short note that "Reference notes start at C5" and hitting notes below that simply doesn't do
+ * anything." So with the bars switched on, any key from C5 to D6 struck while another stands on screen is the left bar's
+ * key and takes the screen to the key an octave above ([follow]); a key below C5 struck takes it nowhere.
  */
 object OctaveBars {
     /** C6, the first key of the two bars (C#6 from 16 Nov to 12 Dec 2026). */
@@ -25,6 +30,19 @@ object OctaveBars {
 
     /** D7, the last key whose target the key an octave below sets (D6, the last such key below). */
     const val REFERENCED_TO = 98
+
+    /** C5, the lowest key the left bar takes (C6's octave below): the reference notes start here. */
+    const val REF_FROM = FROM - 12
+
+    /**
+     * Where the screen goes, with the bars switched on, for [heard] struck while another key stands on screen: a key from C5
+     * to D6 is the left bar's key, so to the key an octave above; a key below C5 nowhere (null); any other key to itself.
+     */
+    fun follow(heard: Int): Int? = when {
+        heard < REF_FROM -> null
+        heard <= REFERENCED_TO - 12 -> heard + 12
+        else -> heard
+    }
 
     /** The key an octave below [midi]. */
     fun refOf(midi: Int): Int = midi - 12
