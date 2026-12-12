@@ -226,9 +226,6 @@ object K {
     const val table_cents = "table.cents"
     const val octave_strike = "octave.strike"
     const val octave_tuned = "octave.tuned"
-    const val octave_compareStrike = "octave.compareStrike"
-    const val octave_compareTuned = "octave.compareTuned"
-    const val octave_refsFrom = "octave.refsFrom"
     const val edge_temperament = "edge.temperament"
     const val edge_octaves = "edge.octaves"
     const val edge_strobe = "edge.strobe"
@@ -533,9 +530,6 @@ internal object StringsTable : Catalog {
         "table.cents" to arrayOf("cents", "Cent", "cents"),
         "octave.strike" to arrayOf("Strike {0} alone, then {1} alone: one string each", "Erst {0} allein anschlagen, dann {1} allein: je eine Saite", "Frappez {0} seule, puis {1} seule : une corde chacune"),
         "octave.tuned" to arrayOf("{0} as tuned. Strike {1}, one string", "{0} wie gestimmt. {1} anschlagen, eine Saite", "{0} telle qu'accordée. Frappez {1}, une corde"),
-        "octave.compareStrike" to arrayOf("Strike {0} alone to compare, then {1} alone: one string each", "{0} allein zum Vergleich anschlagen, dann {1} allein: je eine Saite", "Frappez {0} seule pour comparer, puis {1} seule : une corde chacune"),
-        "octave.compareTuned" to arrayOf("{0} as tuned, to compare. Strike {1}, one string", "{0} wie gestimmt, zum Vergleich. {1} anschlagen, eine Saite", "{0} telle qu'accordée, pour comparer. Frappez {1}, une corde"),
-        "octave.refsFrom" to arrayOf("Reference notes start at {0}", "Referenztöne beginnen bei {0}", "Les notes de référence commencent à {0}"),
         "edge.temperament" to arrayOf("Temperament", "Temperatur", "Tempérament"),
         "edge.octaves" to arrayOf("Octaves", "Oktaven", "Octaves"),
         "edge.strobe" to arrayOf("Strobe", "Strobe", "Strobe"),
