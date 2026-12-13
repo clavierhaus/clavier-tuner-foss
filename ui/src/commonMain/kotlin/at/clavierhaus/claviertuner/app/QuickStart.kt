@@ -66,7 +66,7 @@ internal fun helpTopics(rangeFixed: Boolean, temperaments: Boolean, own: Map<Str
         t(K.settings_tab_piano) to listOf(
             if (rangeFixed) named("settings.lowestKey", "settings.note.range") else named("settings.lowestKey", "help.set.s5"),
         ),
-        t(K.settings_tab_app) to listOf(named("settings.page.display", "settings.note.bars")),
+        t(K.settings_tab_app) to listOf(named("settings.page.language", "settings.language.note"), named("settings.page.display", "settings.note.bars")),
     )),
     HelpTopic(t(K.settings_tab_advanced), listOf(
         t(K.settings_tab_advanced) to listOf(
