@@ -76,12 +76,13 @@ fun formatHz(hz: Double): String = num(hz, 1) + " Hz"
 
 /**
  * A number for the screen, [places] decimals, with the decimal sign of the language in force:
- * a comma in German ("440,0 Hz", "1,5 c"), a point in English. One place for it, so no screen
- * writes a number its own way (13 Oct 2026, German first).
+ * a comma in German and French ("440,0 Hz", "1,5 c"), a point in English. One place for it, so no
+ * screen writes a number its own way (13 Oct 2026, German first; French since 13 Dec 2026).
  */
 fun num(x: Double, places: Int): String {
     val s = fmt("%.${places}f", x)
-    return if (at.clavierhaus.claviertuner.i18n.Strings.language.value.startsWith("de")) s.replace('.', ',') else s
+    val lang = at.clavierhaus.claviertuner.i18n.Strings.language.value
+    return if (lang.startsWith("de") || lang.startsWith("fr")) s.replace('.', ',') else s
 }
 
 /** Note name of partial [k] of A4, the handle a tuner thinks in (e.g. 3 -> E6). */

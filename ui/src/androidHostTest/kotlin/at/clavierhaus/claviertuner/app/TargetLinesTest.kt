@@ -41,7 +41,7 @@ class TargetLinesTest {
         Strings.use("de")
         assertEquals("G4 steht 0,4 c eng", targetLines(curve(0.3, -0.4), 440.0, cfg)[1])
         Strings.use("fr")
-        assertEquals("G4 est à 0.4 c étroite", targetLines(curve(0.3, -0.4), 440.0, cfg)[1])
+        assertEquals("G4 est à 0,4 c étroite", targetLines(curve(0.3, -0.4), 440.0, cfg)[1])
         Strings.use("en")
     }
 }

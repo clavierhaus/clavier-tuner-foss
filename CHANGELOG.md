@@ -8,6 +8,8 @@ reconstructed from the commit history that day.
 ## 1.0.0 -- 2026-12-13
 
 ### 2026-12-13
+- **French numbers take the decimal comma**, as German ones do (443,0 Hz, +3,5 c);
+  English keeps the point.
 - **Settings › App › Language** in the open source app, as Pro had it: English,
   Deutsch or Français, or System, the default, which follows the phone. The iPhone
   build declares the three languages, so the App Store lists them and iOS offers

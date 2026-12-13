@@ -3,6 +3,7 @@
 New in 1.0.0, the first release on the App Store
 - In the bass a key is recorded as tuned from its partials 2 and 3, not from its fundamental, which a phone's microphone hears weakly there.
 - Settings › App › Language: English, Deutsch or Français, or System to follow the phone. The App Store and iOS (Settings › Clavier Tuner) now know the app speaks all three.
+- In French, numbers take the decimal comma, as in German: 443,0 Hz, +3,5 c.
 
 New in 0.13.0 (under About, the version names the commit this build came from)
 - The sampling takes the same eight keys on every piano: C1, C2, C3, A3, C4, C5, C6 and G6, each a single string with the others of the key muted. They stand red on the keyboard until sampled, then green; Done waits for all eight.
