@@ -79,7 +79,7 @@ fun TunerSettingsScreen(
     extraTabs: List<SettingsTab> = emptyList(),
     /** Topics an edition adds to Help's index after Quick start (Pro: the book's own help). */
     extraHelpTopics: List<HelpTopic> = emptyList(),
-    /** Pages an edition adds to the App tab before About (Pro: Language, Probe). */
+    /** Pages an edition adds to the App tab, before Language (Pro: Main, Probe). */
     extraAppPages: List<SettingsPage> = emptyList(),
     /**
      * The lowest key's row, for an edition that lets the tuner set it (Pro: down to C0). Without it the
@@ -115,6 +115,16 @@ fun TunerSettingsScreen(
         SettingsTab(t(K.settings_tab_piano), listOf(SettingsPage(t(K.settings_page_range), left = { RangeRows(s, model, lowestKeyRow, lowestPlainRow) })) + extraPianoPages),
     ) + extraTabs + listOf(
         SettingsTab(t(K.settings_tab_app), extraAppPages + listOf(
+            // the app's language, in every edition (Peter, 13 Dec 2026: the store pages in English, German and French);
+            // System, the default, follows the phone; the languages, not their regional columns
+            SettingsPage(t(K.settings_page_language),
+                left = {
+                    val langs = listOf("") + Strings.languages.filter { '-' !in it }
+                    ChoiceRow(
+                        t(K.settings_language), langs.map { if (it.isEmpty()) t(K.settings_language_system) else languageName(it) },
+                        langs.indexOf(s.language.substringBefore('-')).coerceAtLeast(0), info = t(K.settings_language_note),
+                    ) { i -> model.update { c -> c.copy(language = langs[i]) } }
+                }),
             // the phone's bars outside the tuning screen (Peter, 23 Oct 2026)
             SettingsPage(t(K.settings_page_display),
                 left = {
@@ -331,4 +341,12 @@ private fun MicrophoneRow() {
         Microphone.Opened.UNPROCESSED -> if (declared) t(K.about_mic_unprocessed) else t(K.about_mic_undeclared)
     }
     ReadOnlyRow(t(K.about_microphone), value)
+}
+
+/** A language by its own name, as a speaker of it looks for it; a tag without one stands as itself. */
+internal fun languageName(tag: String): String = when (tag) {
+    "en" -> "English"
+    "de" -> "Deutsch"
+    "fr" -> "Français"
+    else -> tag.uppercase()
 }

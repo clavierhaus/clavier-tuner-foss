@@ -72,6 +72,7 @@ object K {
     const val settings_note_bars = "settings.note.bars"
     const val settings_language = "settings.language"
     const val settings_language_system = "settings.language.system"
+    const val settings_language_note = "settings.language.note"
     const val hub_continue_verb = "hub.continue.verb"
     const val hub_continue_rest = "hub.continue.rest"
     const val hub_continue_note = "hub.continue.note"
@@ -376,6 +377,7 @@ internal object StringsTable : Catalog {
         "settings.note.bars" to arrayOf("The phone’s status and navigation bars, on every screen. Off, the screens have their room; a swipe from the edge shows the bars for a moment.", "Status- und Navigationsleiste des Telefons, auf jeder Seite. Aus, haben die Seiten ihren Platz; ein Wisch vom Rand zeigt die Leisten kurz.", "Les barres d'état et de navigation du téléphone, sur chaque écran. Désactivées, les écrans ont toute la place ; un glissement depuis le bord les montre un instant."),
         "settings.language" to arrayOf("Language", "Sprache", "Langue"),
         "settings.language.system" to arrayOf("System", "System", "Système"),
+        "settings.language.note" to arrayOf("The app's language. System follows the phone's language.", "Die Sprache der App. System folgt der Sprache des Telefons.", "La langue de l’app. Système suit la langue du téléphone."),
         "hub.continue.verb" to arrayOf("Continue", "Stimmung", "Continuer"),
         "hub.continue.rest" to arrayOf(" Tuning", " fortsetzen", " l'accord"),
         "hub.continue.note" to arrayOf("from {0}, A4 {1}", "vom {0}, A4 {1}", "du {0}, A4 {1}"),

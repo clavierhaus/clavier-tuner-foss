@@ -23,6 +23,9 @@ targets:
       path: iosApp/Info.plist
       properties:
         CFBundleDisplayName: Clavier Tuner
+        # the languages the app speaks (i18n/strings.tsv), so that the App Store lists them and iOS offers the app's own
+        # language choice under Settings › Clavier Tuner (13 Dec 2026); the app reads the words from its own table
+        CFBundleLocalizations: [en, de, fr]
         # the version as Android names it; the build number is raised by every upload to TestFlight (build.yml)
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
