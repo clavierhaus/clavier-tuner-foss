@@ -1,4 +1,4 @@
-Clavier Tuner is the first professional open source piano tuning software: free, for technicians, from a spinet to a concert grand, built on one idea: the only truth about a string is a measurement of that string.
+Clavier Tuner is the first professional open source piano tuning software: for technicians, from a spinet to a concert grand, built on one idea: the only truth about a string is a measurement of that string.
 
 A4 ON THE STRING YOU CHOOSE
 Set the pitch with − and +, or slide a finger across them. Strike each string of A4 alone and tune it until the strobe stands still.
@@ -15,5 +15,5 @@ The edge across the top shows what this tuning is tuned to: A4, the temperament 
 HONEST ABOUT WHAT IT IS NOT
 Pitch raises are out of scope by design: a piano far from pitch needs a pitch raise first. Unisons are tuned by ear.
 
-FREE AND OPEN SOURCE
-Clavier Tuner is free: no price, no in-app purchase, no subscription, no advertising, no account. And it is open source (Apache 2.0): the engine, its tests and the documents it is judged by are public, for anyone to read, check and build. Professional software for piano technicians, free to use.
+PROFESSIONAL AND OPEN SOURCE
+Clavier Tuner is professional software for piano technicians: no in-app purchase, no subscription, no advertising, no account. And it is open source (Apache 2.0): the engine, its tests and the documents it is judged by are public, for anyone to read, check and build.

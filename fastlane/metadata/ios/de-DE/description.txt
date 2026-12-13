@@ -1,4 +1,4 @@
-Clavier Tuner ist die erste professionelle Open-Source-Software zum Klavierstimmen: kostenlos, für Klaviertechniker, vom Spinett bis zum Konzertflügel, auf einem Gedanken gebaut: Die einzige Wahrheit über eine Saite ist die Messung dieser Saite.
+Clavier Tuner ist die erste professionelle Open-Source-Software zum Klavierstimmen: für Klaviertechniker, vom Spinett bis zum Konzertflügel, auf einem Gedanken gebaut: Die einzige Wahrheit über eine Saite ist die Messung dieser Saite.
 
 A4 AUF DER SAITE IHRER WAHL
 Die Tonhöhe mit − und + einstellen oder mit dem Finger darüber wischen. Jede Saite von A4 allein anschlagen und stimmen, bis der Strobe stillsteht.
@@ -15,5 +15,5 @@ Der Rand oben zeigt, worauf diese Stimmung gestimmt wird: A4, die Temperaturokta
 EHRLICH DARIN, WAS SIE NICHT IST
 Vorstimmen ist mit Absicht nicht vorgesehen: Ein Klavier weit weg von der Stimmhöhe braucht zuerst ein Vorstimmen. Chöre werden nach dem Gehör gestimmt.
 
-KOSTENLOS UND OPEN SOURCE
-Clavier Tuner ist kostenlos: kein Preis, kein In-App-Kauf, kein Abo, keine Werbung, kein Konto. Und der Code ist offen (Apache 2.0): die Engine, ihre Tests und die Dokumente, an denen sie gemessen wird, sind öffentlich, für jeden zum Lesen, Prüfen und Bauen. Professionelle Software für Klaviertechniker, kostenlos.
+PROFESSIONELL UND OPEN SOURCE
+Clavier Tuner ist professionelle Software für Klaviertechniker: kein In-App-Kauf, kein Abo, keine Werbung, kein Konto. Und der Code ist offen (Apache 2.0): die Engine, ihre Tests und die Dokumente, an denen sie gemessen wird, sind öffentlich, für jeden zum Lesen, Prüfen und Bauen.
