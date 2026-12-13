@@ -5,7 +5,7 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
-## 0.13.0 -- 2026-11-30
+## 1.0.0 -- 2026-12-13
 
 ### 2026-12-13
 - **Settings › App › Language** in the open source app, as Pro had it: English,
@@ -37,6 +37,8 @@ reconstructed from the commit history that day.
 - **The strobe's choices close as a window should.** An X in the strip's corner
   closes it, and so does a tap anywhere outside it, the edge above the work
   included.
+
+## 0.13.0 -- 2026-11-30
 
 ### 2026-12-07
 - **From C#6 to the top the strobe, as on every other key.** The two bars

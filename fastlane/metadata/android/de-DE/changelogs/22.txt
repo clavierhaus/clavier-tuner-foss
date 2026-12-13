@@ -1,0 +1,1 @@
+1.0.0: Einstellungen › App › Sprache: English, Deutsch oder Français, oder System, das der Sprache des Telefons folgt; die Hilfe nennt sie. Im Bass wird eine Taste aus ihren Teiltönen 2 und 3 als gestimmt erfasst, nicht aus ihrem Grundton, den das Mikrofon eines Telefons dort schwach hört.

@@ -1,4 +1,8 @@
-0.13.0
+1.0.0
+
+Neu in 1.0.0, der ersten Version im App Store
+- Im Bass wird eine Taste aus ihren Teiltönen 2 und 3 als gestimmt erfasst, nicht aus ihrem Grundton, den das Mikrofon eines Telefons dort nur schwach hört.
+- Einstellungen › App › Sprache: English, Deutsch oder Français, oder System, das der Sprache des Telefons folgt. Der App Store und iOS (Einstellungen › Clavier Tuner) wissen jetzt, dass die App alle drei spricht.
 
 Neu in 0.13.0 (unter Über nennt die Version den Commit, aus dem dieser Build stammt)
 - Das Vermessen nimmt auf jedem Klavier dieselben acht Tasten: C1, C2, C3, A3, C4, C5, C6 und G6, jede als einzelne Saite, die anderen Saiten der Taste abgedämpft. Sie stehen rot auf der Tastatur, bis sie vermessen sind, dann grün; Fertig wartet auf alle acht.
@@ -8,8 +12,6 @@ Neu in 0.13.0 (unter Über nennt die Version den Commit, aus dem dieser Build st
 - Der Schnellstart der Hilfe sagt, wie eine Stimmung geht: eine Saite je Taste, die anderen abgedämpft, in beliebiger Reihenfolge.
 - Von C#6 bis oben der Strobe, wie auf jeder anderen Taste.
 - Die Auswahl des Strobes schließt mit dem X in ihrer Ecke oder einem Tippen irgendwo außerhalb.
-- Im Bass wird eine Taste aus ihren Teiltönen 2 und 3 als gestimmt erfasst, nicht aus ihrem Grundton, den das Mikrofon eines Telefons dort nur schwach hört.
-- Einstellungen › App › Sprache: English, Deutsch oder Français, oder System, das der Sprache des Telefons folgt. Der App Store und iOS (Einstellungen › Clavier Tuner) wissen jetzt, dass die App alle drei spricht.
 
 Neu in 0.12.0
 - Ein neuer Weg durch die Stimmung. A4 und das Vermessen stehen auf einem Startbildschirm: der Rand oben (A4, Temperatur, Oktaven, die Proben), die drei Schritte darunter, unten die ganze Tastatur mit der nächsten Taste zum Vermessen, markiert und benannt. Der Stimmbildschirm hat denselben Rand (A4, Oktaven, Strobe) und unten die Tastatur mit den gestimmten Tasten in Grün; Fortschritt ist weg.
