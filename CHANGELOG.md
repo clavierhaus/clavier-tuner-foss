@@ -14,6 +14,12 @@ reconstructed from the commit history that day.
   into review while another is there is submitted within the hour after.
   Until now the public link's testers got a build only when it was released
   to them by hand.
+- **The bass suggestion says how it is made.** Behind its (i): each octave
+  type set beatless on your sampled bass keys an octave apart, the other
+  partials meeting there compared, and the figure the fastest of those beats,
+  not a tolerance; the tuning itself makes only the chosen type's pair
+  beatless. A reader took the old words for a description of the tuning
+  (English, German, French).
 
 ### 2026-12-12
 - **In the bass a tuned key is recorded from its partials 2 and 3.** Below
