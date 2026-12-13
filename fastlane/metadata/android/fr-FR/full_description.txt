@@ -1,7 +1,7 @@
 Clavier Tuner est le premier logiciel professionnel et open source d’accord de piano : pour les techniciens, de l’épinette au piano de concert, bâti sur une idée : la seule vérité sur une corde est la mesure de cette corde.
 
 A4 SUR LA CORDE DE VOTRE CHOIX
-Réglez le diapason avec − et +, ou glissez le doigt dessus. Frappez chaque corde de A4 seule et accordez-la jusqu’à ce que le stroboscope s’arrête.
+Réglez le diapason avec − et +, ou glissez le doigt dessus. Étouffez A4 jusqu’à une seule corde et accordez cette corde sur sa cible jusqu’à ce que le stroboscope s’arrête.
 
 MESURER D’ABORD
 Frappez des cordes seules, les autres étouffées : les mêmes huit touches sur chaque piano, C1, C2, C3, A3, C4, C5, C6 et G6, en rouge sur le clavier en bas jusqu’à leur mesure, puis en vert ; d’autres touches peuvent s’y ajouter. De ces cordes, l’app mesure l’inharmonicité de votre piano et établit où chaque note doit se tenir, avant que vous accordiez la première. L’étirement vient de cet instrument, pas d’une table.

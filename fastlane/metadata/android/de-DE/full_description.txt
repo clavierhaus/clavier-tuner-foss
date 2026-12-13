@@ -1,7 +1,7 @@
 Clavier Tuner ist die erste professionelle Open-Source-Software zum Klavierstimmen: für Klaviertechniker, vom Spinett bis zum Konzertflügel, auf einem Gedanken gebaut: Die einzige Wahrheit über eine Saite ist die Messung dieser Saite.
 
 A4 AUF DER SAITE IHRER WAHL
-Die Tonhöhe mit − und + einstellen oder mit dem Finger darüber wischen. Jede Saite von A4 allein anschlagen und stimmen, bis der Strobe stillsteht.
+Die Tonhöhe mit − und + einstellen oder mit dem Finger darüber wischen. A4 auf eine einzelne Saite abdämpfen und diese eine Saite auf ihr Ziel stimmen, bis der Strobe stillsteht.
 
 ZUERST MESSEN
 Einzelne Saiten anschlagen, die übrigen abgedämpft: auf jedem Klavier dieselben acht Tasten, C1, C2, C3, A3, C4, C5, C6 und G6, rot auf der Tastatur unten, bis sie vermessen sind, dann grün; weitere Tasten dürfen dazukommen. Aus diesen Saiten misst die App die Inharmonizität Ihres Klaviers und bestimmt, wohin jeder Ton gehört, bevor der erste gestimmt wird. Die Spreizung kommt von diesem Instrument, nicht aus einer Tabelle.

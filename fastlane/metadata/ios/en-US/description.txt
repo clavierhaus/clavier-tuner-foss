@@ -1,7 +1,7 @@
 Clavier Tuner is professional piano tuning software for technicians, from a spinet to a concert grand, built on one idea: the only truth about a string is a measurement of that string.
 
 A4 ON THE STRING YOU CHOOSE
-Set the pitch with − and +, or slide a finger across them. Strike each string of A4 alone and tune it until the strobe stands still.
+Set the pitch with − and +, or slide a finger across them. Mute A4 to a single string and tune that one string to its target until the strobe stands still.
 
 MEASURE FIRST
 Strike single strings with the others muted: the same eight keys on every piano, C1, C2, C3, A3, C4, C5, C6 and G6, red on the keyboard at the foot until sampled, then green; other keys may be added. From those strings the app measures the inharmonicity of your piano and works out where every note belongs, before you tune the first one. The stretch comes from this instrument, not from a table.
