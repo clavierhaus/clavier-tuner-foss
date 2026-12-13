@@ -7,6 +7,14 @@ reconstructed from the commit history that day.
 
 ## 0.13.0 -- 2026-11-30
 
+### 2026-12-13
+- **Every iPhone build reaches every TestFlight tester**, the public link's
+  included, as soon as Apple's Beta App Review lets it: each push's build is
+  given to all tester groups and submitted, and a build Apple cannot take
+  into review while another is there is submitted within the hour after.
+  Until now the public link's testers got a build only when it was released
+  to them by hand.
+
 ### 2026-12-12
 - **In the bass a tuned key is recorded from its partials 2 and 3.** Below
   the temperament octave the fundamental is not read when a key is

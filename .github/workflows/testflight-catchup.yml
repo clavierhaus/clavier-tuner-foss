@@ -1,0 +1,44 @@
+# The newest iPhone build to every TestFlight tester, every hour, nothing built (Peter, 13 Dec 2026, 13:10: "Whenever I
+# do a run either on github or codemagic, a new app release needs to be available as update on testflight").
+#
+# build.yml's testflight-testers gives each push's build to every tester group and submits it to Beta App Review. Apple
+# reviews one build of a version at a time, so a build uploaded while another waits there is given to the groups but not
+# reviewed. This job looks every hour: once no build of the app is in review, the newest processed build, if it was never
+# submitted, gets What to Test (when it has none and the notes are its version's), every group, and Beta App Review
+# (scripts/testflight.py --newest). A refusal by Apple is said in the log and tried again the next hour; the run stays
+# green, because the push's own run is where a refusal stops something. On Linux: foss is public, the minutes cost nothing.
+#
+# The repository's secrets ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8, as build.yml's.
+
+name: testflight-catchup
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: testflight-catchup
+  cancel-in-progress: false
+
+jobs:
+  newest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The App Store Connect key, for this run only
+        run: |
+          test -n "$KEY_ID" && test -n "$ISSUER" && test -n "${{ secrets.ASC_KEY_P8 }}" || { echo "missing App Store Connect secret"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "${{ secrets.ASC_KEY_P8 }}" > "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
+      - name: The newest build to every tester, if it waits
+        run: |
+          python3 scripts/testflight.py --key "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" --key-id "$KEY_ID" --issuer "$ISSUER" \
+            --bundle-id at.clavierhaus.claviertuner --newest --notes fastlane/metadata/ios/testflight
+      - name: The key removed
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"

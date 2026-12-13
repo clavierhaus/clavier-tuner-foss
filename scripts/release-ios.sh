@@ -16,7 +16,9 @@
 #      least, at most 4000 characters); App Store Connect ready for testers (scripts/testflight_ready.py);
 #   2. finds the build of this commit on TestFlight: since 30 Nov 2026 build.yml uploads every push to main once Android
 #      is green, 1000 + its run's number, to the team's own testers (Peter, 06:01: "We need to get this synchronized ...
-#      at every code push we do in Android foss"); nothing is built here, and Codemagic is no longer used for foss;
+#      at every code push we do in Android foss"), and since 13 Dec 2026 to every tester, the external ones by Beta App
+#      Review, from the push's own run (build.yml's testflight-testers, testflight-catchup.yml); nothing is built here,
+#      and Codemagic is no longer used for foss. This script is still how the notes are sent again to a build;
 #   3. here, on the X1, scripts/testflight.py writes What to Test from the notes and gives that build to every tester
 #      group, Beta App Review when an external group is among them.
 # The App Store Connect key: ASC_KEY, or the newest AuthKey_<ID>.p8 in Clavierhaus/Apple beside the repositories, else in
