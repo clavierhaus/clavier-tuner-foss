@@ -1,1 +1,1 @@
-professional,open source,piano,tuning,tuner,stretch,inharmonicity,strobe,partials,technician
+professional,piano,tuning,tune,technician,stretch,inharmonicity,strobe,partials,temperament,A4

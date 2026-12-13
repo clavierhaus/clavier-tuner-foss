@@ -1,1 +1,1 @@
-pro,open source,piano,accord,accordeur,accordage,étirement,inharmonicité,stroboscope,partiels
+pro,piano,accord,accordeur,accordage,étirement,inharmonicité,stroboscope,partiels,tempérament,A4

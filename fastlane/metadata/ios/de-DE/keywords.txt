@@ -1,1 +1,1 @@
-Profi,Open Source,Klavier,stimmen,Stimmgerät,Flügel,Spreizung,Inharmonizität,Strobe,Teiltöne
+Profi,Klavier,stimmen,Klavierstimmer,Flügel,Spreizung,Inharmonizität,Strobe,Teiltöne,Temperatur,A4
