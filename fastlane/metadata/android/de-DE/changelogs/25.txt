@@ -1,0 +1,1 @@
+1.0.3: Die Tasten des App-Symbols sind eine Oktave von C bis H, mit fünf schwarzen Tasten.

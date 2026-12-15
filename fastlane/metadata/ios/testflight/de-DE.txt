@@ -1,7 +1,7 @@
-1.0.2
+1.0.3
 
-Neu in 1.0.2
-- Ein neues App-Symbol: der Strobe über einer Klavieroktave, dazwischen der Name.
+Neu in 1.0.3
+- Ein neues App-Symbol: der Strobe über einer Klavieroktave von C bis H, dazwischen der Name.
 
 Neu in 1.0.0, der ersten Version im App Store
 - Im Bass wird eine Taste aus ihren Teiltönen 2 und 3 als gestimmt erfasst, nicht aus ihrem Grundton, den das Mikrofon eines Telefons dort nur schwach hört.

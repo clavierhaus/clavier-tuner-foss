@@ -1,0 +1,1 @@
+1.0.3: The icon's keys are one octave, C to B, with five black keys.

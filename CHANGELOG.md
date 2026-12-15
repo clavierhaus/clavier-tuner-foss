@@ -5,6 +5,12 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
+## 1.0.3 -- 2026-12-15
+
+### 2026-12-15
+- **The icon's keys are one octave, C to B**: seven white keys and five black, two and three. The first drawing had
+  six white and four black.
+
 ## 1.0.2 -- 2026-12-15
 
 Released as 1.0.2 (code 24): 1.0.1 was staged that morning and the X1's release took the next number. The first

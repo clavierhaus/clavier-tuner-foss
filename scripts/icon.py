@@ -3,7 +3,7 @@
 
 Peter, 15 Dec 2026, of the white C and the two-line wordmark ("I see them as placeholders. For publishing we should
 create something more suitable and recognizable"), chose the strobe over a piano octave and asked for the name in the
-space between. The name is DejaVu Serif Bold, as the hub's wordmark, the "vie" in the app's orange, drawn as outlines.
+space between; 12:43, of the first drawing's four: "Es müssen 5 schwarze Tasten sein." The name is DejaVu Serif Bold, as the hub's wordmark, the "vie" in the app's orange, drawn as outlines.
 
 Writes, from the geometry below (a 100 x 100 tile):
   androidApp/src/main/res/drawable/ic_launcher_foreground.xml   the adaptive icon's foreground, in colour
@@ -35,9 +35,11 @@ def strobe():
 
 
 def keys():
-    """Six white keys with their gaps and four black keys cut out: no shape overlaps another, so one colour draws it."""
-    gaps = [(LEFT + 12 * i, LEFT + 12 * i + 1.2) for i in range(1, 6)]
-    blacks = [(x, x + 7) for x in (22.5, 34.5, 58.5, 70.5)]
+    """One octave, C to B: seven white keys with their gaps, and the five black keys cut out, two and three. No shape
+    overlaps another, so one colour draws it."""
+    white = WIDTH / 7
+    gaps = [(LEFT + white * i - 0.6, LEFT + white * i + 0.6) for i in range(1, 7)]
+    blacks = [(LEFT + white * i - 3, LEFT + white * i + 3) for i in (1, 2, 4, 5, 6)]
 
     def row(cuts, y, h):
         out, x = "", LEFT

@@ -1,7 +1,7 @@
-1.0.2
+1.0.3
 
-New in 1.0.2
-- A new app icon: the strobe over a piano octave, with the name between them.
+New in 1.0.3
+- A new app icon: the strobe over a piano octave, C to B, with the name between them.
 
 New in 1.0.0, the first release on the App Store
 - In the bass a key is recorded as tuned from its partials 2 and 3, not from its fundamental, which a phone's microphone hears weakly there.
