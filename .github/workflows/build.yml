@@ -37,6 +37,10 @@ on:
         description: "Also sign the iPhone app and upload it to TestFlight"
         type: boolean
         default: false
+      test_ended:
+        description: "With testflight: the build that ends the public test. Installed from TestFlight it shows the App Store's link in place of the tuner. Never for the App Store."
+        type: boolean
+        default: false
       notes_for_build:
         description: "Only the notes and the testers, for a build already on TestFlight (its number); nothing is built"
         type: string
@@ -237,7 +241,7 @@ jobs:
             -destination 'generic/platform=iOS' -archivePath build/ClavierTuner.xcarchive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" CODE_SIGN_STYLE=Automatic \
             DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$BUILD" \
-            CLAVIER_COMMIT="$COMMIT" archive
+            CLAVIER_COMMIT="$COMMIT" CLAVIER_TEST_ENDED="${{ (github.event_name == 'workflow_dispatch' && inputs.test_ended) && 'YES' || '' }}" archive
       - name: Signed for the App Store and uploaded to TestFlight
         run: |
           cd iosApp

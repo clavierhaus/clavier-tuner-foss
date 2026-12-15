@@ -32,6 +32,11 @@ targets:
         # the commit the app was built from, shown after the version under About as Android's test builds show it
         # (30 Nov 2026); build.yml passes it, a build without it shows the version alone
         ClavierCommit: "$(CLAVIER_COMMIT)"
+        # the one build that ends the public test (Peter, 15 Dec 2026, the app approved for the App Store that evening:
+        # "distribute a foss version to testflight that effectively shuts the app down"): build.yml's test_ended passes
+        # YES, and the app, installed from TestFlight, then shows where it is sold instead of the tuner
+        # (ClavierTunerApp.swift). Every other build leaves it empty.
+        ClavierTestEnded: "$(CLAVIER_TEST_ENDED)"
         NSMicrophoneUsageDescription: "Clavier Tuner listens to the string you strike to measure it. Nothing is recorded or sent."
         UILaunchScreen: {}
         UIRequiresFullScreen: true

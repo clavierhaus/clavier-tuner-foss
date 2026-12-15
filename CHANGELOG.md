@@ -8,6 +8,9 @@ reconstructed from the commit history that day.
 ## 1.0.3 -- 2026-12-15
 
 ### 2026-12-15
+- **The iPhone app is on the App Store** (approved 15 Dec 2026). The public test on TestFlight ends with one last
+  build, made by hand (`build.yml`, `test_ended`): installed from TestFlight it shows the App Store's link in place of
+  the tuner. Every other build, and every copy from the App Store, is the tuner as ever.
 - **The icon's keys are one octave, C to B**: seven white keys and five black, two and three. The first drawing had
   six white and four black.
 
