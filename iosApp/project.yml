@@ -44,7 +44,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: at.clavierhaus.claviertuner
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "18"
-        # the icon (Peter, 8 Nov 2026): "Clavier" over "Tuner" in DejaVu Serif, white on black, the vie in orange
+        # the icon (Peter, 15 Dec 2026): the strobe over a piano octave, "clavier tuner" between them in DejaVu Serif, the
+        # vie in orange; written by scripts/icon.py. Until then (8 Nov 2026) "Clavier" over "Tuner", white on black.
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # the app's own Swift module must not share the framework's name, or `import ClavierTuner` is ignored
         PRODUCT_MODULE_NAME: ClavierTunerApp

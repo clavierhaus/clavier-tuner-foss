@@ -7,6 +7,11 @@ reconstructed from the commit history that day.
 
 ## 1.0.0 -- 2026-12-13
 
+### 2026-12-15
+- **A new app icon**: the strobe over a piano octave, with *clavier tuner* between them, the same on Android and the
+  iPhone (until now a white C on Android and the two-line wordmark on the iPhone). Android's themed icon draws the
+  same shapes in one colour. Written by `scripts/icon.py`. In the builds after the 1.0.0 tag.
+
 ### 2026-12-13
 - **French numbers take the decimal comma**, as German ones do (443,0 Hz, +3,5 c);
   English keeps the point.
