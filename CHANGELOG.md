@@ -5,9 +5,10 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
-## 1.0.1 -- 2026-12-15
+## 1.0.2 -- 2026-12-15
 
-The first version on Google Play. On the iPhone, 1.0.0 already carries the decimal comma.
+Released as 1.0.2 (code 24): 1.0.1 was staged that morning and the X1's release took the next number. The first
+version on Google Play. On the iPhone, 1.0.0 already carries the decimal comma.
 
 ### 2026-12-15
 - **A new app icon**: the strobe over a piano octave, with *clavier tuner* between them, the same on Android and the

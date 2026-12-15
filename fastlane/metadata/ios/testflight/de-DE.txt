@@ -1,6 +1,6 @@
-1.0.1
+1.0.2
 
-Neu in 1.0.1
+Neu in 1.0.2
 - Ein neues App-Symbol: der Strobe über einer Klavieroktave, dazwischen der Name.
 
 Neu in 1.0.0, der ersten Version im App Store

@@ -1,1 +1,0 @@
-1.0.1: Ein neues App-Symbol: der Strobe über einer Klavieroktave, dazwischen der Name. Auf Französisch stehen Zahlen mit Dezimalkomma, wie auf Deutsch: 443,0 Hz, +3,5 c.

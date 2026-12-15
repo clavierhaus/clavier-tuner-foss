@@ -1,1 +1,0 @@
-1.0.1: A new app icon: the strobe over a piano octave, with the name between them. In French, numbers take the decimal comma, as in German: 443,0 Hz, +3,5 c.
