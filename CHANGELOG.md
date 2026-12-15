@@ -5,16 +5,22 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
-## 1.0.0 -- 2026-12-13
+## 1.0.1 -- 2026-12-15
+
+The first version on Google Play. On the iPhone, 1.0.0 already carries the decimal comma.
 
 ### 2026-12-15
 - **A new app icon**: the strobe over a piano octave, with *clavier tuner* between them, the same on Android and the
   iPhone (until now a white C on Android and the two-line wordmark on the iPhone). Android's themed icon draws the
-  same shapes in one colour. Written by `scripts/icon.py`. In the builds after the 1.0.0 tag.
+  same shapes in one colour. Written by `scripts/icon.py`.
 
 ### 2026-12-13
 - **French numbers take the decimal comma**, as German ones do (443,0 Hz, +3,5 c);
   English keeps the point.
+
+## 1.0.0 -- 2026-12-13
+
+### 2026-12-13
 - **Settings › App › Language** in the open source app, as Pro had it: English,
   Deutsch or Français, or System, the default, which follows the phone. The iPhone
   build declares the three languages, so the App Store lists them and iOS offers

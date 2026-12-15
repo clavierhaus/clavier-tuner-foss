@@ -1,10 +1,12 @@
-1.0.0
+1.0.1
+
+Neu in 1.0.1
+- Ein neues App-Symbol: der Strobe über einer Klavieroktave, dazwischen der Name.
 
 Neu in 1.0.0, der ersten Version im App Store
 - Im Bass wird eine Taste aus ihren Teiltönen 2 und 3 als gestimmt erfasst, nicht aus ihrem Grundton, den das Mikrofon eines Telefons dort nur schwach hört.
 - Einstellungen › App › Sprache: English, Deutsch oder Français, oder System, das der Sprache des Telefons folgt. Der App Store und iOS (Einstellungen › Clavier Tuner) wissen jetzt, dass die App alle drei spricht.
 - Auf Französisch stehen Zahlen mit Dezimalkomma, wie auf Deutsch: 443,0 Hz, +3,5 c.
-- Ein neues App-Symbol: der Strobe über einer Klavieroktave, dazwischen der Name.
 
 Neu in 0.13.0 (unter Über nennt die Version den Commit, aus dem dieser Build stammt)
 - Das Vermessen nimmt auf jedem Klavier dieselben acht Tasten: C1, C2, C3, A3, C4, C5, C6 und G6, jede als einzelne Saite, die anderen Saiten der Taste abgedämpft. Sie stehen rot auf der Tastatur, bis sie vermessen sind, dann grün; Fertig wartet auf alle acht.
