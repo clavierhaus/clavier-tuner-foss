@@ -1,8 +1,5 @@
 1.0.3
 
-The public test has ended: Clavier Tuner is now in the App Store. This last test build says so and no longer tunes.
-Thank you for testing.
-
 New in 1.0.3
 - A new app icon: the strobe over a piano octave, C to B, with the name between them.
 
