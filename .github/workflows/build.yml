@@ -178,7 +178,8 @@ jobs:
 
   # every push to main that changes code reaches TestFlight once Android is green (Peter, 30 Nov 2026, 06:01: "We need to
   # get this synchronized ... at every code push we do in Android foss"), to every tester since 13 Dec 2026, the external
-  # ones by Beta App Review (testflight-testers). foss is public: GitHub's Mac costs nothing here
+  # ones by Beta App Review (testflight-testers); to the team's own testers only since 17 Dec 2026, the app being sold in
+  # the App Store (testflight-testers). foss is public: GitHub's Mac costs nothing here
   testflight:
     needs: android
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.testflight && inputs.notes_for_build == '')
@@ -285,12 +286,17 @@ jobs:
       # every build to every tester, the external ones by Beta App Review (Peter, 13 Dec 2026, 13:10: "Whenever I do a run
       # either on github or codemagic, a new app release needs to be available as update on testflight"); until that day a
       # push's build went to the team's own testers only and the external ones waited for release-ios.sh. A build Apple
-      # cannot take into review yet, another being there, is submitted by testflight-catchup.yml once that review is done
+      # cannot take into review yet, another being there, is submitted by testflight-catchup.yml once that review is done.
+      # Since 17 Dec 2026 the app is sold in the App Store and the public test is over (Peter, 15 Dec 2026: "I want to keep
+      # testflight for every version. In two days distribute a foss version to testflight that effectively shuts the app
+      # down."): a build goes to the team's own testers only, no external group and no Beta App Review. The one build that
+      # tells the public testers so, a run by hand with test_ended, still goes to every group
       - name: What to Test, and the build to the testers
         run: |
           python3 scripts/testflight.py --key "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" --key-id "$KEY_ID" --issuer "$ISSUER" \
             --bundle-id at.clavierhaus.claviertuner --build "$BUILD" --notes fastlane/metadata/ios/testflight --wait 90 \
-            --version "$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' iosApp/project.yml)"
+            --version "$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' iosApp/project.yml)" \
+            ${{ !(github.event_name == 'workflow_dispatch' && inputs.test_ended) && '--internal-only' || '' }}
       - name: The key removed
         if: always()
         run: rm -rf "$RUNNER_TEMP/keys"

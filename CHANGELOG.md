@@ -7,6 +7,11 @@ reconstructed from the commit history that day.
 
 ## 1.0.3 -- 2026-12-15
 
+### 2026-12-17
+- **The public test on TestFlight is over.** The app is sold in the App Store since 16 Dec 2026. One last build, made
+  by hand that day, tells the public testers so; from then on a build goes to the team's own testers only, and the
+  hourly hand-over of the newest build is switched off (`build.yml`, `testflight-catchup.yml`).
+
 ### 2026-12-15
 - **The iPhone app is on the App Store** (approved 15 Dec 2026). The public test on TestFlight ends with one last
   build, made by hand (`build.yml`, `test_ended`): installed from TestFlight it shows the App Store's link in place of

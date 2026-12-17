@@ -12,9 +12,11 @@
 
 name: testflight-catchup
 
+# By hand only since 17 Dec 2026: the app is sold in the App Store, the public test is over, and a push's build goes to the
+# team's own testers alone (build.yml). Run every hour, this job would hand the newest build, a tuner again, to the
+# public testers and undo the build that told them the test had ended. It stays for one use: that last build, should
+# Apple not have taken it into review at its own run, and only while it is the newest build.
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
 
 concurrency:

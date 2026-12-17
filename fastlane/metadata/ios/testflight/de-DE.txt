@@ -1,5 +1,8 @@
 1.0.3
 
+Der öffentliche Test ist beendet: Clavier Tuner ist jetzt im App Store. Diese letzte Testversion sagt es und stimmt
+nicht mehr. Danke fürs Testen.
+
 Neu in 1.0.3
 - Ein neues App-Symbol: der Strobe über einer Klavieroktave von C bis H, dazwischen der Name.
 
