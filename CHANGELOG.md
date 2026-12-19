@@ -7,6 +7,13 @@ reconstructed from the commit history that day.
 
 ## 1.0.3 -- 2026-12-15
 
+### 2026-12-19
+- **The strobe runs the right way round.** A partial beats faster the higher it is, and now its band slides faster:
+  on a string uniformly off, band k slides k times as fast as band 1. Until now every band passed the same number of
+  segments a second, so the higher bands, with more and smaller segments, slid slower, the reverse of what the ear
+  hears (Peter: "Our visual representation is exactly the other way round"). Band 1 moves as before. A band is still
+  drawn no faster than ten segments a second, so far from the target the top bands run at that speed.
+
 ### 2026-12-17
 - **The public test on TestFlight is over.** The app is sold in the App Store since 16 Dec 2026. One last build, made
   by hand that day, tells the public testers so; from then on a build goes to the team's own testers only, and the

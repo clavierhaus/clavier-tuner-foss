@@ -1,6 +1,7 @@
 package at.clavierhaus.claviertuner.picture
 
 import kotlin.math.abs
+import kotlin.math.pow
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -101,5 +102,23 @@ class BandPhaseTest {
         t += 16
         // readmitted at nothing-carried-over plus this frame's own advance, not at where it stood
         assertEquals(0.008, p.advance(t, mapOf(1 to 0.5, 3 to 0.5))[3]!!, 1e-9)
+    }
+
+    /**
+     * Partial k of a string uniformly off beats k times as fast as partial 1, and its band slides k times as fast
+     * (Peter, 19 Dec 2026). A band of k segments slides rate / k band heights a second. The rate of Δf/k that stood
+     * until that day slid band k k times slower than band 1 and fails here; band 1 is as it was.
+     */
+    @Test
+    fun higherBandsSlideFasterAsTheirPartialsBeat() {
+        val f1 = 440.0
+        val off = 2.0.pow(2.0 / 1200)   // two cents sharp, every partial alike
+        fun slide(k: Int) = BandPhase.rate(k, k * f1 * off, k * f1) / k   // band heights a second
+        assertEquals(-(f1 * off - f1), BandPhase.rate(1, f1 * off, f1), 1e-12, "band 1 at the beat itself, as before")
+        for (k in 2..8) {
+            assertEquals(k.toDouble(), slide(k) / slide(1), 1e-9, "band $k slides $k times as fast as band 1")
+        }
+        // flat carries the segments down, sharp up: the sign is the beat's
+        assertTrue(BandPhase.rate(3, 3 * f1 / off, 3 * f1) > 0.0 && slide(3) < 0.0)
     }
 }

@@ -55,6 +55,23 @@ class BandPhase {
 
     companion object {
         /**
+         * The pattern rate of band [k], periods per second, from its partial as read ([readHz]) and as asked
+         * ([targetHz]), slowed by [pace] in the treble (PinPace). Negated once, here: down is flat, so a string under
+         * its target carries the segments down.
+         *
+         * Band k carries k segments, each 1/k of the band's height, so r periods a second slide it r/k band heights a
+         * second. At k times the beat it slides the beat itself, Δf band heights a second: partial k's beat in hertz,
+         * drawn as the band's speed. On a string uniformly off, partial k beats k times as fast as partial 1, and its
+         * band slides k times as fast; band 1 is as it was (Peter, 19 Dec 2026, 18:41: "Partial 1 beats slowest, the
+         * higher the partial go, the faster they get. Our visual representation is exactly the other way round";
+         * asked, "Higher bands slide faster"). Until that day the rate was Δf/k, the same number of segments a second
+         * in every band, so band k slid k times slower than band 1 and the strobe ran the wrong way round; that was
+         * chosen on 6 Oct 2026 to make a clean string one moving object, which the bands no longer are: a false partial
+         * now shows as a band out of proportion with the others.
+         */
+        fun rate(k: Int, readHz: Double, targetHz: Double, pace: Double = 1.0): Double = -(readHz - targetHz) * k * pace
+
+        /**
          * The fastest a band is drawn, in periods per second: a sixth of a period per frame at sixty frames a second,
          * six frames to the period, where the way it moves can still be seen. A string further off runs at this speed
          * the way it lies, and the band slows only as the string comes within it.

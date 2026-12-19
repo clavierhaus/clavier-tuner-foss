@@ -175,15 +175,13 @@ private fun Bands(p: TuningPicture, marks: Boolean, together: Boolean = false) {
         val ks = p.bands
         if (ks.isEmpty()) return@Canvas
         val cw = w / ks.size
-        // The drift **is** the beat: the partial as read against the partial as asked, in hertz.
-        // Band k carries k segments, so the pattern rate is Δf/k — the same for every partial of a
-        // string uniformly off, which makes a clean string one moving object and a false partial
-        // the only thing out of step. Law 1 drawn rather than asserted (blueprint, 6 Oct 2026).
-        // Negated once, here: down is flat, so a string under its target carries the segments down.
-        // In the treble the drift is slowed to the pin's pace (picture/PinPace.kt, 14 Nov 2026): every band by the same
-        // factor, so a clean string is still one moving object and a false partial still the only one out of step.
+        // The drift **is** the beat: the partial as read against the partial as asked, in hertz, drawn as the band's
+        // speed, so band k slides k times as fast as band 1 on a string uniformly off, as its partial beats (Peter,
+        // 19 Dec 2026; BandPhase.rate). Until that day every band passed the same segments a second and the higher
+        // bands slid slower, the wrong way round. In the treble every band is slowed by the same factor to the pin's
+        // pace (picture/PinPace.kt, 14 Nov 2026).
         val rates = ks.mapNotNull { k ->
-            p.bells.firstOrNull { it.k == k }?.let { k to -(it.hz - it.targetHz) / k * p.pace }
+            p.bells.firstOrNull { it.k == k }?.let { k to BandPhase.rate(k, it.hz, it.targetHz, p.pace) }
         }.toMap()
         val phases = carried.advance(millis, rates)
         val strength = fade.alphas(millis, ks.filter { k -> p.bells.any { it.k == k } }.toSet(), ks.toSet(), together)
