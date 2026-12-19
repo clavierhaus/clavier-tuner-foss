@@ -178,7 +178,8 @@ private fun Bands(p: TuningPicture, marks: Boolean, together: Boolean = false) {
         // The drift **is** the beat: the partial as read against the partial as asked, in hertz, drawn as the band's
         // speed, so band k slides k times as fast as band 1 on a string uniformly off, as its partial beats (Peter,
         // 19 Dec 2026; BandPhase.rate). Until that day every band passed the same segments a second and the higher
-        // bands slid slower, the wrong way round. In the treble every band is slowed by the same factor to the pin's
+        // bands slid slower, the wrong way round. The place asked is the engine's own for the band (the tuned
+        // partial's target times the strike's measured ratio, LivePartial.places), never the model's. In the treble every band is slowed by the same factor to the pin's
         // pace (picture/PinPace.kt, 14 Nov 2026).
         val rates = ks.mapNotNull { k ->
             p.bells.firstOrNull { it.k == k }?.let { k to BandPhase.rate(k, it.hz, it.targetHz, p.pace) }

@@ -8,6 +8,13 @@ reconstructed from the commit history that day.
 ## 1.0.3 -- 2026-12-15
 
 ### 2026-12-19
+- **The strobe's bands stand on the string's own places, as decided on 31 October.** Since that day the engine has
+  placed every band but the tuned one by the ratio the strike itself measures (`BandPlaces`), but the tuning screen
+  went on handing the picture the places the readers listen at, the model's. With the bands now sliding at their
+  partial's beat, a clean A4's bands crept in opposite directions (Peter: "It's hardly possible for partials to drift
+  apart in opposite directions. And the string is clean."). Both tuning screens take every band's place from the
+  engine (`LivePartial.places`), so the bands and the green stand on one measured place; Strobe smoothing now acts
+  on what is drawn. Not compiled in the session.
 - **The strobe runs the right way round.** A partial beats faster the higher it is, and now its band slides faster:
   on a string uniformly off, band k slides k times as fast as band 1. Until now every band passed the same number of
   segments a second, so the higher bands, with more and smaller segments, slid slower, the reverse of what the ear
