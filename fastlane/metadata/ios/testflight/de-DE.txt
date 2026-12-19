@@ -1,7 +1,6 @@
 1.0.3
 
 Neu in 1.0.3
-- Der Strobe läuft richtig herum: Ein höherer Teilton schwebt schneller, und jetzt läuft auch sein Band schneller. Band 1 bewegt sich wie bisher.
 - Ein neues App-Symbol: der Strobe über einer Klavieroktave von C bis H, dazwischen der Name.
 
 Neu in 1.0.0, der ersten Version im App Store

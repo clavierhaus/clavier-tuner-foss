@@ -42,7 +42,6 @@ import at.clavierhaus.claviertuner.i18n.K
 import at.clavierhaus.claviertuner.i18n.Strings
 import at.clavierhaus.claviertuner.i18n.noteName
 import at.clavierhaus.claviertuner.i18n.t
-import at.clavierhaus.claviertuner.measure.LivePartial
 import at.clavierhaus.claviertuner.picture.TuningPicture
 import at.clavierhaus.claviertuner.settings.StrobeMode
 import at.clavierhaus.claviertuner.settings.TunerSettings
@@ -204,8 +203,7 @@ fun TuningScreen(
         note = noteName(t.midi), listened = read?.k ?: l.k, live = read?.live == true,
         listenedHz = read?.hz, listenedTargetHz = read?.targetHz ?: l.targetHz,
         partials = partials.associate { it.k to TuningPicture.Frame.Partial(it.hz, it.level, it.widthCents, it.overNoiseDb) },
-        // every band against the engine's own place for it, the strike's and never the model's (LivePartial.places, 19 Dec 2026)
-        targets = LivePartial.places(targets.associate { it.k to it.hz }, partials),
+        targets = targets.associate { it.k to it.hz },
         falsePartials = read?.falsePartials?.toSet() ?: emptySet(), dropped = emptySet(),
         matchCents = cfg.matchCents, nowMs = nowMs(),
         seats = flowSeats(controller.highestPartial(liveTarget), read?.k ?: l.k, hiddenTuning,

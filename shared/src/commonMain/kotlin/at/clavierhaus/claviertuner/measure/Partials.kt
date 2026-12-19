@@ -1,7 +1,5 @@
 package at.clavierhaus.claviertuner.measure
 
-import kotlin.math.pow
-
 /**
  * A partial of the string being heard, as the screens draw it: [k], its
  * frequency, its distance in cents from k times the target's first
@@ -19,33 +17,7 @@ data class LivePartial(
     val k: Int, val hz: Double, val cents: Double, val level: Double, val widthCents: Double? = null,
     /** How far the partial stands over the noise beside it, dB, as its reader last read it; null when not known. */
     val overNoiseDb: Double? = null,
-) {
-    /**
-     * The place [cents] is counted from, Hz: for the partial being tuned its target, for every other the tuned
-     * partial's target times the ratio this strike measures between the two ([BandPlaces], 31 Oct 2026). The one
-     * place a screen may draw this partial against.
-     */
-    val placeHz: Double get() = hz * 2.0.pow(-cents / 1200.0)
-
-    companion object {
-        /**
-         * The places the picture draws against, by partial: the engine's own place for every partial read now
-         * ([placeHz]), and for a partial not read the place its reader listens at, which draws nothing.
-         *
-         * Since 31 Oct 2026 the engine has placed every strobe but the tuned one by the strike's own partials
-         * ("no strobe stands on a model's place"), but the tuning screen went on handing the picture the places
-         * the readers listen at, the model's or the series', so the drawn bands and the gate stood on a
-         * prediction all the same. The old drawing shrank the difference by k squared in band k and nobody saw
-         * it; on 19 Dec 2026, with band k sliding at its partial's beat, a clean A4's bands crept in opposite
-         * directions at 0.01 to 0.47 band heights a second (Peter's screen recording, 19:01; "It's hardly
-         * possible for partials to drift apart in opposite directions. And the string is clean."; "the only
-         * truth about a string is a measurement of that string"). Both tuning screens take their places from
-         * here, so there is one place a band can stand on (Amendment 3).
-         */
-        fun places(listenedAt: Map<Int, Double>, live: List<LivePartial>): Map<Int, Double> =
-            listenedAt + live.associate { it.k to it.placeHz }
-    }
-}
+)
 
 /**
  * The spread of a partial's recent readings, as a width in cents: the median

@@ -1,7 +1,6 @@
 package at.clavierhaus.claviertuner.app
 
 import kotlin.math.pow
-import at.clavierhaus.claviertuner.measure.LivePartial
 import at.clavierhaus.claviertuner.ui.fmt
 import at.clavierhaus.claviertuner.ui.nowMs
 import at.clavierhaus.claviertuner.ui.num
@@ -208,8 +207,7 @@ fun BasicHub(
                 note = noteName(t.midi), listened = read?.k ?: l.k, live = read?.live == true,
                 listenedHz = read?.hz, listenedTargetHz = read?.targetHz ?: l.targetHz,
                 partials = partials.associate { it.k to TuningPicture.Frame.Partial(it.hz, it.level, it.widthCents, it.overNoiseDb) },
-                // every band against the engine's own place for it, the strike's and never the model's (LivePartial.places, 19 Dec 2026)
-                targets = LivePartial.places(targets.associate { it.k to it.hz }, partials),
+                targets = targets.associate { it.k to it.hz },
                 falsePartials = read?.falsePartials?.toSet() ?: emptySet(), dropped = emptySet(),
                 matchCents = cfg.matchCents, nowMs = nowMs(),
                 // while sampling the stripes are partials 1-5 in fixed seats (Peter, 7 Oct 2026)
