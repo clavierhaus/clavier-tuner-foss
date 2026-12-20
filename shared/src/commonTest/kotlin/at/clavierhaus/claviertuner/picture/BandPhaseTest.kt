@@ -102,4 +102,35 @@ class BandPhaseTest {
         // readmitted at nothing-carried-over plus this frame's own advance, not at where it stood
         assertEquals(0.008, p.advance(t, mapOf(1 to 0.5, 3 to 0.5))[3]!!, 1e-9)
     }
+
+    /**
+     * One bar passing is one beat of its partial (20 Dec 2026): on A4 half a hertz flat the bars of A4 pass every two
+     * seconds and those of A5 once a second, and so on up, each band at its own partial's beat and all the same way.
+     * The rule of 6 Oct (the beat divided by the partial number) gave half a bar a second in every band, and the one
+     * tried on 19 Dec (times the partial number) 12.5 a second at C#7 (partial 5): neither is the beat.
+     */
+    @Test
+    fun aBarPassesForEveryBeatOfItsPartial() {
+        val flatHz = 0.5
+        for (k in 1..5) {
+            val place = 440.0 * k
+            val r = BandPhase.rate(place - flatHz * k, place)
+            assertEquals(flatHz * k, r, 1e-9, "band $k passes its partial's beat in bars a second, downwards when flat")
+            assertTrue(abs(r - flatHz) > 0.4 || k == 1, "not the rule of 6 Oct, the same bars a second in every band")
+            assertTrue(abs(r - flatHz * k * k) > 0.4 || k == 1, "not the rule of 19 Dec, the beat times the partial number")
+        }
+        assertEquals(0.0, BandPhase.rate(880.0, 880.0), 0.0, "on its place a band stands still")
+        assertEquals(-1.0, BandPhase.rate(881.0, 880.0), 1e-12, "sharp carries the bars up")
+        assertEquals(-0.25, BandPhase.rate(881.0, 880.0, pace = 0.25), 1e-12, "the pin's pace slows every band alike")
+    }
+
+    /** A bar is one size in every band on screen, and in the highest band it takes the share of the spacing it always took. */
+    @Test
+    fun barsAreOneSizeAndFitTheHighestBand() {
+        for (highest in 1..16) {
+            val bar = BandPhase.barShare(highest)
+            for (k in 1..highest) assertTrue(bar <= BandPhase.BAR_SHARE / k + 1e-12, "a bar never fills band $k's spacing of 1/$k")
+            assertEquals(BandPhase.BAR_SHARE, bar * highest, 1e-12, "band $highest alone looks as it did")
+        }
+    }
 }

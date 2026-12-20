@@ -175,21 +175,24 @@ private fun Bands(p: TuningPicture, marks: Boolean, together: Boolean = false) {
         val ks = p.bands
         if (ks.isEmpty()) return@Canvas
         val cw = w / ks.size
-        // The drift **is** the beat: the partial as read against the partial as asked, in hertz.
-        // Band k carries k segments, so the pattern rate is Δf/k — the same for every partial of a
-        // string uniformly off, which makes a clean string one moving object and a false partial
-        // the only thing out of step. Law 1 drawn rather than asserted (blueprint, 6 Oct 2026).
-        // Negated once, here: down is flat, so a string under its target carries the segments down.
-        // In the treble the drift is slowed to the pin's pace (picture/PinPace.kt, 14 Nov 2026): every band by the same
-        // factor, so a clean string is still one moving object and a false partial still the only one out of step.
+        // The drift **is** the beat: the partial as read against the place asked of it, in hertz, and one bar passing
+        // is one beat of that partial (BandPhase.rate; an experiment of 20 Dec 2026, until then the beat divided by the
+        // partial number). Band k holds k bars 1/k of the band apart, so on a string uniformly off every bar on screen
+        // travels at one speed and band k's pass k times as often as band 1's, as its partial beats; a false partial is
+        // the band out of step. The place asked is the engine's own for the band (the tuned partial's target, and for
+        // every other that target times the ratio the strike measures, LivePartial.places), so every band rests
+        // together on the target. Down is flat. In the treble every band is slowed by the same factor to the pin's
+        // pace (picture/PinPace.kt, 14 Nov 2026).
         val rates = ks.mapNotNull { k ->
-            p.bells.firstOrNull { it.k == k }?.let { k to -(it.hz - it.targetHz) / k * p.pace }
+            p.bells.firstOrNull { it.k == k }?.let { k to BandPhase.rate(it.hz, it.targetHz, p.pace) }
         }.toMap()
         val phases = carried.advance(millis, rates)
         val strength = fade.alphas(millis, ks.filter { k -> p.bells.any { it.k == k } }.toSet(), ks.toSet(), together)
         // the gaps are what keep bands apart; a lone band has nothing to keep apart from and takes
         // more of its column (Peter, 7 Oct 2026: the one band of the A4 screen, larger)
         val bandShare = if (ks.size == 1) 0.72f else 0.52f
+        // a bar is the same size in every band, set by the highest band on screen (BandPhase.barShare, 20 Dec 2026)
+        val bar = (base - top) * BandPhase.barShare(ks.maxOf { it }).toFloat()
         for ((i, k) in ks.withIndex()) {
             val bw = cw * bandShare
             val bx = i * cw + (cw - bw) / 2f
@@ -213,10 +216,9 @@ private fun Bands(p: TuningPicture, marks: Boolean, together: Boolean = false) {
                 else -> Color(Brand.ORANGE)
             }.let { it.copy(alpha = it.alpha * a) }
             clipRect(bx, top, bx + bw, base) {
-                val solid = sh * 0.46f
                 for (seg in 0..k) {
                     val y = top + seg * sh + shift - sh
-                    drawRect(c, Offset(bx, y), Size(bw, solid))
+                    drawRect(c, Offset(bx, y), Size(bw, bar))
                 }
             }
             drawRect(Color(Brand.WHITE_MUTED).copy(alpha = 0.30f), Offset(bx, top), Size(bw, bh), style = Stroke(1f))

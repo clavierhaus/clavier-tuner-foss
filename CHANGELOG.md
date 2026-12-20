@@ -7,6 +7,15 @@ reconstructed from the commit history that day.
 
 ## 1.0.3 -- 2026-12-15
 
+### 2026-12-20
+- **An experiment on the strobe, nothing fixed yet** (Peter: "Die Beats werden schneller, pro Oberton. Das stellen wir
+  nicht da"; "Build it this way as an experiment, nothing fixed yet"). One bar passing is one beat of its partial: with
+  A4 half a hertz flat, a bar passes every two seconds on A4, once a second on A5, and so on up. The bars are one size
+  in every band and stand closer the higher the partial. Every band but the tuned one is held against the string's own
+  partial as the strike measures it, so all bands rest together on the target and a false partial is the band out of
+  step. Until now every band passed the same bars a second, the beat divided by the partial number. Not compiled in
+  the session.
+
 ### 2026-12-19
 - **The strobe is as it was.** Two changes of this evening to how the bands move were taken back the same evening
   (Peter: "Revert to the start as it was before"): the strobe of 6 October stands, every band passing the same

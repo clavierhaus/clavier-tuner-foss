@@ -55,6 +55,35 @@ class BandPhase {
 
     companion object {
         /**
+         * How fast a band's bars pass, in bars a second: the partial's own beat, as read against the place asked, in
+         * hertz, and nothing done to it but [pace]. One bar passing is one beat of that partial. Down is flat: a
+         * partial under its place carries the bars down.
+         *
+         * An experiment of 20 Dec 2026 (Peter: "Die Beats werden schneller, pro Oberton. Das stellen wir nicht da";
+         * "Grundton 440Hz [hat] einen minimalen Beat von 2 Sekunden. A5 hat schon einen Beat pro Sekunde"; "Build it
+         * this way as an experiment, nothing fixed yet"). From 6 Oct 2026 the rate was the beat divided by the
+         * partial number, the same bars a second in every band of a string uniformly off, so what differs between
+         * the partials, how fast each beats, was not drawn. On 19 Dec the beat times the partial number was tried
+         * and taken back the same evening: at one cent flat on A4 the bars of C#7 (partial 5) passed 6.4 times a
+         * second (measured from Peter's screen recording of 20:06), "completely unusable for a tuner". With the beat
+         * itself, A4 half a hertz flat passes a bar every two seconds on A4 and one a second on A5.
+         */
+        fun rate(readHz: Double, placeHz: Double, pace: Double = 1.0): Double = -(readHz - placeHz) * pace
+
+        /**
+         * How tall a bar is, as a share of the band's height: the same in every band on screen, so that a bar is one
+         * thing wherever it stands and the bands differ only in how close their bars are (Peter, 20 Dec 2026:
+         * "Wouldn't it make sense to keep the size of the bars identical but reduce the distance [the] higher [the]
+         * partial is that we are looking at?"). Band k holds k bars, 1/k of its height apart; the bar is [BAR_SHARE]
+         * of the spacing in the [highest] band on screen, which is how a band's bars stood to their spacing in every
+         * band until that day, so a band alone looks as it did.
+         */
+        fun barShare(highest: Int): Double = BAR_SHARE / highest.coerceAtLeast(1)
+
+        /** A bar's share of the spacing in the highest band on screen: the bars' share of every band's spacing since 6 Oct 2026. */
+        const val BAR_SHARE = 0.46
+
+        /**
          * The fastest a band is drawn, in periods per second: a sixth of a period per frame at sixty frames a second,
          * six frames to the period, where the way it moves can still be seen. A string further off runs at this speed
          * the way it lies, and the band slows only as the string comes within it.

@@ -1,5 +1,7 @@
 package at.clavierhaus.claviertuner.measure
 
+import kotlin.math.pow
+
 /**
  * A partial of the string being heard, as the screens draw it: [k], its
  * frequency, its distance in cents from k times the target's first
@@ -17,7 +19,32 @@ data class LivePartial(
     val k: Int, val hz: Double, val cents: Double, val level: Double, val widthCents: Double? = null,
     /** How far the partial stands over the noise beside it, dB, as its reader last read it; null when not known. */
     val overNoiseDb: Double? = null,
-)
+) {
+    /**
+     * The place [cents] is counted from, Hz: for the partial being tuned its target, for every other the tuned
+     * partial's target times the ratio this strike measures between the two ([BandPlaces], 31 Oct 2026). The one
+     * place a screen may draw this partial against.
+     */
+    val placeHz: Double get() = hz * 2.0.pow(-cents / 1200.0)
+
+    companion object {
+        /**
+         * The places the picture draws against, by partial: the engine's own place for every partial read now
+         * ([placeHz]), and for a partial not read the place its reader listens at, which draws nothing.
+         *
+         * Since 31 Oct 2026 the engine has placed every strobe but the tuned one by the strike's own partials ("no
+         * strobe stands on a model's place"), but the tuning screens went on handing the picture the places the
+         * readers listen at, a prediction. The drawing of 6 Oct divided a band's beat by its partial number and the
+         * difference was not seen; with a bar a beat it is: against those places a clean A4's five bands stood
+         * -0.09, +0.25, +0.01, -0.23 and -0.47 Hz off (Peter's screen recording of 19 Dec 2026, 19:01, measured frame
+         * by frame that evening; its sound was not recorded). An experiment of 20 Dec 2026 (Peter: "Build it this way
+         * as an experiment, nothing fixed yet"): both tuning screens take their places from here, so there is one
+         * place a band can stand on (Amendment 3) and every band rests together on the target.
+         */
+        fun places(listenedAt: Map<Int, Double>, live: List<LivePartial>): Map<Int, Double> =
+            listenedAt + live.associate { it.k to it.placeHz }
+    }
+}
 
 /**
  * The spread of a partial's recent readings, as a width in cents: the median

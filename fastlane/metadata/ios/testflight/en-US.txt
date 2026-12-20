@@ -27,3 +27,4 @@ Changed
 
 Please try
 - A sampling with the eight keys, then a whole tuning through the new screens: A4, sampling, tuning. Does every step stay where you expect it, and does a tap on an earlier step take you back?
+- An experiment on the strobe: a bar passes for every beat of its partial, so the higher bands pass faster; the bars are one size and stand closer the higher the partial.
