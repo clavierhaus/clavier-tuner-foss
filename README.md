@@ -1,6 +1,8 @@
 # Clavier Tuner
 
-**A free, open-source piano tuning app.**
+**An open-source piano tuning app.**
+
+[App Store](https://apps.apple.com/app/clavier-tuner/id6832129305) (iPhone and iPad) · [Google Play](https://play.google.com/store/apps/details?id=at.clavierhaus.claviertuner) (Android)
 
 Clavier Tuner measures the piano in front of you and tunes it from that
 measurement. It listens through the phone's microphone with every effect
@@ -26,7 +28,7 @@ Made by [clavierhaus.at](https://clavierhaus.at), a recording studio in Vienna w
 
 ## Quickstart
 
-Clavier Tuner is a free, open-source tuning app for piano tuners. A short sampling of eight notes measures your
+Clavier Tuner is an open-source tuning app for piano tuners. A short sampling of eight notes measures your
 piano's own strings, and from that measurement the app computes a stretched tuning for exactly this instrument.
 No account, no tracking: nothing is recorded or sent.
 
@@ -153,11 +155,13 @@ Raw 48 kHz PCM, the microphone unprocessed; no third-party DSP; the same code
 on every platform. The engine is judged against recordings: the core tests
 run on synthetic strings, the recording tests on recordings of real pianos. The
 engine (`shared/`) and the screens (`ui/`) are one Kotlin Multiplatform
-library, the same code on Android and on the iPhone. The Android app is
-released; the iPhone app is in testing.
+library, the same code on Android and on the iPhone. The app is released
+for Android, the iPhone and the iPad.
 
 ## Install
 
+- **App Store**: [Clavier Tuner](https://apps.apple.com/app/clavier-tuner/id6832129305), for the iPhone and the iPad.
+- **Google Play**: [Clavier Tuner](https://play.google.com/store/apps/details?id=at.clavierhaus.claviertuner).
 - **F-Droid**: *Clavier Tuner* (`at.clavierhaus.claviertuner`). A new
   version reaches F-Droid some days after its GitHub release, once F-Droid
   has rebuilt it.
@@ -167,7 +171,7 @@ released; the iPhone app is in testing.
 The build is reproducible: F-Droid rebuilds every release from the tagged
 commit in its own environment and publishes it only when the bytes match.
 
-Android 8.0 (API 26) or later. The app needs the microphone and nothing else.
+Android 8.0 (API 26) or later; iOS and iPadOS 16 or later. The app needs the microphone and nothing else.
 
 ## Contributing
 
