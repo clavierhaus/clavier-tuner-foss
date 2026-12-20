@@ -337,6 +337,12 @@ data class TunerSettings(
     val showStrobeChoice: Boolean = true,
     val showKeyInfo: Boolean = true,
     /**
+     * The strobe's wait after a strike ([attackS]) with its − and + beside the note's name on the tuning screen (Peter,
+     * 20 Dec 2026, 19:01: it "goes to the tuning window, right to the note nam ... And the time after attack has an
+     * on/off switch under app settings"). Off: the control is not drawn; the wait the tuner set stays in force.
+     */
+    val showAttack: Boolean = true,
+    /**
      * How long after a strike the strobe waits before it shows that strike, seconds; the tuner's, by − and + in steps
      * of [ATTACK_STEP_S] (Peter, 20 Dec 2026, 18:35: "a + and minus button for attack display, starting with our current
      * default of 0.15 seconds in steps of 0.05 seconds until the tuner feels comfortable with what he sees"). A string
@@ -797,6 +803,7 @@ class SettingsModel(
             showOctaves = b("showOctaves", d.showOctaves),
             showStrobeChoice = b("showStrobeChoice", d.showStrobeChoice),
             showKeyInfo = b("showKeyInfo", d.showKeyInfo),
+            showAttack = b("showAttack", d.showAttack),
             attackS = TunerSettings.attackStepped(f("attackS", d.attackS), 0),
         )
     }
@@ -844,6 +851,7 @@ class SettingsModel(
         store.put("showOctaves", s.showOctaves.toString())
         store.put("showStrobeChoice", s.showStrobeChoice.toString())
         store.put("showKeyInfo", s.showKeyInfo.toString())
+        store.put("showAttack", s.showAttack.toString())
         store.put("attackS", s.attackS.toString())
     }
 

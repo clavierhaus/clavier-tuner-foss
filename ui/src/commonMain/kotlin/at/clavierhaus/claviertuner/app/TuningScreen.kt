@@ -81,7 +81,14 @@ import at.clavierhaus.claviertuner.ui.num
  *    that"; "Te go and have no value and no switc in settings. Instea we have just created more screen estate for the
  *    strobe window in vertical size"): the work begins under the edge;
  *  - A4, the octave types and the strobe's choice on the edge, and the lines under the note, are each the tuner's to
- *    switch off (Settings › App › Tuning screen; TunerSettings.showA4, showOctaves, showStrobeChoice, showKeyInfo);
+ *    switch off (Settings › App › Tuning screen; TunerSettings.showA4, showOctaves, showStrobeChoice, showKeyInfo); with
+ *    the lines off, and nothing else to hold, the left panel is not drawn and the place is the page's black (19:03: "the
+ *    gray window can go too. We then have a black area and a completely uncluttered interface");
+ *  - after the note's name, where no edition draws there, the strobe's wait after a strike with − and + (19:01: it "goes
+ *    to the tuning window, right to the note nam, position of - button starts where now the octaves are shown";
+ *    TunerSettings.attackS, showAttack);
+ *  - no line under the note's name while the key is not followed (19:01: "The white line unter the note name needs to
+ *    go"); the note's keyboard, a tap on the name away, still says whether the key is followed;
  *  - an edition may strip the screen ([stripped]): no items on the edge and no steps; the strobe's choice one button over
  *    the strobe's panel, and on the key A4 A4 one button over the left panel, which opens A4's pitch with a slider over the
  *    work's foot;
@@ -217,7 +224,21 @@ fun TuningScreen(
             if (cfg.strobeMode == StrobeMode.LIMIT) cfg.strobeCount else 0, cfg.strobeOne),
         pace = paceOf(t.pace),
     ))
-    val follows = cfg.autoNote && (!cfg.temperamentFirst || t.temperamentComplete)
+    // the strobe's wait after a strike, − and + beside the note's name: the tuner finds his value with the strobe before
+    // him (20 Dec 2026, 19:01). Only where no edition draws after the note's name; an edition that does keeps the stepper
+    // in its settings (TunerSettingsScreen's tuningStripped).
+    val attackStepper: (@Composable () -> Unit)? = if (cfg.showAttack) {
+        {
+            at.clavierhaus.claviertuner.ui.Stepper(
+                num(cfg.attackS, 2) + " s",
+                canDecrease = cfg.attackS > TunerSettings.MIN_ATTACK_S + 1e-9,
+                canIncrease = cfg.attackS < TunerSettings.MAX_ATTACK_S - 1e-9,
+                onDecrease = { onChangeSettings { it.copy(attackS = TunerSettings.attackStepped(it.attackS, -1)) } },
+                onIncrease = { onChangeSettings { it.copy(attackS = TunerSettings.attackStepped(it.attackS, +1)) } },
+                valueMin = 64.dp,
+            )
+        }
+    } else null
     // the stripped screen's A4 is there on the key A4 alone (21:08): another key, and its window closes with it
     val onA4 = t.midi == TuningSession.MIDI_A4
     LaunchedEffect(onA4) { if (!onA4 && open == "a4") open = null }
@@ -305,8 +326,11 @@ fun TuningScreen(
                 } else {
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     TuningPictureView(
-                        picture, matchCents = cfg.matchCents, modifier = Modifier.fillMaxSize(), follows = follows,
-                        left = {
+                        // no line under the note's name (20 Dec 2026, 19:01); and no panel on the left with nothing to hold
+                        // (19:03): A4's window, the lines under the note or an edition's own panel
+                        picture, matchCents = cfg.matchCents, modifier = Modifier.fillMaxSize(),
+                        left = if (!a4Open && !cfg.showKeyInfo && leftPanel == null) null else {
+                          {
                             if (a4Open) A4Panel(controller, a4, onClose = { closeA4() })
                             else Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 // what the key is tuned to, with its width, and the partner as measured against the curve:
@@ -317,8 +341,9 @@ fun TuningScreen(
                                     size = 14.sp, minSize = 10.sp, color = Muted)
                                 leftPanel?.let { panel -> Box(Modifier.weight(1f).fillMaxWidth()) { panel() } }
                             }
+                          }
                         },
-                        together = cfg.strobeTogether, afterNote = afterNote,
+                        together = cfg.strobeTogether, afterNote = afterNote ?: attackStepper,
                         strobe = octave?.takeIf { it.midi == t.midi }?.let { o -> @Composable { OctaveBarsView(o, octaveLine?.invoke(o)) } },
                         marks = false,
                         // a tap opens the keyboard, whatever the switch says (22 Nov 2026); the switch is in it

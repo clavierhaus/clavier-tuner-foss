@@ -112,14 +112,14 @@ class SettingsTest {
     fun theTuningScreensFieldsAndTheStrobesWaitAreTheTunersAndKept() {
         val store = MemoryStore()
         SettingsModel(store).settings.value.let { s ->
-            assertTrue(s.showA4 && s.showOctaves && s.showStrobeChoice && s.showKeyInfo, "everything is shown at first")
+            assertTrue(s.showA4 && s.showOctaves && s.showStrobeChoice && s.showKeyInfo && s.showAttack, "everything is shown at first")
             assertEquals(0.15, s.attackS, 1e-12)
         }
-        SettingsModel(store).update { it.copy(showA4 = false, showOctaves = false, showStrobeChoice = false, showKeyInfo = false,
+        SettingsModel(store).update { it.copy(showA4 = false, showOctaves = false, showStrobeChoice = false, showKeyInfo = false, showAttack = false,
             attackS = TunerSettings.attackStepped(it.attackS, +1)) }
         SettingsModel(store).settings.value.let { s ->
-            assertTrue(!s.showA4 && !s.showOctaves && !s.showStrobeChoice && !s.showKeyInfo, "what was switched off stays off")
-            assertEquals(0.20, s.attackS, 1e-12)
+            assertTrue(!s.showA4 && !s.showOctaves && !s.showStrobeChoice && !s.showKeyInfo && !s.showAttack, "what was switched off stays off")
+            assertEquals(0.20, s.attackS, 1e-12, "and the wait set stays in force with its control off")
         }
         assertEquals(0.10, TunerSettings.attackStepped(0.15, -1), 1e-12)
         assertEquals(0.45, TunerSettings.attackStepped(0.15, +6), 1e-12, "six steps up, on the steps' grid and not 0.44999")

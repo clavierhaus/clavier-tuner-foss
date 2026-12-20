@@ -21,6 +21,11 @@ reconstructed from the commit history that day.
   measured this day). During the wait the strobe keeps what it showed before the strike, for half a second at most;
   the wait's readings are not drawn and place no band. Nothing is averaged or computed for it. At 0.15 s nothing
   changes, the reading itself beginning later than that. Not compiled in the session.
+- **The wait after a strike stands beside the note** (Peter, 19:01-19:03): − and + after the note's name on the
+  tuning screen, so the value is found with the strobe in view; Settings › App › Tuning screen has its switch in
+  place of the stepper, and off, the wait set stays in force. No line under the note's name any more while the key is
+  not followed. With the lines under the note switched off, the grey panel on the left goes too and the place is
+  black. Not compiled in the session.
 - **An experiment on the strobe, nothing fixed yet** (Peter: "Die Beats werden schneller, pro Oberton. Das stellen wir
   nicht da"; "Build it this way as an experiment, nothing fixed yet"). Each band travels at its partial's own beat, so
   the higher the partial, the faster its band moves: with A4 half a hertz flat and five bands, A4's band travels a
