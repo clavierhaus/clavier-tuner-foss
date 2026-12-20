@@ -41,8 +41,13 @@ GRADLE_LOG=""
 gradle_quietly() {
   local what="$1"; shift
   GRADLE_LOG="$(mktemp -t clavier-build-XXXXXX.log)"
+  # the moment the run began, for the test reports below: the log itself is written until the run ends, so a report
+  # written before gradle's last line is older than the log, and comparing with the log found none (20 Dec 2026: a
+  # failed engine test on the X1 printed no test at all)
+  local began
+  began="$(mktemp -t clavier-began-XXXXXX)"
   if ./gradlew "$@" --console=plain >"$GRADLE_LOG" 2>&1; then
-    rm -f "$GRADLE_LOG"; GRADLE_LOG=""
+    rm -f "$GRADLE_LOG" "$began"; GRADLE_LOG=""
     return 0
   fi
   echo ""
@@ -53,7 +58,7 @@ gradle_quietly() {
     | head -60 | sed 's/^/   /'
   # what a failed test said, whole, from gradle's own test reports (20 Nov 2026: the short form shows only that a test
   # failed, never the layout check's list of faults)
-  find . -path '*/build/test-results/*' -name 'TEST-*.xml' -newer "$GRADLE_LOG" -print0 2>/dev/null \
+  find . -path '*/build/test-results/*' -name 'TEST-*.xml' -newer "$began" -print0 2>/dev/null \
     | xargs -0 -r python3 -c '
 import sys, xml.etree.ElementTree as E
 for f in sys.argv[1:]:
@@ -62,6 +67,7 @@ for f in sys.argv[1:]:
             print("\n   " + c.get("classname", "").rsplit(".", 1)[-1] + "." + c.get("name", "") + " said:")
             for l in (x.get("message") or "").splitlines()[:60]: print("     " + l)
 ' 2>/dev/null || true
+  rm -f "$began"
   local errs
   errs=$(grep -cE '^e:' "$GRADLE_LOG" || true)
   echo ""
