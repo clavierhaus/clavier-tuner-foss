@@ -1936,6 +1936,10 @@ class TuningController(
                 else if (held == null) shownSpread.remove(w.k)
                 if (t != null && !attack) spectrum(finder, t, w.k, held, rd?.takeIf { it.shown }, shownHeld, shownSpread) { k -> places.ratio(k, hop) }
                 else if (attackPastHold && _livePartials.value.isNotEmpty()) _livePartials.value = emptyList()
+                // what stands through the wait is from before the strike, and a strike clears every width (3 Oct 2026:
+                // a string whose partial beat on the strike before must not lend that width to the string struck next):
+                // the partials kept on screen lose theirs, as they do when the engine publishes at a strike
+                else if (attack && _livePartials.value.any { it.widthCents != null }) _livePartials.value = _livePartials.value.map { it.copy(widthCents = null) }
             } finally { runAfterHop() } }
             true
         } catch (e: Exception) {
