@@ -76,7 +76,12 @@ import at.clavierhaus.claviertuner.ui.num
  *  - the edge: the info line becomes items, each a label over its value -- A4, the octave types, the strobe, and an
  *    edition's piano. A4 opens A4's window in the left panel, Octaves the octave types in the work's place, Strobe one strip
  *    over the work's foot with the strobe's three choices;
- *  - under the edge, the three steps (A4, Sampling, Tuning), an earlier one a tap back while the tuning allows it;
+ *  - the three steps (A4, Sampling, Tuning) stand under the edge on the A4 and sampling pages and, since 20 Dec 2026, not
+ *    here (Peter, 18:35-18:38: they "have no function. once we're done with sampling we have the tuning window and that's
+ *    that"; "Te go and have no value and no switc in settings. Instea we have just created more screen estate for the
+ *    strobe window in vertical size"): the work begins under the edge;
+ *  - A4, the octave types and the strobe's choice on the edge, and the lines under the note, are each the tuner's to
+ *    switch off (Settings › App › Tuning screen; TunerSettings.showA4, showOctaves, showStrobeChoice, showKeyInfo);
  *  - an edition may strip the screen ([stripped]): no items on the edge and no steps; the strobe's choice one button over
  *    the strobe's panel, and on the key A4 A4 one button over the left panel, which opens A4's pitch with a slider over the
  *    work's foot;
@@ -216,6 +221,15 @@ fun TuningScreen(
     // the stripped screen's A4 is there on the key A4 alone (21:08): another key, and its window closes with it
     val onA4 = t.midi == TuningSession.MIDI_A4
     LaunchedEffect(onA4) { if (!onA4 && open == "a4") open = null }
+    // what the tuner switched off is not left open behind him (Settings › App › Tuning screen, 20 Dec 2026)
+    LaunchedEffect(cfg.showOctaves, cfg.showStrobeChoice, cfg.showA4) {
+        if (!cfg.showOctaves && !stripped && octavesStep) onOctavesStep(false)
+        if (!cfg.showStrobeChoice && open == "strobe") open = null
+        if (!cfg.showA4 && open == "a4") open = null
+    }
+    // the steps' strip stands on the stripped screen alone, where it holds A4's and the strobe's buttons; here the work
+    // begins under the edge (20 Dec 2026)
+    val stripHeight = if (stripped) FLOW_STEP_STRIP else 0.dp
 
     Box(Modifier.fillMaxSize().background(Color(Brand.BLACK)).safeDrawingPadding()) {
         Corners(onSettings = onSettings, onHome = onHome)
@@ -227,10 +241,14 @@ fun TuningScreen(
             // the widths since 25 Nov 2026 (Peter: the six types of the six points showed three, "Steinway B" lost its B): the
             // room of "complete", which left the edge, to the octaves, the strobe and the piano
             if (!stripped) {
-                EdgeItem("A4", formatHz(a4), a4Open, Modifier.weight(0.8f)) { if (a4Open) closeA4() else openA4() }
+                // each item the tuner's to switch off; an item off leaves its room empty, the others where they stand
+                if (cfg.showA4) EdgeItem("A4", formatHz(a4), a4Open, Modifier.weight(0.8f)) { if (a4Open) closeA4() else openA4() }
+                else Spacer(Modifier.weight(0.8f))
                 // the temperament left the tuning screen's edge (Peter, 21 Nov 2026: it is set before the tuning); its room is the octaves'
-                EdgeItem(t(K.edge_octaves), octaveLine(cfg), octavesStep, Modifier.weight(3.4f)) { open = null; onOctavesStep(!octavesStep) }
-                EdgeItem(t(K.edge_strobe), strobeWord(cfg), open == "strobe", Modifier.weight(1.5f)) { open = if (open == "strobe") null else "strobe" }
+                if (cfg.showOctaves) EdgeItem(t(K.edge_octaves), octaveLine(cfg), octavesStep, Modifier.weight(3.4f)) { open = null; onOctavesStep(!octavesStep) }
+                else Spacer(Modifier.weight(3.4f))
+                if (cfg.showStrobeChoice) EdgeItem(t(K.edge_strobe), strobeWord(cfg), open == "strobe", Modifier.weight(1.5f)) { open = if (open == "strobe") null else "strobe" }
+                else Spacer(Modifier.weight(1.5f))
                 if (onPiano != null) EdgeItem(t(K.edge_piano), piano ?: t(K.edge_noPiano), false, Modifier.weight(1.9f)) { open = null; onPiano() }
             } else Spacer(Modifier.weight(1f))
             // "complete" left the edge (Peter, 25 Nov 2026: "irrelevant, one can immediately see when it's complete"): the
@@ -240,26 +258,15 @@ fun TuningScreen(
         }
 
         // ---- the work and the keyboard under it ----
-        // ---- the steps, under the edge: the same four on every step of the tuning (22 Nov 2026) ----
-        if (!stripped) FlowStepStrip(
-            current = STEP_TUNING,
-            back = { t.canStepBack },
-            onStep = { n ->
-                open = null
-                when (n) {
-                    STEP_A4 -> { onOctavesStep(false); controller.backToA4() }
-                    STEP_SAMPLING -> { onOctavesStep(false); controller.backToSampling() }
-                }
-            },
-            modifier = Modifier.fillMaxWidth().padding(top = CORNER_BAND + 2.dp, start = 12.dp, end = 12.dp).height(FLOW_STEP_STRIP),
-        ) else Row(
+        // ---- no steps on the tuning screen since 20 Dec 2026: their room is the work's ----
+        if (stripped) Row(
             // stripped: in the steps' place A4 centred over the left panel and the strobe's choice centred over the strobe's
             // panel (TuningPictureView puts the panel at 0.52-1.00 of the width the work and this row share)
             Modifier.fillMaxWidth().padding(top = CORNER_BAND + 2.dp, start = 12.dp, end = 12.dp).height(FLOW_STEP_STRIP),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.weight(0.52f), contentAlignment = Alignment.Center) {
-                if (onA4) WordButton(
+                if (onA4 && cfg.showA4) WordButton(
                     "A4",
                     fill = Color(if (open == "a4") Brand.ORANGE else 0xFF333333),
                     textColor = Color(if (open == "a4") Brand.BLACK else Brand.WHITE),
@@ -268,7 +275,7 @@ fun TuningScreen(
                 )
             }
             Box(Modifier.weight(0.48f), contentAlignment = Alignment.Center) {
-                WordButton(
+                if (cfg.showStrobeChoice) WordButton(
                     strobeWord(cfg),
                     fill = Color(if (open == "strobe") Brand.ORANGE else 0xFF333333),
                     textColor = Color(if (open == "strobe") Brand.BLACK else Brand.WHITE),
@@ -282,7 +289,7 @@ fun TuningScreen(
         // outside the window"): this layer lies over the edge, the one in the work's box below over the work
         if (open == "strobe" || (open == "a4" && onA4))
             Box(Modifier.fillMaxSize().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { open = null })
-        BoxWithConstraints(Modifier.fillMaxSize().padding(top = CORNER_BAND + FLOW_STEP_STRIP + 6.dp, start = 12.dp, end = 12.dp, bottom = 6.dp)) {
+        BoxWithConstraints(Modifier.fillMaxSize().padding(top = CORNER_BAND + stripHeight + 6.dp, start = 12.dp, end = 12.dp, bottom = 6.dp)) {
             val keyboardH = maxHeight * FLOW_KEYBOARD_SHARE
             Column(Modifier.fillMaxSize()) {
                 if (octavesStep) {
@@ -305,7 +312,8 @@ fun TuningScreen(
                                 // what the key is tuned to, with its width, and the partner as measured against the curve:
                                 // the check, never the source (Law 5); gone with BasicHub's info line on 23 Nov, back on
                                 // Peter's word (25 Nov 2026: "Fix partner check and display offset")
-                                at.clavierhaus.claviertuner.ui.TextBlock(targetLines(l, a4, cfg), Modifier.fillMaxWidth(),
+                                // the tuner's to switch off (TunerSettings.showKeyInfo, 20 Dec 2026)
+                                if (cfg.showKeyInfo) at.clavierhaus.claviertuner.ui.TextBlock(targetLines(l, a4, cfg), Modifier.fillMaxWidth(),
                                     size = 14.sp, minSize = 10.sp, color = Muted)
                                 leftPanel?.let { panel -> Box(Modifier.weight(1f).fillMaxWidth()) { panel() } }
                             }

@@ -101,6 +101,11 @@ fun TunerSettingsScreen(
      * tuning screen stripped, TuningScreen's stripped): Help says what the tuner sees.
      */
     ownHelp: Map<String, String> = emptyMap(),
+    /**
+     * The edition's tuning screen is stripped (TuningScreen's stripped) and has no octave types at its top: the page of
+     * what the tuning screen shows leaves their switch out.
+     */
+    tuningStripped: Boolean = false,
 ) {
     val s by model.settings.collectAsState()
     Strings.language.collectAsState().value                    // recompose on a language change
@@ -124,6 +129,23 @@ fun TunerSettingsScreen(
                         t(K.settings_language), langs.map { if (it.isEmpty()) t(K.settings_language_system) else languageName(it) },
                         langs.indexOf(s.language.substringBefore('-')).coerceAtLeast(0), info = t(K.settings_language_note),
                     ) { i -> model.update { c -> c.copy(language = langs[i]) } }
+                }),
+            // what the tuning screen shows, and how long the strobe waits after a strike (Peter, 20 Dec 2026, 18:35)
+            SettingsPage(t(K.settings_page_tuningScreen),
+                left = {
+                    SettingsSection(t(K.settings_page_tuningScreen), info = t(K.settings_note_tuningScreen))
+                    SwitchRow("A4", s.showA4) { on -> model.update { it.copy(showA4 = on) } }
+                    if (!tuningStripped) SwitchRow(t(K.edge_octaves), s.showOctaves) { on -> model.update { it.copy(showOctaves = on) } }
+                    SwitchRow(t(K.settings_showStrobeChoice), s.showStrobeChoice) { on -> model.update { it.copy(showStrobeChoice = on) } }
+                    SwitchRow(t(K.settings_showKeyInfo), s.showKeyInfo) { on -> model.update { it.copy(showKeyInfo = on) } }
+                    StepperRow(
+                        t(K.settings_attack), num(s.attackS, 2) + " s",
+                        canDecrease = s.attackS > TunerSettings.MIN_ATTACK_S + 1e-9,
+                        canIncrease = s.attackS < TunerSettings.MAX_ATTACK_S - 1e-9,
+                        info = t(K.settings_note_attack),
+                        onDecrease = { model.update { it.copy(attackS = TunerSettings.attackStepped(it.attackS, -1)) } },
+                        onIncrease = { model.update { it.copy(attackS = TunerSettings.attackStepped(it.attackS, +1)) } },
+                    )
                 }),
             // the phone's bars outside the tuning screen (Peter, 23 Oct 2026)
             SettingsPage(t(K.settings_page_display),

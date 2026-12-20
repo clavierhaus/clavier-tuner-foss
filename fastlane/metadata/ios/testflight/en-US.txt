@@ -27,4 +27,6 @@ Changed
 
 Please try
 - A sampling with the eight keys, then a whole tuning through the new screens: A4, sampling, tuning. Does every step stay where you expect it, and does a tap on an earlier step take you back?
+- The tuning screen without the three steps, the strobe taller by their room. Settings › App › Tuning screen switches off what you do not need at the top and under the note.
+- Settings › App › Tuning screen › Wait after a strike: − and + in steps of 0.05 s. Raise it until the strobe no longer shows the pitch falling just after a strike.
 - An experiment on the strobe: each band travels at its partial's own beat, so the higher bands move faster; the bars are one size and stand closer the higher the partial.

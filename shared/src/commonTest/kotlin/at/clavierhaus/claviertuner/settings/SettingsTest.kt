@@ -104,6 +104,30 @@ class SettingsTest {
         assertEquals(at.clavierhaus.claviertuner.tuning.NamedTemperament.WERCKMEISTER_III, pro.settings.value.temperament, "an edition keeps it")
     }
 
+    /**
+     * What the tuning screen shows is the tuner's to switch off, everything on until he does, and kept; and the strobe's
+     * wait after a strike starts at 0.15 s and moves by 0.05 s within its limits, kept too (Peter, 20 Dec 2026, 18:35).
+     */
+    @Test
+    fun theTuningScreensFieldsAndTheStrobesWaitAreTheTunersAndKept() {
+        val store = MemoryStore()
+        SettingsModel(store).settings.value.let { s ->
+            assertTrue(s.showA4 && s.showOctaves && s.showStrobeChoice && s.showKeyInfo, "everything is shown at first")
+            assertEquals(0.15, s.attackS, 1e-12)
+        }
+        SettingsModel(store).update { it.copy(showA4 = false, showOctaves = false, showStrobeChoice = false, showKeyInfo = false,
+            attackS = TunerSettings.attackStepped(it.attackS, +1)) }
+        SettingsModel(store).settings.value.let { s ->
+            assertTrue(!s.showA4 && !s.showOctaves && !s.showStrobeChoice && !s.showKeyInfo, "what was switched off stays off")
+            assertEquals(0.20, s.attackS, 1e-12)
+        }
+        assertEquals(0.10, TunerSettings.attackStepped(0.15, -1), 1e-12)
+        assertEquals(0.45, TunerSettings.attackStepped(0.15, +6), 1e-12, "six steps up, on the steps' grid and not 0.44999")
+        assertEquals(TunerSettings.MIN_ATTACK_S, TunerSettings.attackStepped(0.05, -3), 0.0, "never under the least")
+        assertEquals(TunerSettings.MAX_ATTACK_S, TunerSettings.attackStepped(1.95, +3), 0.0, "never over the most")
+        assertEquals(0.30, TunerSettings.attackStepped(0.31, 0), 1e-12, "a value off the grid is put on it")
+    }
+
     /** The phone's bars outside the tuning screen are the tuner's to show or not (Peter, 23 Oct 2026): shown until he says otherwise, and kept. */
     @Test
     fun theNavigationAndStatusBarsAreShownUntilSwitchedOffAndKept() {

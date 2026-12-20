@@ -325,6 +325,29 @@ data class TunerSettings(
      */
     val showNavigationBar: Boolean = true,
     val showStatusBar: Boolean = true,
+    /**
+     * What the tuning screen shows, each the tuner's to switch off (Peter, 20 Dec 2026, 18:35: "Strip the interface of
+     * unnecessary clutter ... an option under 'app' in settings that gives the option of what to show in the tuning
+     * window. Default is that every switch in 'On'"): A4 with its pitch, the octave types and the strobe's choice at the
+     * top, and under the note what it is tuned to ("Does it help a tuner in his work? No. Instead it keeps changing").
+     * The three steps left the tuning screen the same hour, with no switch (18:38).
+     */
+    val showA4: Boolean = true,
+    val showOctaves: Boolean = true,
+    val showStrobeChoice: Boolean = true,
+    val showKeyInfo: Boolean = true,
+    /**
+     * How long after a strike the strobe waits before it shows that strike, seconds; the tuner's, by − and + in steps
+     * of [ATTACK_STEP_S] (Peter, 20 Dec 2026, 18:35: "a + and minus button for attack display, starting with our current
+     * default of 0.15 seconds in steps of 0.05 seconds until the tuner feels comfortable with what he sees"). A string
+     * sounds sharper in its attack sound than in its decay sound: on A4, single strings of the 225 and the Steinway D
+     * (11 recordings of 16 and 22 Sept 2026, measured 20 Dec), partial 1 stood 1.8 and 1.9 cents above its own pitch
+     * of 0.8-1.6 s after the strike at 0.1-0.2 s, 0.6 and 1.0 at 0.2-0.4 s, 0.1 and 0.3 at 0.4-0.8 s. The tuner does
+     * not hear it (Peter: "As a tuner I do not perceive this in my ear. As a tuner who goes by the visual it is
+     * irritating"). Nothing is averaged or computed for it: the readings of the wait are not drawn
+     * ([at.clavierhaus.claviertuner.TuningController.inAttack]). An experiment; the value is found at the piano.
+     */
+    val attackS: Double = 0.15,
 ) {
     /**
      * One band ([StrobeMode.ONE]), the octave's partial: the partial on which the note meets its octave partner by the
@@ -385,6 +408,13 @@ data class TunerSettings(
         const val MAX_TEMPERAMENT_HIGH = 72    // C5
         const val MIDI_C8 = 108
         const val MIDI_A0 = 21
+        /** The strobe's wait after a strike ([attackS]): its step, and how far − and + go. */
+        const val ATTACK_STEP_S = 0.05
+        const val MIN_ATTACK_S = 0.0
+        const val MAX_ATTACK_S = 2.0
+        /** [seconds] moved by [steps] of [ATTACK_STEP_S], on the steps' own grid and within the limits. */
+        fun attackStepped(seconds: Double, steps: Int): Double =
+            ((kotlin.math.round(seconds / ATTACK_STEP_S) + steps) * 5.0 / 100.0).coerceIn(MIN_ATTACK_S, MAX_ATTACK_S)
         const val MIN_MEMORY_S = 0.15
         const val MAX_MEMORY_S = 1.2
         val MEMORY_STEPS = listOf(0.15, 0.3, 0.6, 1.2)
@@ -763,6 +793,11 @@ class SettingsModel(
             probe = b("probe", d.probe),
             showNavigationBar = b("showNavigationBar", d.showNavigationBar),
             showStatusBar = b("showStatusBar", d.showStatusBar),
+            showA4 = b("showA4", d.showA4),
+            showOctaves = b("showOctaves", d.showOctaves),
+            showStrobeChoice = b("showStrobeChoice", d.showStrobeChoice),
+            showKeyInfo = b("showKeyInfo", d.showKeyInfo),
+            attackS = TunerSettings.attackStepped(f("attackS", d.attackS), 0),
         )
     }
 
@@ -805,6 +840,11 @@ class SettingsModel(
         store.put("probe", s.probe.toString())
         store.put("showNavigationBar", s.showNavigationBar.toString())
         store.put("showStatusBar", s.showStatusBar.toString())
+        store.put("showA4", s.showA4.toString())
+        store.put("showOctaves", s.showOctaves.toString())
+        store.put("showStrobeChoice", s.showStrobeChoice.toString())
+        store.put("showKeyInfo", s.showKeyInfo.toString())
+        store.put("attackS", s.attackS.toString())
     }
 
     companion object {

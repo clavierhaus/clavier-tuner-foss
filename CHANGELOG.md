@@ -8,6 +8,19 @@ reconstructed from the commit history that day.
 ## 1.0.3 -- 2026-12-15
 
 ### 2026-12-20
+- **The tuning screen has no steps, and shows what the tuner wants of the rest** (Peter, 18:35-18:38: the three steps
+  "have no function. once we're done with sampling we have the tuning window and that's that"; "more screen estate for
+  the strobe window in vertical size"). The strip with A4, Sampling and Tuning left the tuning screen, and the strobe
+  and the left panel are taller by it; the A4 and sampling pages keep it. Settings › App › Tuning screen switches off,
+  one by one, A4 with its pitch, the octave types and the strobe's choice at the top, and the lines under the note;
+  all are on at first. Help's lines on the steps, the top of the screen and the App tab say so.
+- **Wait after a strike** (Settings › App › Tuning screen; an experiment). − and + in steps of 0.05 s, from 0.15 s:
+  how long after a strike the strobe waits before it shows that strike. A string sounds sharper in its attack sound
+  than in its decay sound: on A4, single strings of two grands, the fundamental stood 1.8 and 1.9 cents above its own
+  later pitch at 0.1-0.2 s after the strike, 0.6 and 1.0 at 0.2-0.4 s, 0.1 and 0.3 at 0.4-0.8 s (11 recordings,
+  measured this day). During the wait the strobe keeps what it showed before the strike, for half a second at most;
+  the wait's readings are not drawn and place no band. Nothing is averaged or computed for it. At 0.15 s nothing
+  changes, the reading itself beginning later than that. Not compiled in the session.
 - **An experiment on the strobe, nothing fixed yet** (Peter: "Die Beats werden schneller, pro Oberton. Das stellen wir
   nicht da"; "Build it this way as an experiment, nothing fixed yet"). Each band travels at its partial's own beat, so
   the higher the partial, the faster its band moves: with A4 half a hertz flat and five bands, A4's band travels a

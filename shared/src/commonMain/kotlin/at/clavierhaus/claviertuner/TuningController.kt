@@ -101,6 +101,16 @@ class TuningController(
             (LIVE_PARTIALS_S * sampleRate / HOP).toLong().coerceAtLeast(1L)
 
         fun holdHops(sampleRate: Int): Long = (HOLD_S * sampleRate / HOP).toLong().coerceAtLeast(1L)
+
+        /**
+         * Whether [hop] still falls in the tuner's wait after the strike heard at [strikeHop]
+         * ([TunerSettings.attackS], 20 Dec 2026): while it does, the tuning screen is handed no reading of that
+         * strike. What it showed before the strike stands for [HOLD_S] at most, as a reading is held through a
+         * reader's own settling, and then nothing, until the wait is over. Nothing is averaged, computed or kept
+         * for it, and nothing but the picture is touched: the readers read, and a key is recorded, as before.
+         */
+        fun inAttack(hop: Long, strikeHop: Long, attackS: Double, sampleRate: Int): Boolean =
+            strikeHop > 0 && hop >= strikeHop && (hop - strikeHop) * HOP < attackS * sampleRate
         const val DETECT_RUN = 3
         /** After this many hops (half a second) only a lower key may replace the key named: a decaying strike never becomes a higher note. */
         const val DETECT_SETTLED_HOPS = 24L
@@ -1858,7 +1868,13 @@ class TuningController(
                     // partial as its own reader had it
                     cr.cents?.let { combinedHz = w.hz * 2.0.pow(it / 1200.0) }
                 }
-                _reading.value = if (refSounding) Reading(w.k, null, w.hz, live = false, settling = false, coarseCents = null)
+                // the tuner's wait after a strike (TunerSettings.attackS, 20 Dec 2026): the strike's attack sound is not drawn.
+                // Never while sampling, whose page shows the strike it catches.
+                val attack = s != null && !s.sampling && inAttack(hop, strikeHop, _settings.value.attackS, sr)
+                val attackPastHold = attack && hop - strikeHop > holdHops(sr)
+                if (attackPastHold) _reading.value = Reading(w.k, null, w.hz, live = false, settling = true, coarseCents = null)
+                else if (attack) Unit
+                else _reading.value = if (refSounding) Reading(w.k, null, w.hz, live = false, settling = false, coarseCents = null)
                 else Reading(
                     w.k, combinedHz ?: held, w.hz,
                     live = if (combinedHz != null) true else rd?.shown == true,
@@ -1912,12 +1928,14 @@ class TuningController(
                     val fresh = HashMap<Int, Double>()
                     for ((k, at) in shownAt) if (at == hop) shownHeld[k]?.let { fresh[k] = it.hz }
                     if (rd != null && rd.shown) fresh[w.k] = rd.hz
-                    fresh[t.listening.k]?.let { tuned -> for ((k, hz) in fresh) if (k != t.listening.k) places.push(hop, k, hz, tuned) }
+                    // the wait's readings place no band either: a place is built of what is drawn
+                    if (!attack) fresh[t.listening.k]?.let { tuned -> for ((k, hz) in fresh) if (k != t.listening.k) places.push(hop, k, hz, tuned) }
                 }
                 // the listened partial's own reader feeds its width the same way
                 if (rd != null && rd.shown) shownSpread.getOrPut(w.k) { ReadingSpread() }.push(rd.cents)
                 else if (held == null) shownSpread.remove(w.k)
-                if (t != null) spectrum(finder, t, w.k, held, rd?.takeIf { it.shown }, shownHeld, shownSpread) { k -> places.ratio(k, hop) }
+                if (t != null && !attack) spectrum(finder, t, w.k, held, rd?.takeIf { it.shown }, shownHeld, shownSpread) { k -> places.ratio(k, hop) }
+                else if (attackPastHold && _livePartials.value.isNotEmpty()) _livePartials.value = emptyList()
             } finally { runAfterHop() } }
             true
         } catch (e: Exception) {

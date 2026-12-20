@@ -38,6 +38,23 @@ private class PlayedSource : AudioSource {
 }
 
 class TuningControllerTest {
+    /**
+     * The strobe's wait after a strike is counted from the strike, in the engine's hops (TunerSettings.attackS, 20 Dec
+     * 2026): at the default of 0.15 s the strike's hop and the seven after it (0.149 s) are in it and the eighth
+     * (0.171 s) is not; with no wait nothing is; and before any strike was heard nothing is.
+     */
+    @Test
+    fun theStrobesWaitAfterAStrikeIsCountedFromTheStrike() {
+        val sr = 48_000
+        assertTrue(TuningController.inAttack(1000, 1000, 0.15, sr), "the strike's own hop")
+        assertTrue(TuningController.inAttack(1007, 1000, 0.15, sr), "seven hops, 0.149 s")
+        assertFalse(TuningController.inAttack(1008, 1000, 0.15, sr), "eight hops, 0.171 s")
+        assertTrue(TuningController.inAttack(1037, 1000, 0.80, sr), "37 hops, 0.789 s, of a wait of 0.8 s")
+        assertFalse(TuningController.inAttack(1038, 1000, 0.80, sr), "38 hops, 0.811 s")
+        assertFalse(TuningController.inAttack(1000, 1000, 0.0, sr), "no wait")
+        assertFalse(TuningController.inAttack(5, -1_000_000L, 0.15, sr), "no strike heard yet")
+    }
+
     private val a4 = 443.1
     // the temperament-first way, once the free app's pin and since 4 Oct 2026 the tuner's choice: the tests below describe it
     private val settings = TunerSettings(lowestKeyMidi = 17, lowestUnwoundMidi = 40, temperamentFirst = true)
