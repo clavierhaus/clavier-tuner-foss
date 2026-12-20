@@ -27,4 +27,4 @@ Geändert
 
 Bitte ausprobieren
 - Ein Vermessen mit den acht Tasten, dann eine ganze Stimmung über die neuen Bildschirme: A4, Vermessen, Stimmen. Steht jeder Schritt, wo Sie ihn erwarten, und führt ein Tippen auf einen früheren Schritt zurück?
-- Ein Versuch am Strobe: Für jede Schwebung seines Teiltons läuft ein Balken durch, die höheren Bänder laufen also schneller; die Balken sind gleich groß und stehen umso enger, je höher der Teilton.
+- Ein Versuch am Strobe: Jedes Band läuft mit der Schwebung seines Teiltons, die höheren Bänder also schneller; die Balken sind gleich groß und stehen umso enger, je höher der Teilton.

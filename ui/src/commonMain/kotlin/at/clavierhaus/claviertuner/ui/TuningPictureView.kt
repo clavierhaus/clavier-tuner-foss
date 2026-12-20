@@ -175,24 +175,26 @@ private fun Bands(p: TuningPicture, marks: Boolean, together: Boolean = false) {
         val ks = p.bands
         if (ks.isEmpty()) return@Canvas
         val cw = w / ks.size
-        // The drift **is** the beat: the partial as read against the place asked of it, in hertz, and one bar passing
-        // is one beat of that partial (BandPhase.rate; an experiment of 20 Dec 2026, until then the beat divided by the
-        // partial number). Band k holds k bars 1/k of the band apart, so on a string uniformly off every bar on screen
-        // travels at one speed and band k's pass k times as often as band 1's, as its partial beats; a false partial is
-        // the band out of step. The place asked is the engine's own for the band (the tuned partial's target, and for
-        // every other that target times the ratio the strike measures, LivePartial.places), so every band rests
-        // together on the target. Down is flat. In the treble every band is slowed by the same factor to the pin's
-        // pace (picture/PinPace.kt, 14 Nov 2026).
-        val rates = ks.mapNotNull { k ->
-            p.bells.firstOrNull { it.k == k }?.let { k to BandPhase.rate(it.hz, it.targetHz, p.pace) }
-        }.toMap()
+        // The drift **is** the beat: each band travels at its partial's own beat, as read against the place asked of
+        // it, in hertz, on one scale for the whole strobe: the highest band on screen passes one bar a beat
+        // (BandPhase.rate; an experiment of 20 Dec 2026, until then the beat divided by the partial number). On a string
+        // uniformly off band k travels k times as fast as band 1, as its partial beats; a false partial is the band out
+        // of proportion. Far off, every band is slowed by one factor that holds the fastest at the drawn limit, so
+        // the proportions stay (BandPhase.limited). The place asked is the engine's own for the band (the tuned
+        // partial's target, and for every other that target times the ratio the strike measures, LivePartial.places),
+        // so every band rests together on the target. Down is flat. In the treble every band is slowed by the same
+        // factor to the pin's pace (picture/PinPace.kt, 14 Nov 2026).
+        val highest = ks.maxOf { it }
+        val rates = BandPhase.limited(ks.mapNotNull { k ->
+            p.bells.firstOrNull { it.k == k }?.let { k to BandPhase.rate(k, highest, it.hz, it.targetHz, p.pace) }
+        }.toMap())
         val phases = carried.advance(millis, rates)
         val strength = fade.alphas(millis, ks.filter { k -> p.bells.any { it.k == k } }.toSet(), ks.toSet(), together)
         // the gaps are what keep bands apart; a lone band has nothing to keep apart from and takes
         // more of its column (Peter, 7 Oct 2026: the one band of the A4 screen, larger)
         val bandShare = if (ks.size == 1) 0.72f else 0.52f
         // a bar is the same size in every band, set by the highest band on screen (BandPhase.barShare, 20 Dec 2026)
-        val bar = (base - top) * BandPhase.barShare(ks.maxOf { it }).toFloat()
+        val bar = (base - top) * BandPhase.barShare(highest).toFloat()
         for ((i, k) in ks.withIndex()) {
             val bw = cw * bandShare
             val bx = i * cw + (cw - bw) / 2f

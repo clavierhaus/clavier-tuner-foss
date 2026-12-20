@@ -32,7 +32,7 @@ class BandPlacesTest {
     /**
      * What the picture draws against is the engine's place for a partial read now, not the place its reader listens
      * at (20 Dec 2026): a partial the strike puts half a cent under the predicted place stands still while the string
-     * is on its target, and against the predicted place it would pass a bar every four seconds.
+     * is on its target, and against the predicted place it would move.
      */
     @Test
     fun thePictureStandsOnTheEnginesPlaces() {
@@ -41,8 +41,8 @@ class BandPlacesTest {
         val live = listOf(LivePartial(1, 440.0, 0.0, 1.0), LivePartial(2, read2, 0.0, 0.5))
         val places = LivePartial.places(listenedAt, live)
         assertEquals(read2, places[2]!!, 1e-9, "the strike's place, where the prediction said 880.6")
-        assertEquals(0.0, at.clavierhaus.claviertuner.picture.BandPhase.rate(read2, places[2]!!), 1e-9, "the band stands still")
-        assertTrue(kotlin.math.abs(at.clavierhaus.claviertuner.picture.BandPhase.rate(read2, listenedAt[2]!!)) > 0.2, "against the prediction it moved")
+        assertEquals(0.0, at.clavierhaus.claviertuner.picture.BandPhase.rate(2, 2, read2, places[2]!!), 1e-9, "the band stands still")
+        assertTrue(kotlin.math.abs(at.clavierhaus.claviertuner.picture.BandPhase.rate(2, 2, read2, listenedAt[2]!!)) > 0.2, "against the prediction it moved")
         assertEquals(1321.9, places[3]!!, 1e-9, "not read: where its reader listens, drawing nothing")
         assertEquals(2.0, 1200.0 * kotlin.math.log2(LivePartial(4, 1770.0, 2.0, 0.3).let { it.hz / it.placeHz }), 1e-9, "two cents sharp: the place is two cents under the reading")
     }

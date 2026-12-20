@@ -9,12 +9,15 @@ reconstructed from the commit history that day.
 
 ### 2026-12-20
 - **An experiment on the strobe, nothing fixed yet** (Peter: "Die Beats werden schneller, pro Oberton. Das stellen wir
-  nicht da"; "Build it this way as an experiment, nothing fixed yet"). One bar passing is one beat of its partial: with
-  A4 half a hertz flat, a bar passes every two seconds on A4, once a second on A5, and so on up. The bars are one size
-  in every band and stand closer the higher the partial. Every band but the tuned one is held against the string's own
-  partial as the strike measures it, so all bands rest together on the target and a false partial is the band out of
-  step. Until now every band passed the same bars a second, the beat divided by the partial number. Not compiled in
-  the session.
+  nicht da"; "Build it this way as an experiment, nothing fixed yet"). Each band travels at its partial's own beat, so
+  the higher the partial, the faster its band moves: with A4 half a hertz flat and five bands, A4's band travels a
+  tenth of its height a second and the band of C#7 (partial 5) half of it. The scale is the same for every band: the
+  highest band on screen passes one bar a beat. The bars are one size in every band and stand closer the higher the
+  partial. Far off, every band is slowed by one factor, so the proportions stay. Every band but the tuned one is held
+  against the string's own partial as the strike measures it, so all bands rest together on the target and a false
+  partial is the band out of proportion. A first form of the afternoon, a bar a beat in every band, made every band
+  travel alike and, beyond ten bars a second, the higher bands slower (Peter's screen recording of 17:58). Until today
+  every band passed the same bars a second, the beat divided by the partial number. Not compiled in the session.
 
 ### 2026-12-19
 - **The strobe is as it was.** Two changes of this evening to how the bands move were taken back the same evening

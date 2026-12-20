@@ -104,24 +104,43 @@ class BandPhaseTest {
     }
 
     /**
-     * One bar passing is one beat of its partial (20 Dec 2026): on A4 half a hertz flat the bars of A4 pass every two
-     * seconds and those of A5 once a second, and so on up, each band at its own partial's beat and all the same way.
-     * The rule of 6 Oct (the beat divided by the partial number) gave half a bar a second in every band, and the one
-     * tried on 19 Dec (times the partial number) 12.5 a second at C#7 (partial 5): neither is the beat.
+     * Each band travels at its partial's beat, on one scale (20 Dec 2026): with A4 half a hertz flat and five bands,
+     * A4 travels a tenth of a band height a second and C#7 (partial 5) half of one, five times as fast, and the
+     * highest band passes one bar for each of its beats. The rule of 6 Oct (the beat divided by the partial number)
+     * made the higher bands travel slower; a bar a beat in every band (17:45 that day) made them all travel alike.
      */
     @Test
-    fun aBarPassesForEveryBeatOfItsPartial() {
-        val flatHz = 0.5
-        for (k in 1..5) {
-            val place = 440.0 * k
-            val r = BandPhase.rate(place - flatHz * k, place)
-            assertEquals(flatHz * k, r, 1e-9, "band $k passes its partial's beat in bars a second, downwards when flat")
-            assertTrue(abs(r - flatHz) > 0.4 || k == 1, "not the rule of 6 Oct, the same bars a second in every band")
-            assertTrue(abs(r - flatHz * k * k) > 0.4 || k == 1, "not the rule of 19 Dec, the beat times the partial number")
+    fun aBandTravelsAtItsPartialsBeat() {
+        val flatHz = 0.5; val highest = 5
+        val travel = (1..highest).map { k -> BandPhase.rate(k, highest, 440.0 * k - flatHz * k, 440.0 * k) / k }   // band heights a second
+        for (k in 1..highest) {
+            assertEquals(flatHz * k / highest, travel[k - 1], 1e-9, "band $k travels its partial's beat over the highest band, downwards when flat")
+            assertEquals(k.toDouble(), travel[k - 1] / travel[0], 1e-9, "band $k travels $k times as fast as band 1")
         }
-        assertEquals(0.0, BandPhase.rate(880.0, 880.0), 0.0, "on its place a band stands still")
-        assertEquals(-1.0, BandPhase.rate(881.0, 880.0), 1e-12, "sharp carries the bars up")
-        assertEquals(-0.25, BandPhase.rate(881.0, 880.0, pace = 0.25), 1e-12, "the pin's pace slows every band alike")
+        assertEquals(flatHz * highest, BandPhase.rate(highest, highest, 2200.0 - flatHz * highest, 2200.0), 1e-9, "the highest band passes a bar a beat")
+        assertEquals(1.0, BandPhase.rate(4, 4, 1759.0, 1760.0), 1e-12, "a band alone passes a bar a beat")
+        assertEquals(0.0, BandPhase.rate(2, 5, 880.0, 880.0), 0.0, "on its place a band stands still")
+        assertTrue(BandPhase.rate(2, 5, 881.0, 880.0) < 0.0, "sharp carries the bars up")
+        assertEquals(BandPhase.rate(3, 5, 1319.0, 1320.0) * 0.25, BandPhase.rate(3, 5, 1319.0, 1320.0, pace = 0.25), 1e-12, "the pin's pace slows every band alike")
+    }
+
+    /**
+     * Far off the bands keep their proportions (Peter's recording of 20 Dec 2026, 17:58: each band met the limit
+     * alone, and the higher bands travelled slower, 6.8, 5.0, 3.3, 2.5 and 2.0 band heights a second).
+     */
+    @Test
+    fun farOffTheBandsKeepTheirProportions() {
+        val highest = 5
+        val rates = (1..highest).associateWith { k -> BandPhase.rate(k, highest, 443.0 * k + 6.8 * k, 443.0 * k) }   // 6.8 Hz sharp at A4
+        val drawn = BandPhase.limited(rates)
+        assertEquals(BandPhase.MAX_DRAWN_RATE, drawn.values.maxOf { abs(it) }, 1e-9, "the fastest band stands at the limit")
+        for (k in 2..highest) {
+            assertEquals(k.toDouble(), (drawn[k]!! / k) / (drawn[1]!! / 1), 1e-9, "band $k still travels $k times as fast as band 1")
+            assertTrue(abs(drawn[k]!! / k) > abs(drawn[k - 1]!! / (k - 1)), "the higher band is never the slower one")
+        }
+        val near = mapOf(1 to 0.1, 2 to -0.4, 3 to 0.9)
+        assertEquals(near, BandPhase.limited(near), "under the limit nothing is changed")
+        assertEquals(emptyMap<Int, Double>(), BandPhase.limited(emptyMap()))
     }
 
     /** A bar is one size in every band on screen, and in the highest band it takes the share of the spacing it always took. */

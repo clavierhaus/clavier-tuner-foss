@@ -55,20 +55,40 @@ class BandPhase {
 
     companion object {
         /**
-         * How fast a band's bars pass, in bars a second: the partial's own beat, as read against the place asked, in
-         * hertz, and nothing done to it but [pace]. One bar passing is one beat of that partial. Down is flat: a
-         * partial under its place carries the bars down.
+         * How fast band [k]'s bars pass, in bars a second, with [highest] the highest band on screen: the band
+         * **travels** at its partial's own beat, as read against the place asked, in hertz, and nothing done to it but
+         * one scale for the whole strobe and [pace]. The scale is that the highest band passes one bar for one beat of
+         * its partial; a band travels (beat / highest) band heights a second, and since band k's bars stand 1/k of the
+         * band apart, k of them pass for each band height. So on a string uniformly off band k travels k times as fast
+         * as band 1, as its partial beats k times as fast, and every band stands still on its place. Down is flat.
          *
          * An experiment of 20 Dec 2026 (Peter: "Die Beats werden schneller, pro Oberton. Das stellen wir nicht da";
-         * "Grundton 440Hz [hat] einen minimalen Beat von 2 Sekunden. A5 hat schon einen Beat pro Sekunde"; "Build it
-         * this way as an experiment, nothing fixed yet"). From 6 Oct 2026 the rate was the beat divided by the
-         * partial number, the same bars a second in every band of a string uniformly off, so what differs between
-         * the partials, how fast each beats, was not drawn. On 19 Dec the beat times the partial number was tried
-         * and taken back the same evening: at one cent flat on A4 the bars of C#7 (partial 5) passed 6.4 times a
-         * second (measured from Peter's screen recording of 20:06), "completely unusable for a tuner". With the beat
-         * itself, A4 half a hertz flat passes a bar every two seconds on A4 and one a second on A5.
+         * "Je weiter man die Skala nach rechts beobachtet, desto schneller müssten sich die Balken nach oben oder nach
+         * unten bewegen"; "Build it this way as an experiment, nothing fixed yet"). From 6 Oct 2026 the rate was the
+         * beat divided by the partial number: the same bars a second in every band, the higher bands travelling
+         * slower. On 19 Dec the beat times the partial number, with no scale: one cent flat on A4 passed 6.4 bars a
+         * second at C#7 (partial 5), measured from Peter's screen recording of 20:06, and was taken back. At 17:45
+         * on 20 Dec a bar a beat in every band: every band then travelled at one speed, and beyond the limit of ten
+         * bars a second, which each band met alone, band k travelled 10/k band heights a second, the higher the
+         * slower (his recording of 17:58, measured frame by frame: 6.8, 5.0, 3.3, 2.5 and 2.0 band heights a second
+         * from A4 to C#7 (partial 5)). Peter, 18:14: "you have already shown the right poportions in speed, they are
+         * simply assigned to the wrong partials ... Ze number is pretty irrelevant, make it 8 or 20, it doesn't matter."
          */
-        fun rate(readHz: Double, placeHz: Double, pace: Double = 1.0): Double = -(readHz - placeHz) * pace
+        fun rate(k: Int, highest: Int, readHz: Double, placeHz: Double, pace: Double = 1.0): Double =
+            -(readHz - placeHz) * k / highest.coerceAtLeast(1) * pace
+
+        /**
+         * The rates as they are drawn: where the fastest band would pass more than [MAX_DRAWN_RATE] bars a second,
+         * every band is slowed by the one factor that holds it there, so the bands keep their proportions however
+         * far off the string is and the higher band is never the slower one (20 Dec 2026). Until then each band met
+         * the limit alone. The limit is on the picture only; the readings it comes from are not touched.
+         */
+        fun limited(rates: Map<Int, Double>): Map<Int, Double> {
+            val fastest = rates.values.maxOfOrNull { kotlin.math.abs(it) } ?: return rates
+            if (!(fastest > MAX_DRAWN_RATE)) return rates
+            val f = MAX_DRAWN_RATE / fastest
+            return rates.mapValues { it.value * f }
+        }
 
         /**
          * How tall a bar is, as a share of the band's height: the same in every band on screen, so that a bar is one
