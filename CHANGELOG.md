@@ -5,9 +5,21 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
-## 1.0.3 -- 2026-12-15
+## 1.1.0 -- 2026-12-20
+
+Staged in the session as 1.1.0 (code 26) on Peter's word of 20 Dec 2026, 19:12, of the build with everything below:
+"This is perfect ... prepare as new release". For the tuner: the strobe shows each partial's own beat, the higher
+bands moving faster, with bars of one size; a wait after a strike, set by − and + beside the note, keeps the pitch
+falling just after the strike off the strobe; the tuning screen has no steps, and Settings › App › Tuning screen
+switches off what he does not need on it. The strobe's new motion was an experiment of this day and is released on
+that word. Help says all of it (The tuning screen; Settings › App).
 
 ### 2026-12-20
+- **Help and the release** (19:12). Help's topic on the tuning screen says how the strobe moves (each band a partial,
+  the higher bands faster, bars of one size, down flat and up sharp) and what − and + beside the note do; the line on
+  what stands under the note says where it is switched off. On a stripped screen, as an edition may draw it, the
+  wait's − and + stand at the left of the row over the work, and Settings › App › Tuning screen has the same switch
+  in every edition.
 - **The tuning screen has no steps, and shows what the tuner wants of the rest** (Peter, 18:35-18:38: the three steps
   "have no function. once we're done with sampling we have the tuning window and that's that"; "more screen estate for
   the strobe window in vertical size"). The strip with A4, Sampling and Tuning left the tuning screen, and the strobe
@@ -36,6 +48,8 @@ reconstructed from the commit history that day.
   partial is the band out of proportion. A first form of the afternoon, a bar a beat in every band, made every band
   travel alike and, beyond ten bars a second, the higher bands slower (Peter's screen recording of 17:58). Until today
   every band passed the same bars a second, the beat divided by the partial number. Not compiled in the session.
+
+## 1.0.3 -- 2026-12-15
 
 ### 2026-12-19
 - **The strobe is as it was.** Two changes of this evening to how the bands move were taken back the same evening

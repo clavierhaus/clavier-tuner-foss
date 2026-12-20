@@ -84,9 +84,10 @@ import at.clavierhaus.claviertuner.ui.num
  *    switch off (Settings › App › Tuning screen; TunerSettings.showA4, showOctaves, showStrobeChoice, showKeyInfo); with
  *    the lines off, and nothing else to hold, the left panel is not drawn and the place is the page's black (19:03: "the
  *    gray window can go too. We then have a black area and a completely uncluttered interface");
- *  - after the note's name, where no edition draws there, the strobe's wait after a strike with − and + (19:01: it "goes
- *    to the tuning window, right to the note nam, position of - button starts where now the octaves are shown";
- *    TunerSettings.attackS, showAttack);
+ *  - after the note's name the strobe's wait after a strike with − and + (19:01: it "goes to the tuning window, right
+ *    to the note nam, position of - button starts where now the octaves are shown"; TunerSettings.attackS, showAttack);
+ *    on the stripped screen, where an edition draws after the note's name, at the left of the row over the work, before
+ *    A4's button (19:12: "sync with Plus and Pro");
  *  - no line under the note's name while the key is not followed (19:01: "The white line unter the note name needs to
  *    go"); the note's keyboard, a tap on the name away, still says whether the key is followed;
  *  - an edition may strip the screen ([stripped]): no items on the edge and no steps; the strobe's choice one button over
@@ -225,8 +226,8 @@ fun TuningScreen(
         pace = paceOf(t.pace),
     ))
     // the strobe's wait after a strike, − and + beside the note's name: the tuner finds his value with the strobe before
-    // him (20 Dec 2026, 19:01). Only where no edition draws after the note's name; an edition that does keeps the stepper
-    // in its settings (TunerSettingsScreen's tuningStripped).
+    // him (20 Dec 2026, 19:01). After the note's name; on the stripped screen, whose editions draw there, in the row
+    // over the work.
     val attackStepper: (@Composable () -> Unit)? = if (cfg.showAttack) {
         {
             at.clavierhaus.claviertuner.ui.Stepper(
@@ -286,7 +287,9 @@ fun TuningScreen(
             Modifier.fillMaxWidth().padding(top = CORNER_BAND + 2.dp, start = 12.dp, end = 12.dp).height(FLOW_STEP_STRIP),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.weight(0.52f), contentAlignment = Alignment.Center) {
+            Row(Modifier.weight(0.52f), verticalAlignment = Alignment.CenterVertically) {
+              attackStepper?.invoke()
+              Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                 if (onA4 && cfg.showA4) WordButton(
                     "A4",
                     fill = Color(if (open == "a4") Brand.ORANGE else 0xFF333333),
@@ -294,6 +297,7 @@ fun TuningScreen(
                     enabled = true, onClick = { open = if (open == "a4") null else "a4" },
                     size = 14.sp, minSize = 10.sp, padding = 18.dp, minPadding = 6.dp, height = FLOW_STEP_STRIP - 4.dp,
                 )
+              }
             }
             Box(Modifier.weight(0.48f), contentAlignment = Alignment.Center) {
                 if (cfg.showStrobeChoice) WordButton(
@@ -343,7 +347,7 @@ fun TuningScreen(
                             }
                           }
                         },
-                        together = cfg.strobeTogether, afterNote = afterNote ?: attackStepper,
+                        together = cfg.strobeTogether, afterNote = afterNote ?: attackStepper.takeIf { !stripped },
                         strobe = octave?.takeIf { it.midi == t.midi }?.let { o -> @Composable { OctaveBarsView(o, octaveLine?.invoke(o)) } },
                         marks = false,
                         // a tap opens the keyboard, whatever the switch says (22 Nov 2026); the switch is in it

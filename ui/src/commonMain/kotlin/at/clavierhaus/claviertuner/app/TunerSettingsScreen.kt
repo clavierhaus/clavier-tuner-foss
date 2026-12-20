@@ -138,17 +138,9 @@ fun TunerSettingsScreen(
                     if (!tuningStripped) SwitchRow(t(K.edge_octaves), s.showOctaves) { on -> model.update { it.copy(showOctaves = on) } }
                     SwitchRow(t(K.settings_showStrobeChoice), s.showStrobeChoice) { on -> model.update { it.copy(showStrobeChoice = on) } }
                     SwitchRow(t(K.settings_showKeyInfo), s.showKeyInfo) { on -> model.update { it.copy(showKeyInfo = on) } }
-                    // the wait after a strike: its − and + stand beside the note on the tuning screen, shown or not by this
-                    // switch (Peter, 20 Dec 2026, 19:01); an edition that draws after the note's name sets it here
-                    if (!tuningStripped) SwitchRow(t(K.settings_attack), s.showAttack, info = t(K.settings_note_attack)) { on -> model.update { it.copy(showAttack = on) } }
-                    else StepperRow(
-                        t(K.settings_attack), num(s.attackS, 2) + " s",
-                        canDecrease = s.attackS > TunerSettings.MIN_ATTACK_S + 1e-9,
-                        canIncrease = s.attackS < TunerSettings.MAX_ATTACK_S - 1e-9,
-                        info = t(K.settings_note_attack),
-                        onDecrease = { model.update { it.copy(attackS = TunerSettings.attackStepped(it.attackS, -1)) } },
-                        onIncrease = { model.update { it.copy(attackS = TunerSettings.attackStepped(it.attackS, +1)) } },
-                    )
+                    // the wait after a strike: its − and + stand by the note on the tuning screen, shown or not by this
+                    // switch (Peter, 20 Dec 2026, 19:01), in every edition (19:12)
+                    SwitchRow(t(K.settings_attack), s.showAttack, info = t(K.settings_note_attack)) { on -> model.update { it.copy(showAttack = on) } }
                 }),
             // the phone's bars outside the tuning screen (Peter, 23 Oct 2026)
             SettingsPage(t(K.settings_page_display),

@@ -1,4 +1,10 @@
-1.0.3
+1.1.0
+
+Neu in 1.1.0
+- Der Strobe zeigt die Schwebung jedes Teiltons: Die höheren Bänder laufen schneller. Die Balken sind in jedem Band gleich groß und stehen umso enger, je höher der Teilton. Am Ziel steht jedes Band still.
+- Neben dem Ton auf dem Stimmbildschirm stellen − und + ein, wie lange der Strobe nach einem Anschlag wartet, in Schritten von 0,05 s. Erhöhen, bis der Strobe das Absinken der Tonhöhe gleich nach dem Anschlag nicht mehr zeigt.
+- Der Stimmbildschirm ohne die drei Schritte, der Strobe um ihren Platz höher. Einstellungen › App › Stimmbildschirm schaltet aus, was Sie nicht brauchen: A4, die Oktavtypen, die Wahl des Strobes, die Zeilen unter dem Ton samt ihrem Feld und − und + des Wartens.
+- Die Hilfe sagt, wie der Strobe läuft und wozu das Warten dient.
 
 Neu in 1.0.3
 - Ein neues App-Symbol: der Strobe über einer Klavieroktave von C bis H, dazwischen der Name.
@@ -27,6 +33,3 @@ Geändert
 
 Bitte ausprobieren
 - Ein Vermessen mit den acht Tasten, dann eine ganze Stimmung über die neuen Bildschirme: A4, Vermessen, Stimmen. Steht jeder Schritt, wo Sie ihn erwarten, und führt ein Tippen auf einen früheren Schritt zurück?
-- Der Stimmbildschirm ohne die drei Schritte, der Strobe um ihren Platz höher. Einstellungen › App › Stimmbildschirm schaltet aus, was Sie oben und unter dem Ton nicht brauchen.
-- Neben dem Ton auf dem Stimmbildschirm stellen − und + ein, wie lange der Strobe nach einem Anschlag wartet, in Schritten von 0,05 s. Erhöhen, bis der Strobe das Absinken der Tonhöhe gleich nach dem Anschlag nicht mehr zeigt. Einstellungen › App › Stimmbildschirm blendet die Bedienung aus.
-- Ein Versuch am Strobe: Jedes Band läuft mit der Schwebung seines Teiltons, die höheren Bänder also schneller; die Balken sind gleich groß und stehen umso enger, je höher der Teilton.

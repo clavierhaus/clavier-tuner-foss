@@ -1,0 +1,1 @@
+1.1.0: The strobe shows each partial's own beat: the higher bands move faster, and the bars are one size. Beside the note, − and + set how long the strobe waits after a strike, so the pitch falling just after the strike is not shown. The tuning screen has no steps any more; Settings › App › Tuning screen switches off what you do not need on it.
