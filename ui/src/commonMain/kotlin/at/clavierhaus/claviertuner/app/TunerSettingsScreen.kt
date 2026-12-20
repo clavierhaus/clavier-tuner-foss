@@ -106,6 +106,8 @@ fun TunerSettingsScreen(
      * what the tuning screen shows leaves their switch out.
      */
     tuningStripped: Boolean = false,
+    /** Pages the phone puts first in the Tuning tab (Android's debug build: the recording for a product video, 20 Dec 2026). */
+    firstTuningPages: List<SettingsPage> = emptyList(),
 ) {
     val s by model.settings.collectAsState()
     Strings.language.collectAsState().value                    // recompose on a language change
@@ -115,7 +117,7 @@ fun TunerSettingsScreen(
     val stretch = stretchPages(s, model)
     val tabs = listOf(
         // Above C6 left the Tuning tab on 7 Dec 2026 (Peter, 21:32: the open source app carries only the strobe up there)
-        SettingsTab(t(K.settings_tab_tuning), listOf(temperamentPage(s, model), stretch.first())),
+        SettingsTab(t(K.settings_tab_tuning), firstTuningPages + listOf(temperamentPage(s, model), stretch.first())),
         SettingsTab(t(K.settings_tab_stretch), stretch.drop(1)),
         SettingsTab(t(K.settings_tab_piano), listOf(SettingsPage(t(K.settings_page_range), left = { RangeRows(s, model, lowestKeyRow, lowestPlainRow) })) + extraPianoPages),
     ) + extraTabs + listOf(

@@ -25,10 +25,16 @@ import at.clavierhaus.claviertuner.settings.TunerSettings
  */
 class MainActivity : ComponentActivity(), Phone {
 
+    /** A debug build, as the X1 installs it: only there the recording for a product video (VideoRecorder, 20 Dec 2026). */
+    private val debuggable by lazy { (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 }
+
+    /** The microphone with the recorder beside it, in a debug build; the engine hears the same buffers either way. */
+    private val recorder by lazy { VideoRecorder(this, createAudioSource()) }
+
     // the microphone, and nothing that could stand in for it: the probe is Pro's (10 Oct 2026, docs/PROBE.md)
     private val app by lazy {
         TunerApp(
-            controller = TuningController(createAudioSource()) { System.currentTimeMillis() },
+            controller = TuningController(if (debuggable) recorder else createAudioSource()) { System.currentTimeMillis() },
             // the free app's range is A0–C8 and cannot be changed (Peter, 19 Oct 2026); Pro sets it down to C0. Equal
             // temperament only (Peter, 23 Nov 2026, 22:00); the editions offer the others
             settingsModel = SettingsModel(PrefsStore(getSharedPreferences("tuner-settings", MODE_PRIVATE)), lowestKeyFixed = TunerSettings.MIDI_A0, defaults = SettingsModel.NEW_PHONE, equalOnly = true, strobeOnly = true),
@@ -67,11 +73,20 @@ class MainActivity : ComponentActivity(), Phone {
         app.pause()
     }
 
+    override fun onDestroy() {
+        // a recording still running when the app is closed is finished and saved, not left half written
+        if (debuggable && isFinishing) recorder.end()
+        super.onDestroy()
+    }
+
     // --- Phone: what only an Android phone has ---
 
     override val version: String get() = packageManager.getPackageInfo(packageName, 0).versionName ?: "dev"
 
     override fun language(): String = java.util.Locale.getDefault().toLanguageTag()
+
+    override val tuningFirstPage: at.clavierhaus.claviertuner.ui.SettingsPage?
+        get() = if (debuggable) recorder.page else null
 
     override fun hasMic(): Boolean = androidx.core.content.ContextCompat.checkSelfPermission(
         this, Manifest.permission.RECORD_AUDIO,

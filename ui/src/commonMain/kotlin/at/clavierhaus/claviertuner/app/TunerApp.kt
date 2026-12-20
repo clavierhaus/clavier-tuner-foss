@@ -25,6 +25,7 @@ import at.clavierhaus.claviertuner.settings.SettingsModel
 import at.clavierhaus.claviertuner.settings.TunerSettings
 import at.clavierhaus.claviertuner.tuning.OctaveSuggestion
 import at.clavierhaus.claviertuner.ui.OnePicture
+import at.clavierhaus.claviertuner.ui.SettingsPage
 
 /*
  * The free app between the phone and the screens: which screen is in front, the microphone on the
@@ -51,6 +52,13 @@ interface Phone {
      * on the other screens each shown or hidden as Settings › App › Display says (19 and 23 Oct 2026).
      */
     fun systemBars(hidden: Boolean, navigation: Boolean, status: Boolean)
+
+    /**
+     * A page the phone puts first under Settings › Tuning, or none. Android's debug build: the audio recording for a
+     * product video (Peter, 20 Dec 2026, 21:54: "I briefly need a record button ... under settings --> tuner, first
+     * entry, toggle default off"). An internal tool like the probe: never in a released build, never in Help.
+     */
+    val tuningFirstPage: SettingsPage? get() = null
 }
 
 /** The app's state outside the screens, and what the phone's events do to it. */
@@ -196,6 +204,7 @@ fun TunerAppScreen(app: TunerApp, backHandler: @Composable (onBack: () -> Unit) 
                         onBack = { screen = settingsFrom },
                         onHome = { screen = "hub" },
                         open = settingsOpen,
+                        firstTuningPages = listOfNotNull(app.phone.tuningFirstPage),
                     )
                 }
                 "tune" -> {
