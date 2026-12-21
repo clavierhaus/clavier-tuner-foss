@@ -129,7 +129,21 @@ python3 -c "import sys,yaml; d=yaml.safe_load(open(sys.argv[1])); b=[x['versionC
   || die "recipe appender produced an invalid recipe (tmp/recipe_selfcheck.yml)"
 ok "self-check: helpers present, recipe appender yields a valid recipe with one $NEW_CODE block"
 # The engine gate: the core suite on the JVM, as the X1 runs it before every push.
-./gradlew -q --no-daemon :shared:testAndroidHostTest > tmp/release_tests.log 2>&1 || die "core tests failed -- see tmp/release_tests.log"
+# A failed test is named, with what it said, from gradle's own reports (21 Dec 2026: the log said only "265 tests
+# completed, 1 failed"); the reports are those written since the run began.
+touch tmp/release_tests.began
+if ! ./gradlew -q --no-daemon :shared:testAndroidHostTest > tmp/release_tests.log 2>&1; then
+  find shared/build/test-results -name 'TEST-*.xml' -newer tmp/release_tests.began -print0 2>/dev/null \
+    | xargs -0 -r python3 -c '
+import sys, xml.etree.ElementTree as E
+for f in sys.argv[1:]:
+    for c in E.parse(f).iter("testcase"):
+        for x in c.findall("failure"):
+            print("\n   " + c.get("classname", "").rsplit(".", 1)[-1] + "." + c.get("name", "") + " said:")
+            for l in (x.get("message") or "").splitlines()[:40]: print("     " + l)
+' >&2 2>/dev/null || true
+  die "core tests failed -- see tmp/release_tests.log"
+fi
 ok "core tests green"
 # The GitLab fork the CI runs in: the fdroiddata clone's remote that is not upstream.
 FORK_URL="$(git -C "$FDROIDDATA" remote -v | grep -v 'fdroid/fdroiddata' | grep gitlab.com | awk '{print $2}' | head -n1)"
