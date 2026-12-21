@@ -330,8 +330,10 @@ dashed outline or a struck number carries the cue without colour.
 
 ## Checking a change without a piano
 
-- `./gradlew :shared:testAndroidHostTest` — the engine, the pictures, and the
-  law walls. Green before any push.
+- `./gradlew :shared:testAndroidHostTest` — the engine and the pictures. Green
+  before any push.
+- `./gradlew :ui:testAndroidHostTest` — the screens, the law walls and the word
+  test (since 30 Nov and 21 Dec 2026; that task runs again when a screen changes).
 - The probe (`docs/PROBE.md`): any 48 kHz recording played where the
   microphone's buffers arrive, so a screen is judged on the same strike by
   everyone. The recordings in the Pro repository are the reference strikes.

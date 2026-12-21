@@ -2,9 +2,8 @@ package at.clavierhaus.claviertuner.ui
 
 import at.clavierhaus.claviertuner.i18n.Strings
 import java.io.File
-import kotlin.test.Test
-import kotlin.test.assertTrue
-import kotlin.test.fail
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 /**
  * Every word a screen shows comes from the string table (i18n/strings.tsv), in every language the
@@ -16,6 +15,10 @@ import kotlin.test.fail
  *
  * It also asks the table for the keys Help reads by name, which the generated constants cannot check, in every
  * language.
+ *
+ * It stands in the screens' own tests (`:ui:testAndroidHostTest`) beside LawWallsTest since 21 Dec 2026, `:shared`'s until
+ * then: that task names the folders this reads as its inputs, so a changed screen always runs it again. From `:shared`
+ * Gradle answered it from its cache: GitHub was green on 20 and 21 Dec over a file this test fails on.
  */
 class WordsWallTest {
     private val calls = Regex("""\b(Text|FitText|Chip|ReadOnlyRow|SwitchRow|StepperRow|SettingsSection|SettingsNote|ChoiceRow|ActionRow|TextRow|InfoButton|HomeHubItem|drawText)\(\s*"([^"]*)"""")
@@ -32,7 +35,7 @@ class WordsWallTest {
     private fun repoRoot(): File {
         var d: File? = File(System.getProperty("user.dir")).absoluteFile
         while (d != null && !File(d, "settings.gradle.kts").exists()) d = d.parentFile
-        return d ?: fail("not inside the repository")
+        return d ?: throw AssertionError("not inside the repository")
     }
 
     @Test
@@ -45,8 +48,14 @@ class WordsWallTest {
         // edition's to wall.
         val modules = if (File(root, "ui").isDirectory) listOf("ui" to File(root, "ui"), "androidApp" to File(root, "androidApp"))
             else listOf("ui" to File(root, "core/ui"))
-        for ((module, dir) in modules) {
-            File(dir, "src/main").walkTopDown().filter { it.isFile && it.extension == "kt" && "$module/${it.name}" !in OUR_OWN_TOOLS }.forEach { f ->
+        // the screens' code wherever its source sets put it: ui's common, Android and iOS sets since the port to the iPhone,
+        // androidApp's main. From 31 Oct to 21 Dec 2026 only main was read, where ui had nothing left, and no screen of the
+        // library was looked at; how many files were read is asked now, so an empty folder is no pass
+        val sets = listOf("src/commonMain", "src/androidMain", "src/iosMain", "src/main")
+        var read = 0
+        for ((module, dir) in modules) for (set in sets) {
+            File(dir, set).walkTopDown().filter { it.isFile && it.extension == "kt" && "$module/${it.name}" !in OUR_OWN_TOOLS }.forEach { f ->
+                read++
                 f.readLines().forEachIndexed { i, line ->
                     if (line.trimStart().startsWith("//") || line.trimStart().startsWith("*")) return@forEachIndexed
                     for (m in calls.findAll(line) + infos.findAll(line)) {
@@ -58,7 +67,8 @@ class WordsWallTest {
                 }
             }
         }
-        if (found.isNotEmpty()) fail("words written into a screen instead of the table (i18n/strings.tsv):\n  " + found.joinToString("\n  "))
+        assertTrue("only $read files of the screens found under $root", read > 30)
+        if (found.isNotEmpty()) throw AssertionError("words written into a screen instead of the table (i18n/strings.tsv):\n  " + found.joinToString("\n  "))
     }
 
     /**
@@ -71,15 +81,15 @@ class WordsWallTest {
     fun helpsLinesAreInTheTableInEveryLanguage() {
         val root = repoRoot()
         val src = listOf("ui", "core/ui").map { File(root, "$it/src/commonMain/kotlin/at/clavierhaus/claviertuner/app/QuickStart.kt") }
-            .firstOrNull { it.isFile } ?: fail("QuickStart.kt not found")
+            .firstOrNull { it.isFile } ?: throw AssertionError("QuickStart.kt not found")
         val named = Regex("\"([a-z]+(?:\\.[A-Za-z0-9]+)+)\"").findAll(src.readText()).map { it.groupValues[1] }
             .filter { !it.endsWith(".") }.toSet()
         val counted = (1..5).map { "help.start.s$it" }
         val keys = named + counted
-        assertTrue(keys.size > 40, "only ${keys.size} keys found in ${src.path}")
+        assertTrue("only ${keys.size} keys found in ${src.path}", keys.size > 40)
         for (lang in Strings.languages) for (key in keys) {
             val text = Strings.get(lang, key)
-            assertTrue(text != key && text.isNotBlank(), "$key has no $lang text")
+            assertTrue("$key has no $lang text", text != key && text.isNotBlank())
         }
     }
 }
