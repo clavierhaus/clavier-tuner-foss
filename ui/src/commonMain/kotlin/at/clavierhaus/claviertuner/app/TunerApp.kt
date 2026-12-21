@@ -59,6 +59,13 @@ interface Phone {
      * entry, toggle default off"). An internal tool like the probe: never in a released build, never in Help.
      */
     val tuningFirstPage: SettingsPage? get() = null
+
+    /**
+     * Whether the phone has bars the app can show and hide, the status bar and the navigation bar. The iPhone has no
+     * navigation bar and the app hides its status bar itself, so Settings › App has no Phone bars page there (Peter,
+     * 21 Dec 2026, 21:05: "we can do away with both option in iOS since the don't have a nav or status bar").
+     */
+    val hasSystemBars: Boolean get() = true
 }
 
 /** The app's state outside the screens, and what the phone's events do to it. */
@@ -205,6 +212,7 @@ fun TunerAppScreen(app: TunerApp, backHandler: @Composable (onBack: () -> Unit) 
                         onHome = { screen = "hub" },
                         open = settingsOpen,
                         firstTuningPages = listOfNotNull(app.phone.tuningFirstPage),
+                        systemBars = app.phone.hasSystemBars,
                     )
                 }
                 "tune" -> {

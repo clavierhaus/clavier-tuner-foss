@@ -64,6 +64,9 @@ private object IosPhone : Phone {
     override fun hasMic(): Boolean = AVAudioSession.sharedInstance().recordPermission == AVAudioSessionRecordPermissionGranted
 
     override fun systemBars(hidden: Boolean, navigation: Boolean, status: Boolean) = Unit
+
+    // no navigation bar, and the status bar hidden by the app itself (ClavierTunerApp.swift): nothing for Settings to switch
+    override val hasSystemBars: Boolean get() = false
 }
 
 private val app: TunerApp by lazy {

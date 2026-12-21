@@ -108,6 +108,8 @@ fun TunerSettingsScreen(
     tuningStripped: Boolean = false,
     /** Pages the phone puts first in the Tuning tab (Android's debug build: the recording for a product video, 20 Dec 2026). */
     firstTuningPages: List<SettingsPage> = emptyList(),
+    /** Whether the phone's bars can be shown and hidden: no Phone bars page where they cannot (the iPhone, 21 Dec 2026). */
+    systemBars: Boolean = true,
 ) {
     val s by model.settings.collectAsState()
     Strings.language.collectAsState().value                    // recompose on a language change
@@ -144,8 +146,9 @@ fun TunerSettingsScreen(
                     // switch (Peter, 20 Dec 2026, 19:01), in every edition (19:12)
                     SwitchRow(t(K.settings_attack), s.showAttack, info = t(K.settings_note_attack)) { on -> model.update { it.copy(showAttack = on) } }
                 }),
-            // the phone's bars outside the tuning screen (Peter, 23 Oct 2026)
-            SettingsPage(t(K.settings_page_display),
+        ) + listOfNotNull(
+            // the phone's bars on every screen (Peter, 23 Oct 2026), where the phone has bars to show (21 Dec 2026)
+            if (!systemBars) null else SettingsPage(t(K.settings_page_display),
                 left = {
                     SettingsSection(t(K.settings_page_display), info = t(K.settings_note_bars))
                     SwitchRow(t(K.settings_navigationBar), s.showNavigationBar) { on -> model.update { it.copy(showNavigationBar = on) } }
