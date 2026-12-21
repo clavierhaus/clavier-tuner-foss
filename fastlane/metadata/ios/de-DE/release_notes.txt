@@ -1,0 +1,8 @@
+1.1.0
+Der Strobe läuft jetzt so, wie die Saite schwebt.
+
+- Jedes Band zeigt die Schwebung seines Teiltons: Je höher der Teilton, desto schneller läuft sein Band. Die Balken sind in jedem Band gleich groß. Am Ziel steht jedes Band still.
+- Warten nach Anschlag: Eine Saite klingt gleich nach dem Anschlag etwas höher als im Ausklingen. − und + neben dem Ton stellen ein, wie lange der Strobe wartet, in Schritten von 0,05 s. Die Zeit erhöhen, bis der Strobe das nicht mehr zeigt.
+- Der Stimmbildschirm ohne die drei Schritte oben, der Strobe um ihren Platz höher. Einstellungen › App › Stimmbildschirm schaltet aus, was Sie dort nicht brauchen.
+- Die Hilfe erklärt den Strobe und das Warten.
+- Ein neues App-Symbol: der Strobe über einer Klavieroktave.

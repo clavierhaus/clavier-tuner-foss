@@ -2,29 +2,39 @@
 """appstore.py -- Clavier Tuner's App Store version, from the files in this repository, and its submission to App Review.
 
 Peter, 23 Nov 2026, 22:35: "prepare an actual release in the app store". Release tooling, as release-ios.sh is: it reads
-no recording and measures nothing. Run on the X1 after a build of this version is on TestFlight. In order:
+no recording and measures nothing. Run on the X1 after a build of this version is on TestFlight.
+
+An update (21 Dec 2026; the app has been on the App Store since 16 Dec) takes over the store page of the version before
+it, which Peter keeps by hand in App Store Connect: its subtitle there is not the one in this repository. So for an
+update this script does steps 1, 3, 5 and 6 only, and the page's words and pictures (2, 4 and 7) are written from the
+repository only with --page, over what stands there. In order:
 
   1. the App Store version of this version (androidApp's versionName): found, or made, on the iPhone platform; released
      by hand after approval (MANUAL), so nothing goes on sale before Peter says so;
-  2. the app's name, subtitle and privacy policy URL, and the version's description, keywords, promotional text, support
-     and marketing URLs, in every language under fastlane/metadata/ios/<locale>/ (en-US, de-DE, fr-FR);
-  3. the categories (Music, then Utilities), the copyright, and the content rights (no third-party content);
-  4. the newest build of this version that Apple has processed, attached to it;
-  5. the contact for App Review, taken from TestFlight's Beta App Review contact, with notes on how to review an app that
+  2. [page] the app's name, subtitle and privacy policy URL, and the version's description, keywords, promotional text,
+     support and marketing URLs, in every language under fastlane/metadata/ios/<locale>/ (en-US, de-DE, fr-FR);
+  3. an update's What's New, from fastlane/metadata/ios/<locale>/release_notes.txt, in every language the version has: a
+     language without its own takes its language's (de-AT de-DE's), else en-US's. The file's first line is the version
+     and is not sent; notes of another version stop the run, as TestFlight's do. Apple takes no such text on a first version;
+  4. [page] the categories (Music, then Utilities) and the content rights (no third-party content);
+  5. the newest build of this version that Apple has processed, attached to it;
+  6. the contact for App Review, taken from TestFlight's Beta App Review contact, with notes on how to review an app that
      needs a piano;
-  6. the screenshots under fastlane/screenshots/ios/<locale>/*.png, by their size: iPhone large (2868x1320, 2796x1290),
+  7. [page] the screenshots under fastlane/screenshots/ios/<locale>/*.png, by their size: iPhone large (2868x1320, 2796x1290),
      iPhone medium (2622x1206, 2556x1179) and iPad 13" (2752x2064, 2732x2048), either way round; a set is replaced whole;
-  7. what only App Store Connect's own pages can do, said by name: the price, App Privacy, the age rating, and
+  8. [page] what only App Store Connect's own pages can do, said by name: the price, App Privacy, the age rating, and
      the EU trader status;
-  8. with --submit, and only then: the version to App Review.
+  9. with --submit, and only then: the version to App Review.
 
 Every step reads before it writes, so a second run changes only what differs. The key: ASC_KEY (the .p8), ASC_KEY_ID and
 ASC_ISSUER from the environment; without them the newest AuthKey_<ID>.p8 in Clavierhaus/Apple beside the repositories, or in ~/Downloads, as testflight_ready.py does.
 
     python3 scripts/appstore.py            the version prepared, nothing submitted
     python3 scripts/appstore.py --submit   and sent to App Review
+    python3 scripts/appstore.py --page     the store page written from this repository as well, over the one that stands
 
-Unverified until its first run against App Store Connect (23 Nov 2026): the API's field names are Apple's of that year.
+ASC_API overrides the address (testflight.py), for a test against a stand-in; the update's way was tested so on
+21 Dec 2026 and is unverified against App Store Connect until its first run there.
 """
 import argparse
 import glob
@@ -64,6 +74,7 @@ for w, h in [(2622, 1206), (2556, 1179)]:
     SIZES[(w, h)] = SIZES[(h, w)] = "APP_IPHONE_61"
 for w, h in [(2752, 2064), (2732, 2048)]:
     SIZES[(w, h)] = SIZES[(h, w)] = "APP_IPAD_PRO_3GEN_129"
+NOTES_MAX = 4000
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 
 
@@ -78,6 +89,40 @@ def say(msg):
 def read(locale, name):
     p = os.path.join(META, locale, name)
     return open(p, encoding="utf-8").read().strip() if os.path.isfile(p) else None
+
+
+def state_of(v):
+    return v["attributes"].get("appStoreState") or v["attributes"].get("appVersionState")
+
+
+def release_notes(version):
+    """What's New per locale, without its first line, which must be the version: notes of an earlier one are not sent."""
+    out = {}
+    for loc in LOCALES:
+        t = read(loc, "release_notes.txt")
+        if not t:
+            sys.exit(f"  x  {META}/{loc}/release_notes.txt missing: an update needs its What's New in every language")
+        first, _, rest = t.partition("\n")
+        if first.strip() != version:
+            sys.exit(f"  x  {loc}/release_notes.txt is for '{first.strip()}', the version is {version}: not sent")
+        rest = rest.strip()
+        if not rest or len(rest) > NOTES_MAX:
+            sys.exit(f"  x  {loc}/release_notes.txt: {len(rest)} characters, App Store Connect takes 1 to {NOTES_MAX}")
+        out[loc] = rest
+    return out
+
+
+def whats_new(asc, version_id, notes):
+    """The update's What's New in every language the version has, taken over from the version before; the page's other words untouched."""
+    kind = "appStoreVersionLocalizations"
+    have = asc.ok("GET", f"/v1/appStoreVersions/{version_id}/{kind}", {"limit": 50})["data"]
+    if not have:
+        sys.exit("  x  the new version took over no store page from the one before: run again with --page")
+    for l in have:
+        loc = l["attributes"]["locale"]
+        src = loc if loc in notes else next((n for n in LOCALES if n[:2] == loc[:2]), "en-US")
+        changed = patch_if(asc, kind, l["id"], l["attributes"], {"whatsNew": notes[src]})
+        ok(f"What's New {loc}" + (f" (from {src})" if src != loc else "") + (": written" if changed else ": as it was"))
 
 
 def version_name():
@@ -123,7 +168,7 @@ def the_version(asc, app, version):
     for v in versions:
         if v["attributes"]["versionString"] == version:
             return v
-    editable = [v for v in versions if v["attributes"].get("appStoreState") in EDITABLE]
+    editable = [v for v in versions if state_of(v) in EDITABLE]
     if editable:  # the one version Apple lets be edited, renamed to this one
         v = editable[0]
         patch_if(asc, "appStoreVersions", v["id"], v["attributes"], {"versionString": version})
@@ -214,6 +259,8 @@ def upload(asc, set_id, path):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--submit", action="store_true", help="send the version to App Review once everything is in place")
+    a.add_argument("--page", action="store_true", help="write the store page (words, categories, screenshots) from this "
+                   "repository too, over what stands in App Store Connect; a first version always does")
     o = a.parse_args()
     version = version_name()
     for loc in LOCALES:
@@ -232,34 +279,46 @@ def main():
     app = apps[0]
     ok(f"app {app['attributes']['name']} ({app['id']}), version {version}")
 
-    # 1. the version
+    # 1. the version; an update when another one has left App Store Connect's editing before it
+    others = asc.ok("GET", f"/v1/apps/{app['id']}/appStoreVersions", {"filter[platform]": "IOS", "limit": 50})["data"]
+    update = any(x["attributes"]["versionString"] != version and state_of(x) not in EDITABLE for x in others)
+    page = o.page or not update
+    notes = release_notes(version) if update else None  # read before anything is made or changed
     v = the_version(asc, app["id"], version)
-    state = v["attributes"].get("appStoreState")
+    state = state_of(v)
     if state not in EDITABLE:
         sys.exit(f"  x  version {version} stands {state}: nothing can be changed or submitted now")
     changed = patch_if(asc, "appStoreVersions", v["id"], v["attributes"], {"copyright": COPYRIGHT, "releaseType": "MANUAL"})
     ok(f"version {version} ({state})" + (": " + ", ".join(changed) if changed else ""))
 
-    # 2. the words, app-wide and the version's
-    infos = asc.ok("GET", f"/v1/apps/{app['id']}/appInfos")["data"]
-    info = next((i for i in infos if (i["attributes"].get("appStoreState") or i["attributes"].get("state")) != "READY_FOR_SALE"),
-                infos[0])
-    localizations(asc, "appInfos", info["id"], "appInfoLocalizations", "appInfo",
-                  {"name": "name.txt", "subtitle": "subtitle.txt", "privacyPolicyUrl": "privacy_url.txt"})
-    version_locs = localizations(asc, "appStoreVersions", v["id"], "appStoreVersionLocalizations", "appStoreVersion",
-                                 {"description": "description.txt", "keywords": "keywords.txt",
-                                  "promotionalText": "promotional_text.txt", "supportUrl": "support_url.txt",
-                                  "marketingUrl": "marketing_url.txt"})
+    # 2. [page] the words, app-wide and the version's
+    if page:
+        infos = asc.ok("GET", f"/v1/apps/{app['id']}/appInfos")["data"]
+        info = next((i for i in infos if (i["attributes"].get("appStoreState") or i["attributes"].get("state")) != "READY_FOR_SALE"),
+                    infos[0])
+        localizations(asc, "appInfos", info["id"], "appInfoLocalizations", "appInfo",
+                      {"name": "name.txt", "subtitle": "subtitle.txt", "privacyPolicyUrl": "privacy_url.txt"})
+        version_locs = localizations(asc, "appStoreVersions", v["id"], "appStoreVersionLocalizations", "appStoreVersion",
+                                     {"description": "description.txt", "keywords": "keywords.txt",
+                                      "promotionalText": "promotional_text.txt", "supportUrl": "support_url.txt",
+                                      "marketingUrl": "marketing_url.txt"})
+    else:
+        ok("the store page: taken over from the version before, not touched (--page writes it from this repository)")
 
-    # 3. the categories and the content rights
-    asc.ok("PATCH", f"/v1/appInfos/{info['id']}", data={"data": {"type": "appInfos", "id": info["id"], "relationships": {
-        "primaryCategory": {"data": {"type": "appCategories", "id": PRIMARY_CATEGORY}},
-        "secondaryCategory": {"data": {"type": "appCategories", "id": SECONDARY_CATEGORY}}}}})
-    ok(f"categories {PRIMARY_CATEGORY}, {SECONDARY_CATEGORY}")
-    patch_if(asc, "apps", app["id"], app["attributes"], {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"})
-    ok("content rights: no third-party content")
+    # 3. What's New
+    if update:
+        whats_new(asc, v["id"], notes)
 
-    # 4. the build
+    # 4. [page] the categories and the content rights
+    if page:
+        asc.ok("PATCH", f"/v1/appInfos/{info['id']}", data={"data": {"type": "appInfos", "id": info["id"], "relationships": {
+            "primaryCategory": {"data": {"type": "appCategories", "id": PRIMARY_CATEGORY}},
+            "secondaryCategory": {"data": {"type": "appCategories", "id": SECONDARY_CATEGORY}}}}})
+        ok(f"categories {PRIMARY_CATEGORY}, {SECONDARY_CATEGORY}")
+        patch_if(asc, "apps", app["id"], app["attributes"], {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"})
+        ok("content rights: no third-party content")
+
+    # 5. the build
     builds = asc.ok("GET", "/v1/builds", {"filter[app]": app["id"], "filter[preReleaseVersion.version]": version,
                                          "filter[processingState]": "VALID", "sort": "-uploadedDate", "limit": 1})["data"]
     if not builds:
@@ -268,13 +327,16 @@ def main():
     asc.ok("PATCH", f"/v1/appStoreVersions/{v['id']}/relationships/build", data={"data": {"type": "builds", "id": b["id"]}})
     ok(f"build {b['attributes']['version']} attached")
 
-    # 5. App Review's contact and notes, from TestFlight's
+    # 6. App Review's contact and notes, from TestFlight's
     status, beta = asc.call("GET", f"/v1/apps/{app['id']}/betaAppReviewDetail")
     contact = {k: ((beta.get("data") or {}).get("attributes") or {}).get(k) for k in
                ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")} if status < 400 else {}
     wanted = dict(contact, demoAccountRequired=False, notes=REVIEW_NOTES)
     status, rd = asc.call("GET", f"/v1/appStoreVersions/{v['id']}/appStoreReviewDetail")
     if status < 400 and rd.get("data"):
+        if not page:  # a contact Peter has entered on the version stands; only what is empty is filled
+            wanted.update({k: rd["data"]["attributes"].get(k) or c for k, c in contact.items()})
+            contact = {k: wanted[k] for k in contact}
         patch_if(asc, "appStoreReviewDetails", rd["data"]["id"], rd["data"]["attributes"], wanted)
     else:
         asc.ok("POST", "/v1/appStoreReviewDetails", data={"data": {
@@ -284,22 +346,25 @@ def main():
         say("App Review's contact is incomplete: App Store Connect › the version › App Review Information")
     ok("App Review: contact and notes")
 
-    # 6. the screenshots
-    screenshots(asc, version_locs)
-    if not glob.glob(os.path.join(SHOTS, "en-US", "*.png")):
-        say(f"no screenshots under {SHOTS}/en-US: the iPhone's are required, and the iPad's, the app running on both")
+    # 7. [page] the screenshots
+    if page:
+        screenshots(asc, version_locs)
+        if not glob.glob(os.path.join(SHOTS, "en-US", "*.png")):
+            say(f"no screenshots under {SHOTS}/en-US: the iPhone's are required, and the iPad's, the app running on both")
 
-    # 7. what only App Store Connect's pages can do
-    print("\n  In App Store Connect, by hand, once:")
-    for line in ["Business › your trader status for the EU (the DSA): the company's address, phone and email, shown on the store",
-                 "the app › Pricing and Availability: the price Peter has set, all countries (no price stands in this repository)",
-                 "the app › App Privacy: Data Not Collected",
-                 "the app › App Information › Age Rating: every answer None/No (4+)"]:
-        print(f"   - {line}")
+    # 8. what only App Store Connect's pages can do, once for the app
+    if page:
+        print("\n  In App Store Connect, by hand, once:")
+        for line in ["Business › your trader status for the EU (the DSA): the company's address, phone and email, shown on the store",
+                     "the app › Pricing and Availability: the price Peter has set, all countries (no price stands in this repository)",
+                     "the app › App Privacy: Data Not Collected",
+                     "the app › App Information › Age Rating: every answer None/No (4+)"]:
+            print(f"   - {line}")
 
-    # 8. App Review
+    # 9. App Review
     if not o.submit:
-        print(f"\n  Version {version} prepared. Once the list above is done: python3 scripts/appstore.py --submit")
+        print(f"\n  Version {version} prepared, nothing submitted. "
+              + ("Once the list above is done" if page else "After a look at it in App Store Connect") + ": python3 scripts/appstore.py --submit")
         return
     status, sub = asc.call("POST", "/v1/reviewSubmissions", data={"data": {
         "type": "reviewSubmissions", "attributes": {"platform": "IOS"},

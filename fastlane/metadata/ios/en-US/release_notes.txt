@@ -1,0 +1,8 @@
+1.1.0
+The strobe now moves as the string beats.
+
+- Each band shows its partial's own beat: the higher the partial, the faster its band moves. The bars are one size in every band. On the target every band stands still.
+- Wait after a strike: a string sounds a little sharper just after the strike than as it rings on. − and + beside the note set how long the strobe waits, in steps of 0.05 s. Raise the time until the strobe no longer shows that.
+- The tuning screen without the three steps at the top, and the strobe taller by their room. Settings › App › Tuning screen switches off what you do not need there.
+- Help explains the strobe and the wait.
+- A new app icon: the strobe over a piano octave.
