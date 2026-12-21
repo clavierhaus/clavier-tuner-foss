@@ -22,6 +22,12 @@ class WordsWallTest {
     /** What an entry's (i) opens (14 Oct 2026): an explanation is words on a screen like any other. */
     private val infos = Regex("""\b(info)\s*=\s*"([^"]*)"""")
     private val SAME_IN_EVERY_LANGUAGE = setOf("Clavier Tuner", "clavierhaus.at")
+    /**
+     * Our own tools, whose words need no translation: no tuner sees them. The recording for a product video (20 Dec 2026)
+     * is given to a debug build only (MainActivity) and leaves with its file when the video is done; its name leaves this
+     * list with it. A file is named here, never a word, so any other screen's words still fail.
+     */
+    private val OUR_OWN_TOOLS = setOf("androidApp/VideoRecorder.kt")
 
     private fun repoRoot(): File {
         var d: File? = File(System.getProperty("user.dir")).absoluteFile
@@ -40,7 +46,7 @@ class WordsWallTest {
         val modules = if (File(root, "ui").isDirectory) listOf("ui" to File(root, "ui"), "androidApp" to File(root, "androidApp"))
             else listOf("ui" to File(root, "core/ui"))
         for ((module, dir) in modules) {
-            File(dir, "src/main").walkTopDown().filter { it.isFile && it.extension == "kt" }.forEach { f ->
+            File(dir, "src/main").walkTopDown().filter { it.isFile && it.extension == "kt" && "$module/${it.name}" !in OUR_OWN_TOOLS }.forEach { f ->
                 f.readLines().forEachIndexed { i, line ->
                     if (line.trimStart().startsWith("//") || line.trimStart().startsWith("*")) return@forEachIndexed
                     for (m in calls.findAll(line) + infos.findAll(line)) {
