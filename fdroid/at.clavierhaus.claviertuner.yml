@@ -28,8 +28,8 @@ Repo: https://github.com/clavierhaus/clavier-tuner-foss.git
 Binaries: https://github.com/clavierhaus/clavier-tuner-foss/releases/download/v%v/clavier-tuner-%v.apk
 
 Builds:
-  - versionName: 1.1.0
-    versionCode: 26
+  - versionName: 1.1.1
+    versionCode: 27
     commit: 52b3c1e6d7fbc135aa907f674b87dbcc2e1e1b78
     subdir: androidApp
     gradle:
@@ -39,5 +39,5 @@ AllowedAPKSigningKeys: 367c17e5719674d6c50511b6e41de8026cf762a63d065ed0037752853
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
-CurrentVersion: 1.1.0
-CurrentVersionCode: 26
+CurrentVersion: 1.1.1
+CurrentVersionCode: 27
