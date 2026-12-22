@@ -127,7 +127,6 @@ object K {
     const val tuning_target = "tuning.target"
     const val tuning_targetPartial = "tuning.targetPartial"
     const val tuning_fundamental = "tuning.fundamental"
-    const val progress_caption = "progress.caption"
     const val display_tooSmall = "display.tooSmall"
     const val about_version = "about.version"
     const val about_microphone = "about.microphone"
@@ -440,7 +439,6 @@ internal object StringsTable : Catalog {
         "tuning.target" to arrayOf("target {0}", "Ziel {0}", "cible {0}"),
         "tuning.targetPartial" to arrayOf(", partial {0}", ", Teilton {0}", ", partiel {0}"),
         "tuning.fundamental" to arrayOf("fundamental", "Grundton", "fondamentale"),
-        "progress.caption" to arrayOf("measured — the piano as tuned, in cents from equal temperament", "gemessen — das Klavier wie gestimmt, in Cent gegen gleichstufig", "mesuré — le piano tel qu'accordé, en cents par rapport au tempérament égal"),
         "display.tooSmall" to arrayOf("This display is too small for Clavier Tuner ({0} dp; needs at least {1}).", "Dieser Bildschirm ist zu klein für Clavier Tuner ({0} dp; nötig sind mindestens {1}).", "Cet écran est trop petit pour Clavier Tuner ({0} dp ; il faut au moins {1})."),
         "about.version" to arrayOf("Version", "Version", "Version"),
         "about.microphone" to arrayOf("Microphone", "Mikrofon", "Microphone"),

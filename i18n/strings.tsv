@@ -127,7 +127,6 @@ tuning.temperamentFirst	A3–A4 first · Done keeps a note	zuerst A3–A4 · Fer
 tuning.target	target {0}	Ziel {0}	cible {0}
 tuning.targetPartial	, partial {0}	, Teilton {0}	, partiel {0}
 tuning.fundamental	fundamental	Grundton	fondamentale
-progress.caption	measured — the piano as tuned, in cents from equal temperament	gemessen — das Klavier wie gestimmt, in Cent gegen gleichstufig	mesuré — le piano tel qu'accordé, en cents par rapport au tempérament égal
 display.tooSmall	This display is too small for Clavier Tuner ({0} dp; needs at least {1}).	Dieser Bildschirm ist zu klein für Clavier Tuner ({0} dp; nötig sind mindestens {1}).	Cet écran est trop petit pour Clavier Tuner ({0} dp ; il faut au moins {1}).
 about.version	Version	Version	Version
 about.microphone	Microphone	Mikrofon	Microphone

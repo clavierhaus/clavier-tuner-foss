@@ -1,7 +1,5 @@
 package at.clavierhaus.claviertuner.ui
 
-import at.clavierhaus.claviertuner.i18n.t
-import at.clavierhaus.claviertuner.i18n.K
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -160,9 +158,9 @@ fun ProgressKeyboard(
             }
             drawLabel(fmt("%+.0f c", (roomUp / pxPerCent).toDouble()), 2f, mid - roomUp + 14f, Color(Brand.WHITE_MUTED), 18f)
             drawLabel(fmt("%+.0f c", (-roomDown / pxPerCent).toDouble()), 2f, mid + roomDown, Color(Brand.WHITE_MUTED), 18f)
-            // the caption centred under the band, clear of the lower scale's figure at the left (21 Nov 2026: the two stood
-            // on each other on the 225's tuning)
-            drawLabel(t(K.progress_caption), size.width / 2f, curveBand - 2f, Color(Brand.WHITE_MUTED), 18f, LabelAlign.CENTER)
+            // No caption over the band: until 22 Dec 2026 a line "measured — the piano as tuned, in cents from equal
+            // temperament" stood here at 18 px, unreadable on a phone without a magnifier and telling a tuner nothing
+            // the line itself does not (Peter: "serves no purpose").
         }
 
         // where the session stands
