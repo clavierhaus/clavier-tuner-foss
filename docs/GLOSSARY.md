@@ -57,7 +57,7 @@ word of the tables above with its French and the French source.
 | temperament; temperament octave; equal temperament (ET) | Temperatur; Temperaturoktave; gleichstufige Stimmung | R | |
 | cent | Cent | R | |
 | pitch; pitch standard (A4 = 440) | Tonhöhe; Kammerton | R | "reference" on the app's hub is the pitch standard: say A4 |
-| pitch raise; over-pull | Stimmung anheben; Überziehen | R, TL "over-pull" | |
+| pitch raise; over-pull | grobe Vorstimmung; Überziehen | R, TL "over-pull" | *Stimmung anheben* until 22 Dec 2026 (Peter: "Grobe Vorstimmung"); German tuners' own pages say *Vorstimmung*, *Höherstimmung*, *Tonhöhenkorrektur*, read that day |
 | octave types 2:1, 4:2, 6:3, 8:4, 10:5; wide / narrow | Oktavtypen …; weit / eng | TL, PM, PTG | |
 | stretch | Spreizung | TL, PM | the amount; see §1 |
 | tuning curve | Stimmkurve | TL | |
@@ -188,7 +188,7 @@ speaking technician. Address: *vous*; short orders in the imperative (*Frappez u
 | temperament; temperament octave; equal temperament | Temperatur; Temperaturoktave; gleichstufige Stimmung | tempérament; **partition**; tempérament égal | IT, PL — the French trade's own word for the temperament octave |
 | cent | Cent | cent | WP |
 | pitch; pitch standard (A4 = 440) | Tonhöhe; Kammerton | hauteur; diapason | TH, MP, DP |
-| pitch raise | Stimmung anheben | mise au diapason | IT — *remontée de diapason* is in no source above |
+| pitch raise | grobe Vorstimmung | mise au diapason | IT — *remontée de diapason* is in no source above; German changed 22 Dec 2026, English and French are their trades' own words and stay |
 | octave types 2:1, 4:2, 6:3, 8:4, 10:5; wide / narrow | Oktavtypen; weit / eng | types d'octave 2:1, 4:2 …; large / étroite | ours from TL; "octave dilatée" WP |
 | double octave | Doppeloktave | double octave | — |
 | stretch | Spreizung | **étirement** (des octaves) | IT "l'étirement des octaves (stretching)", PL "étirement de l'accordage"; WP "dilatation" |
