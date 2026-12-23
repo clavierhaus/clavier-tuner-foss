@@ -1,6 +1,6 @@
-1.1.0
+1.1.1
 
-New in 1.1.0
+New in 1.1.1
 - The strobe shows each partial's own beat: the higher bands move faster. The bars are one size in every band and stand closer the higher the partial. On the target every band stands still.
 - Beside the note on the tuning screen, − and + set how long the strobe waits after a strike, in steps of 0.05 s. Raise it until the strobe no longer shows the pitch falling just after a strike.
 - The tuning screen without the three steps, the strobe taller by their room. Settings › App › Tuning screen switches off what you do not need: A4, the octave types, the strobe's choice, the lines under the note with their panel, and the wait's − and +.

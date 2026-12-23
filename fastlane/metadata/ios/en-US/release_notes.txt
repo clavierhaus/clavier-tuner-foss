@@ -1,4 +1,4 @@
-1.1.0
+1.1.1
 The strobe now moves as the string beats.
 
 - Each band shows its partial's own beat: the higher the partial, the faster its band moves. The bars are one size in every band. On the target every band stands still.

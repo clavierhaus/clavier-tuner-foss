@@ -47,7 +47,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: at.clavierhaus.claviertuner
-        MARKETING_VERSION: "1.1.0"
+        MARKETING_VERSION: "1.1.1"
         CURRENT_PROJECT_VERSION: "18"
         # the icon (Peter, 15 Dec 2026): the strobe over a piano octave, "clavier tuner" between them in DejaVu Serif, the
         # vie in orange; written by scripts/icon.py. Until then (8 Nov 2026) "Clavier" over "Tuner", white on black.

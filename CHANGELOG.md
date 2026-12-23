@@ -5,6 +5,13 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
+## 1.1.1 -- 2026-12-22
+
+Released from the X1 on 22 Dec 2026, 01:22, as 1.1.1 (code 27): everything staged below as 1.1.0, which was never
+released under that number, and the iPhone's Settings › App without its Phone bars page (21 Dec). The release wrote
+Android's number alone; on 23 Dec the iPhone's version and what its testers read were set to 1.1.1 with it, the two having
+stood apart since, so that no push's build reached TestFlight.
+
 ## 1.1.0 -- 2026-12-20
 
 Staged in the session as 1.1.0 (code 26) on Peter's word of 20 Dec 2026, 19:12, of the build with everything below:

@@ -1,4 +1,4 @@
-1.1.0
+1.1.1
 Der Strobe läuft jetzt so, wie die Saite schwebt.
 
 - Jedes Band zeigt die Schwebung seines Teiltons: Je höher der Teilton, desto schneller läuft sein Band. Die Balken sind in jedem Band gleich groß. Am Ziel steht jedes Band still.

@@ -1,4 +1,4 @@
-1.1.0
+1.1.1
 Le stroboscope avance désormais au battement de la corde.
 
 - Chaque bande montre le battement de son partiel : plus le partiel est aigu, plus sa bande avance vite. Les barres ont la même taille dans chaque bande. Sur la cible, chaque bande s’arrête.
