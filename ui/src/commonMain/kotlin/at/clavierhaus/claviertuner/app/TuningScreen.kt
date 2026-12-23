@@ -135,6 +135,11 @@ fun TuningScreen(
     onUseMicrophone: () -> Unit = {},
     leftPanel: (@Composable () -> Unit)? = null,
     afterNote: (@Composable () -> Unit)? = null,
+    /**
+     * What an edition draws at the right end of the stripped screen's row over the work, after the strobe's choice, which
+     * is then centred in the room before it (23 Dec 2026); none in the open source app.
+     */
+    stripEnd: (@Composable () -> Unit)? = null,
     /** The octave types, drawn in the work's place while the edge's Octaves is open; [onOctavesStep] false closes them (Done). */
     octavesStep: Boolean = false,
     onOctavesStep: (Boolean) -> Unit = {},
@@ -299,7 +304,8 @@ fun TuningScreen(
                 )
               }
             }
-            Box(Modifier.weight(0.48f), contentAlignment = Alignment.Center) {
+            Row(Modifier.weight(0.48f), verticalAlignment = Alignment.CenterVertically) {
+              Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                 if (cfg.showStrobeChoice) WordButton(
                     strobeWord(cfg),
                     fill = Color(if (open == "strobe") Brand.ORANGE else 0xFF333333),
@@ -307,6 +313,8 @@ fun TuningScreen(
                     enabled = true, onClick = { open = if (open == "strobe") null else "strobe" },
                     size = 14.sp, minSize = 10.sp, padding = 18.dp, minPadding = 6.dp, height = FLOW_STEP_STRIP - 4.dp,
                 )
+              }
+              stripEnd?.invoke()
             }
         }
         // an open strip or window closes by a tap anywhere outside it, the edge and the buttons above the work included
