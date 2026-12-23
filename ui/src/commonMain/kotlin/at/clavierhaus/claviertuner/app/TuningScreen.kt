@@ -387,7 +387,9 @@ fun TuningScreen(
                         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { }
                         .padding(10.dp),
                 ) {
-                    StrobeChoice(cfg, onChangeSettings, Modifier.fillMaxSize().padding(end = 48.dp), pinPace = t.pace < 1.0)
+                    // no line about the pin's pace over the choices (23 Dec 2026): with it the strip, which is as high as the
+                    // three choices, cut the third one off on a key where the strobe runs at the pin's pace
+                    StrobeChoice(cfg, onChangeSettings, Modifier.fillMaxSize().padding(end = 48.dp))
                     // and an X that says so, in the strip's corner (18:22)
                     Box(
                         Modifier.align(Alignment.TopEnd).size(48.dp)
