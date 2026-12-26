@@ -352,3 +352,7 @@ else
   ok "released $VERSION -- verified by F-Droid's CI. F-Droid's bot picks the tag up by itself (AutoUpdateMode: Version); the fork branch is there if it does not."
 fi
 hr
+# the APKs of the versions F-Droid already publishes leave GitHub (Peter, 26 Dec 2026); this one's stays until F-Droid
+# has built it, and goes with the next release or the next ./scripts/github-apks.sh
+./scripts/github-apks.sh || printf '  (the APKs on GitHub were not tidied; ./scripts/github-apks.sh does it by hand)\n'
+hr

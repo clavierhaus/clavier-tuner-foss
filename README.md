@@ -165,8 +165,6 @@ for Android, the iPhone and the iPad.
 - **F-Droid**: *Clavier Tuner* (`at.clavierhaus.claviertuner`). A new
   version reaches F-Droid some days after its GitHub release, once F-Droid
   has rebuilt it.
-- **GitHub releases**: the signed APK of every version, the same bytes
-  F-Droid builds and verifies.
 
 The build is reproducible: F-Droid rebuilds every release from the tagged
 commit in its own environment and publishes it only when the bytes match.
