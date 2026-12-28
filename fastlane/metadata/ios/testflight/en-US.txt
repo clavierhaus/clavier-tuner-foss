@@ -1,5 +1,8 @@
 1.1.1
 
+New in this build
+- Done in the sampling no longer changes the bass's octave type, and the app no longer suggests one. Measured on ten pianos, the suggestion named 10:5 on every one, small uprights included. The bass stays on 6:3 with the six points; on grands over two metres long, experience favours 10:5, chosen under Octaves.
+
 New in 1.1.1
 - The strobe shows each partial's own beat: the higher bands move faster. The bars are one size in every band and stand closer the higher the partial. On the target every band stands still.
 - Beside the note on the tuning screen, − and + set how long the strobe waits after a strike, in steps of 0.05 s. Raise it until the strobe no longer shows the pitch falling just after a strike.

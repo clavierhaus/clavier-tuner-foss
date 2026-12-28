@@ -5,6 +5,24 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
+## After 1.1.2, not released
+
+### 2026-12-28
+- **The app suggests no octave type for the bass any more, and Done in the sampling no longer sets one** (Peter, after
+  a tester's small upright was given 10:5 and sounded right only on 6:3: "10:5 kann bei einem kleinen Klavier einfach
+  nicht passen, also stimmt unsere Bemessungsgrundlage nicht"). Since 0.12.0, Done had set the bass to the type the
+  sampled strings suggested. Measured this day on 15 tables of 10 pianos, on the twelve partials the app holds: the
+  suggestion names 10:5 on every one, long grands and small uprights alike. Its figure, the fastest beat in hertz, is
+  nearly always that of the top pair, 12:6, and 10:5 is the type nearest to it. What tells the pianos apart it did not
+  weigh: in the two lowest octaves 10:5 stands the lower string of an octave 4-8 cents under 6:3 on the long grands and
+  16-23 cents on the uprights, and with the six points C1 ends 5-16 cents lower on the long grands, 26-40 on the
+  uprights. The bass now stays as it is set, 6:3 with the six points; 10:5 is the tuner's choice under Octaves, and
+  Help says where experience favours it (grands over two metres long). The window behind the tuning line and the
+  Octaves work lost the suggestion's line, its (i) and Use. Help: Quick start's line on the octaves, the sampling's
+  lines on its eight keys and on Done, and the third section of Octave types and stretch (now "The bass"), in English,
+  German and French. The store texts no longer say that the sampling suggests the bass's type. The measure itself
+  (`OctaveSuggestion`) stays in the engine, called by no screen. Not compiled in the session.
+
 ## 1.1.1 -- 2026-12-22
 
 Released from the X1 on 22 Dec 2026, 01:22, as 1.1.1 (code 27): everything staged below as 1.1.0, which was never

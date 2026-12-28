@@ -32,9 +32,7 @@ import at.clavierhaus.claviertuner.i18n.t
 import at.clavierhaus.claviertuner.settings.OctaveType
 import at.clavierhaus.claviertuner.settings.StretchPoint
 import at.clavierhaus.claviertuner.settings.TunerSettings
-import at.clavierhaus.claviertuner.tuning.OctaveSuggestion
 import at.clavierhaus.claviertuner.ui.Choices
-import at.clavierhaus.claviertuner.ui.InfoButton
 import at.clavierhaus.claviertuner.ui.DejaVuSerif
 import at.clavierhaus.claviertuner.ui.Stepper
 import at.clavierhaus.claviertuner.ui.SwitchRow
@@ -56,9 +54,10 @@ fun tuningInfoLine(s: TunerSettings, a4Hz: Double): String =
             s.stretchPoints.filter { it.midi > s.temperamentHighMidi }.sortedBy { it.midi }.map { it.type } + s.octaveTreble).joinToString(" | ") { it.label })
 
 /**
- * The window behind the line. [onChange] changes the settings in force; [onClose] closes it. [suggestion] is what the
- * sampling suggests for the bass (OctaveSuggestion, 10 Nov 2026); [sampled] the sampling is done, so that with no
- * suggestion the window says what to sample for one.
+ * The window behind the line. [onChange] changes the settings in force; [onClose] closes it. From 10 Nov until 28 Dec 2026
+ * its title's row said which octave type the sampling suggested for the bass, with a chip to take it; it names none since
+ * (Peter, 28 Dec 2026, of 10:5 suggested on a small upright: "also stimmt unsere Bemessungsgrundlage nicht";
+ * OctaveSuggestion's own note says what was measured).
  */
 @Composable
 fun TuningInfoDialog(
@@ -66,8 +65,6 @@ fun TuningInfoDialog(
     onChange: ((TunerSettings) -> TunerSettings) -> Unit,
     onClose: () -> Unit,
     onStep: ((Int) -> Unit)? = null,
-    suggestion: OctaveSuggestion.Suggestion? = null,
-    sampled: Boolean = false,
 ) {
     // the widest region's choices lay out the heading's column; each region offers its own (30 Oct 2026)
     val octaves = widestOctaves
@@ -78,25 +75,7 @@ fun TuningInfoDialog(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(t(K.tuning_infoTitle), color = Color(Brand.WHITE), fontSize = 18.sp)
                 Spacer(Modifier.width(16.dp))
-                // the sampling's suggestion for the bass, beside the tuner's choice and never set by itself (Peter,
-                // 10 Nov 2026: "ein erfahrener Stimmer wird sich gegen unseren Vorschlag entscheiden"); its reason, in
-                // hertz between the sampled strings, behind the (i). In the title's row: the window had no row to spare
-                if (suggestion != null) {
-                    val inUse = s.octaveBass == suggestion.type && s.stretchPoints.none { it.midi < s.temperamentLowMidi && it.type != suggestion.type }
-                    val others = suggestion.hardestHz.filterKeys { it != suggestion.type }.entries.sortedBy { it.value }
-                        .joinToString(", ") { "${it.key.label}: ${num(it.value, 1)} Hz" }
-                    val short = t(K.tuning_suggestShort, suggestion.type.label)
-                    TextBlock(listOf(short), Modifier.weight(1f), size = 14.sp, minSize = 11.sp, color = Color(Brand.WHITE))
-                    InfoButton(short, t(K.tuning_suggest, suggestion.type.label, num(suggestion.hardestHz.getValue(suggestion.type), 1), others,
-                        num(OctaveSuggestion.LEVEL_DB, 0)))
-                    if (!inUse) Chip(t(K.tuning_suggestUse, suggestion.type.label), selected = false, enabled = true) { onChange { it.withBassOctave(suggestion.type) } }
-                    Spacer(Modifier.width(12.dp))
-                } else if (sampled) {
-                    val short = t(K.tuning_suggestNoneShort)
-                    TextBlock(listOf(short), Modifier.weight(1f), size = 14.sp, minSize = 11.sp, color = Color(Brand.WHITE_MUTED))
-                    InfoButton(short, t(K.tuning_suggestNone))
-                    Spacer(Modifier.width(12.dp))
-                } else Spacer(Modifier.weight(1f))
+                Spacer(Modifier.weight(1f))
                 Chip(t(K.app_done), selected = true, enabled = true, onClick = onClose)
             }
             // the way back, here where the sampling has just ended, until a note has been tuned (Peter, 9 Nov 2026)

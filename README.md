@@ -63,10 +63,12 @@ the quick start.
   "measured"; the key kept stands green on the keyboard. Above G6 a string's
   inharmonicity does not repeat from strike to strike, so the sampling stops
   there; the tuning does not.
-- **Suggests the bass's octave type from your sampling.** C1, C2 and C3
-  give it two octaves of the bass, and the window behind the tuning line
-  says which octave type they suggest, and why. One tap uses it; the choice
-  stays yours.
+- **The bass's octave type is yours.** A tuning starts on the six-point
+  stretch with 6:3 in the bass, and the sampling does not change it. On
+  grands over two metres long, experience favours 10:5 in the bass: choose it
+  under Octaves. (Up to 1.1.2 the app took a type suggested by the sampling.
+  Measured on ten pianos, that suggestion named 10:5 on every one, small
+  uprights included, and it was taken out.)
 - **Follows the key.** Strike a note and the screen is on it — the key is
   identified by fitting a string to what the microphone hears, not guessed
   from the loudest peak. Tap the note's name to choose a key by hand.
@@ -124,7 +126,8 @@ Since 0.9.0, in the next release:
 
 In 0.9.0:
 
-- **The bass's octave type, suggested by your sampling** (above).
+- **The bass's octave type, suggested by your sampling** (taken out after
+  1.1.2, above).
 - **The six-point stretch is where a new phone starts.**
 - **The strobe moves at the pin's pace in the treble** (above).
 - **The false-beat check has moved to Clavier Tuner Pro.**

@@ -1,8 +1,6 @@
 package at.clavierhaus.claviertuner.app
 
 import at.clavierhaus.claviertuner.ui.HomeHubItem
-import at.clavierhaus.claviertuner.settings.OctaveType
-import at.clavierhaus.claviertuner.tuning.OctaveSuggestion
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -262,12 +260,10 @@ class LayoutCheckTest {
         // the window behind the info line
         rule.mainClock.autoAdvance = true          // nothing moves behind a dialog, and its window draws only on a running clock
         // with the way back, the fullest it gets
-        // with the sampling's suggestion at its longest: the reason, both others' figures, and Use (10 Nov 2026)
-        val suggested = OctaveSuggestion.Suggestion(OctaveType.O10_5, mapOf(OctaveType.O4_2 to 11.65, OctaveType.O6_3 to 9.66, OctaveType.O10_5 to 3.30), 5, 33)
-        show("info") { TuningInfoDialog(model.settings.value, { ch -> model.update(ch) }, {}, onStep = {}, suggestion = suggested, sampled = true) }
+        show("info") { TuningInfoDialog(model.settings.value, { ch -> model.update(ch) }, {}, onStep = {}) }
         look(where, dir, "10-info", dialog = true)
         // the same window with the six places in it, its fullest
-        show("info six") { TuningInfoDialog(model.settings.value.withSixPoints(true), { ch -> model.update(ch) }, {}, onStep = {}, suggestion = suggested, sampled = true) }
+        show("info six") { TuningInfoDialog(model.settings.value.withSixPoints(true), { ch -> model.update(ch) }, {}, onStep = {}) }
         look(where, dir, "10-info-six", dialog = true)
         // the question before a new tuning replaces the one saved
         c.snapshot()?.let { saved ->

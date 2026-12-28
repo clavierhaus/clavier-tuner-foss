@@ -35,7 +35,6 @@ import at.clavierhaus.claviertuner.i18n.K
 import at.clavierhaus.claviertuner.i18n.Strings
 import at.clavierhaus.claviertuner.i18n.t
 import at.clavierhaus.claviertuner.TuningController
-import at.clavierhaus.claviertuner.tuning.OctaveSuggestion
 import at.clavierhaus.claviertuner.tuning.Notes
 import at.clavierhaus.claviertuner.tuning.TuningSession
 import at.clavierhaus.claviertuner.ui.DejaVuSerif
@@ -176,19 +175,10 @@ fun BasicHub(
     Corners(onSettings = onSettings, onHome = onHome, info = tuningInfoLine(cfg, a4),
         onInfo = if (onChangeSettings != null) ({ infoOpen = true }) else null)
     if (infoOpen && onChangeSettings != null) {
-        // what the sampling suggests for the bass (10 Nov 2026): from the sampled strings only, worked out when the window
-        // opens; a string tuned afterwards is not a sample (Rule 9)
-        val sampledDone = t != null && !t.sampling
-        val suggestion = remember(infoOpen, sampledDone, cfg.temperamentLowMidi) {
-            if (!sampledDone) null else controller.snapshot()?.let { snap ->
-                val keys = snap.basis?.keys
-                OctaveSuggestion.bass(snap.measurements.filter { keys == null || it.midi in keys }, cfg.temperamentLowMidi)
-            }
-        }
+        // the window names no octave type for the bass since 28 Dec 2026 (TuningInfoDialog)
         TuningInfoDialog(
             cfg, onChangeSettings, onClose = { infoOpen = false },
             onStep = if (t != null && !t.sampling && t.canStepBack) { n -> infoOpen = false; if (n == 1) controller.backToA4() else controller.backToSampling() } else null,
-            suggestion = suggestion, sampled = sampledDone,
         )
     }
     Box(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)) {

@@ -214,7 +214,7 @@ fun StartScreen(
                 }
             }
         }
-        if (open == "stretch") TuningInfoDialog(cfg, onChangeSettings, onClose = { open = null }, onStep = null, suggestion = null, sampled = false)
+        if (open == "stretch") TuningInfoDialog(cfg, onChangeSettings, onClose = { open = null }, onStep = null)
     }
 }
 

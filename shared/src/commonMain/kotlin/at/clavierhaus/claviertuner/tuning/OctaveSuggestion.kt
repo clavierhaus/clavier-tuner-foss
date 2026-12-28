@@ -22,6 +22,16 @@ import kotlin.math.abs
  * level: 20 dB to start (Peter's word, 10 Nov 2026), the first ear on it a tester's on a Yamaha b2 tuned to 6:3, who
  * heard the bass "about 4 cents too high" where its partials 10 and 5, 16-18 dB under each string's loudest, beat
  * 2.3-5.3 Hz (Pro STRETCH §23); at 12 dB the same strings suggest 6:3 from E2 up.
+ *
+ * No screen shows or takes it since 28 Dec 2026 (Peter: "10:5 kann bei einem kleinen Klavier einfach nicht passen, also
+ * stimmt unsere Bemessungsgrundlage nicht, wenn wir das vorschlagen und 6:3 als Alternative zur Verfügung steht"). From
+ * 22 Nov until that day the sampling's Done set the bass to it. Measured that day on 15 tables of 10 pianos, long grands
+ * to small uprights, on the twelve partials the app holds: at 20 dB it names 10:5 on every one. A type's figure, the
+ * fastest beat in hertz, is nearly always the top pair's, 12:6 (under 6:3 on 14 of the 15), and 10:5 is the type nearest
+ * to it, so the figure says the same of every piano. What tells the pianos apart it does not weigh, how far a type moves
+ * the string: in the two lowest octaves 10:5 stands the lower string of an octave 4-8 cents under 6:3 on the long grands
+ * and 16-23 cents on the uprights, where the loud pairs 2:1, 4:2 and 6:3 then stand 16-33 cents wide (Plus STRETCH §24a).
+ * The measure stays here as what it is; a suggestion comes back only on a better basis and on Peter's word.
  */
 object OctaveSuggestion {
     /** A partial's beat counts when it stands within this of its own string's loudest, dB. */

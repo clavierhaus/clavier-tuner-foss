@@ -597,7 +597,8 @@ data class TunerSettings(
 
     /**
      * These settings with the bass on [type] (10 Nov 2026, the sampling's suggestion taken, OctaveSuggestion): the bass's
-     * end and every place below the temperament octave; the widths and the treble stay as they are.
+     * end and every place below the temperament octave; the widths and the treble stay as they are. No screen calls it
+     * since 28 Dec 2026, when the suggestion left them (OctaveSuggestion).
      */
     fun withBassOctave(type: OctaveType): TunerSettings = copy(
         octaveBass = type,

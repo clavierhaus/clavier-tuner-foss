@@ -157,6 +157,9 @@ its words are in Pro's table; they stand here as the words it was given.*
 | Use 10:5 | *10:5 verwenden* | takes the suggestion; the type stays the tuner's |
 | No suggestion for the bass yet | *Noch kein Vorschlag für den Bass* | no two bass keys an octave apart sampled |
 
+*Retired 28 December 2026:* the app suggests no octave type any more, and these three lines left it with the
+suggestion. The bass's type is the tuner's choice under Octaves (*Oktaven*).
+
 ## 10. 21 November 2026 — French
 
 French became the third language of the screens without a French column here: the strings were translated

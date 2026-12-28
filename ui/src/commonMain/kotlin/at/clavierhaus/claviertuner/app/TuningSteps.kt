@@ -25,29 +25,27 @@ import at.clavierhaus.claviertuner.i18n.t
 import at.clavierhaus.claviertuner.settings.StretchPreset
 import at.clavierhaus.claviertuner.settings.OctaveType
 import at.clavierhaus.claviertuner.settings.TunerSettings
-import at.clavierhaus.claviertuner.tuning.OctaveSuggestion
 import at.clavierhaus.claviertuner.ui.Choices
 import at.clavierhaus.claviertuner.ui.DejaVuSerif
 import at.clavierhaus.claviertuner.ui.InfoButton
 import at.clavierhaus.claviertuner.ui.Stepper
 import at.clavierhaus.claviertuner.ui.TextBlock
 import at.clavierhaus.claviertuner.ui.WordButton
-import at.clavierhaus.claviertuner.ui.num
 
 /*
  * One tuning window for every step (Plus, 22 Nov 2026; in the free app since 23 Nov 2026, Peter: "the interface restructuring
  * is a winner. Please apply it to foss and Pro"). The edge, the work and the keyboard at the foot stay where they stand on
  * every step; a strip of the steps under the edge says where the tuner is, an earlier step one tap back.
  *
- * It measures nothing: the step strip says which step is drawn, and the octaves' work shows the settings in force and the
- * sampling's own suggestion for the bass (OctaveSuggestion, from the sampled strings only, Rule 9), as TuningInfoDialog
- * shows them, never set by itself.
+ * It measures nothing: the step strip says which step is drawn, and the octaves' work shows the settings in force, as
+ * TuningInfoDialog shows them. Until 28 Dec 2026 it also said which octave type the sampling suggested for the bass; no
+ * screen suggests one since (OctaveSuggestion's own note).
  */
 
 /**
  * The three steps, in order: A4, the sampling, the tuning. The octave types were a step of their own between the sampling
- * and the tuning until 22 Nov 2026, 14:11 (Peter: "One step less"): the sampling's suggestion is taken, and the octave types
- * open from the edge's Octaves.
+ * and the tuning until 22 Nov 2026, 14:11 (Peter: "One step less"): the octave types open from the edge's Octaves. From that
+ * day until 28 Dec 2026 the sampling's Done also set the bass to the suggested type; it changes none since (TunerApp).
  */
 internal const val STEP_A4 = 1
 internal const val STEP_SAMPLING = 2
@@ -80,18 +78,17 @@ internal fun FlowStepStrip(current: Int, back: (Int) -> Boolean, onStep: (Int) -
 }
 
 /**
- * The octave types' step: left, the regions or the six places with their types and widths; right, the sampling's
- * suggestion for the bass with its reason, the six-point switch, the temperament octave, and Start tuning.
+ * The octave types' step: left, the regions or the six places with their types and widths; right, the stretch's presets,
+ * the temperament octave, and Done.
  */
 @Composable
 internal fun OctavesWork(
     s: TunerSettings,
     onChange: ((TunerSettings) -> TunerSettings) -> Unit,
-    suggestion: OctaveSuggestion.Suggestion?,
     onStart: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val white = Color(Brand.WHITE); val muted = Color(Brand.WHITE_MUTED)
+    val white = Color(Brand.WHITE)
     Row(modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(Modifier.weight(0.6f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (s.hasPlaces) StretchPlaces(s, onChange) else {
@@ -104,26 +101,6 @@ internal fun OctavesWork(
             }
         }
         Column(Modifier.weight(0.4f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // the suggestion, strong and never set by itself (Peter, 10 Nov 2026): its reason in hertz behind the (i)
-            if (suggestion != null) {
-                val inUse = s.octaveBass == suggestion.type && s.stretchPoints.none { it.midi < s.temperamentLowMidi && it.type != suggestion.type }
-                val others = suggestion.hardestHz.filterKeys { it != suggestion.type }.entries.sortedBy { it.value }
-                    .joinToString(", ") { "${it.key.label}: ${num(it.value, 1)} Hz" }
-                // the words since the sampling's Done sets the suggestion (Plus, 22 Nov 2026, 14:18)
-                val short = t(K.octaves_suggestShort, suggestion.type.label)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextBlock(listOf(short), Modifier.weight(1f), size = 16.sp, minSize = 11.sp, color = Color(Brand.ORANGE))
-                    InfoButton(short, t(K.octaves_suggest, suggestion.type.label, num(suggestion.hardestHz.getValue(suggestion.type), 1), others,
-                        num(OctaveSuggestion.LEVEL_DB, 0)))
-                }
-                if (!inUse) Chip(t(K.tuning_suggestUse, suggestion.type.label), selected = false, enabled = true) { onChange { it.withBassOctave(suggestion.type) } }
-            } else {
-                val short = t(K.tuning_suggestNoneShort)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextBlock(listOf(short), Modifier.weight(1f), size = 14.sp, minSize = 11.sp, color = muted)
-                    InfoButton(short, t(K.tuning_suggestNone))
-                }
-            }
             // the presets in place of the six points' switch (23 Nov 2026): three points and six
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) { Choices(stretchPresetLabels(), StretchPreset.of(s).ordinal) { i -> onChange { StretchPreset.entries[i].applyTo(it) } } }

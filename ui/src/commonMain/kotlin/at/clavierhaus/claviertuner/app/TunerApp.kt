@@ -23,7 +23,6 @@ import at.clavierhaus.claviertuner.i18n.Strings
 import at.clavierhaus.claviertuner.persistence.SessionStore
 import at.clavierhaus.claviertuner.settings.SettingsModel
 import at.clavierhaus.claviertuner.settings.TunerSettings
-import at.clavierhaus.claviertuner.tuning.OctaveSuggestion
 import at.clavierhaus.claviertuner.ui.OnePicture
 import at.clavierhaus.claviertuner.ui.SettingsPage
 
@@ -174,23 +173,13 @@ fun TunerAppScreen(app: TunerApp, backHandler: @Composable (onBack: () -> Unit) 
             app.phone.systemBars(hidden = false, navigation = settings.showNavigationBar, status = settings.showStatusBar)
         }
         LaunchedEffect(screen) { app.screenShown(screen) }
-        // the sampling ended with Done: the bass takes the octave type the sampling suggests and the tuning starts (Plus,
-        // 22 Nov 2026, Peter: "We will simply choose what the app suggests. It's displayed in the tuning window and can then
-        // be changed by a tuner who wants it differently. One step less."). The suggestion is the sampled strings' own
-        // (OctaveSuggestion, Rule 9); none, and nothing is changed.
-        val samplingDoneCount by controller.samplingDone.collectAsState()
-        val seenSamplingDone = remember { mutableStateOf(samplingDoneCount) }
+        // The sampling's Done changes no octave type (Peter, 28 Dec 2026: "10:5 kann bei einem kleinen Klavier einfach nicht
+        // passen, also stimmt unsere Bemessungsgrundlage nicht, wenn wir das vorschlagen und 6:3 als Alternative zur Verfügung
+        // steht"). From 22 Nov until that day it set the bass to the type OctaveSuggestion named ("We will simply choose what the
+        // app suggests ... One step less"); measured, that was 10:5 on every piano, a long grand and a small upright alike
+        // (OctaveSuggestion's own note). The bass stays as it is set, 6:3 with the six points; 10:5 is the tuner's under Octaves.
         /** The octave types open in the tuning screen's work, from the edge's Octaves. */
         var octavesOpen by remember { mutableStateOf(false) }
-        LaunchedEffect(samplingDoneCount) {
-            if (samplingDoneCount == seenSamplingDone.value) return@LaunchedEffect
-            seenSamplingDone.value = samplingDoneCount
-            val snap = controller.snapshot() ?: return@LaunchedEffect
-            val keys = snap.basis?.keys
-            val suggested = OctaveSuggestion.bass(snap.measurements.filter { keys == null || it.midi in keys },
-                controller.settings.value.temperamentLowMidi) ?: return@LaunchedEffect
-            controller.changeInForce(settingsModel) { it.withBassOctave(suggested.type) }
-        }
         // where Settings opens: null = where it last was; the tuning screen asks for the stretch's page (tab 1)
         var settingsOpen by remember { mutableStateOf<Pair<Int, Int>?>(null) }
         fun openSettings(at: Pair<Int, Int>? = null) { settingsOpen = at; settingsFrom = screen; screen = "settings" }
