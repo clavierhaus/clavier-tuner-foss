@@ -12,6 +12,10 @@ reconstructed from the commit history that day.
   screens' tests, the APK, and the check that both phones carry one version number); the TestFlight build runs when it
   is chosen in Run workflow. From 30 Nov every push that changed code had built the iPhone app; with one tester and
   Android tested first, a build for each push served nobody. Nothing in the app changed.
+  ***Withdrawn the same morning, 09:44*** (Peter: "Nein, die foss Variante kostet uns nichts bei github"): every push
+  to `main` that changes code builds the iPhone app and uploads it to TestFlight again once Android is green, as since
+  30 Nov, and that build is the one sent on to Apple as the update. His word of that morning was about the apps whose
+  Mac minutes are billed; this repository is public and its minutes cost nothing. `build.yml` runs as before `5ca4662`.
 
 ## 1.1.3 -- 2026-12-29
 

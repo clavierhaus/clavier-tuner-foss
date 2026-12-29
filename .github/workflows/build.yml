@@ -8,8 +8,8 @@
 #            toolchain runs only on macOS, so this job runs on GitHub's macOS machines.
 #   ipa:     by hand only -- the iPhone app itself (iosApp/, the screens as one framework), built
 #            unsigned for a device and kept as a download: ClavierTuner.ipa, signed by whoever installs it.
-#   testflight: by hand only since 29 Dec 2026 (chosen in Run workflow), once android is green; from 30 Nov to that
-#            day also on every push to main that changed code -- the same app signed by Apple's
+#   testflight: on every push to main that changes code, once android is green (30 Nov 2026), or chosen in Run
+#            workflow -- the same app signed by Apple's
 #            automatic signing with the App Store Connect key and uploaded to TestFlight (8 Nov 2026, Peter:
 #            "let's work on getting it deployed on testflight"). Needs the repository's secrets APPLE_TEAM_ID,
 #            ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 (the .p8 file's text). After the upload scripts/testflight.py
@@ -176,17 +176,16 @@ jobs:
           path: iosApp/ClavierTuner.ipa
           retention-days: 14
 
-  # By hand only (Peter, 29 Dec 2026, asked whether the iPhone should be built on his word alone while he is its only
-  # tester: "Ja, im Moment ändern wir soviel, dass ich nur auf Android teste und eine iOS Version deutlich seltener
-  # benötigt wird. Wenn, dann sage ich es an bzw. starte selbst einen Lauf."): Run workflow with testflight chosen. A push
-  # starts the android job alone, which still refuses two version numbers. From 30 Nov to that day every push to main
-  # that changed code reached TestFlight once Android was green (Peter, 30 Nov 2026, 06:01: "We need to get this
-  # synchronized ... at every code push we do in Android foss"); on 29 Dec two runs of one morning had built the iPhone
-  # for a version number and for a release script. The build goes to the team's own testers only since 17 Dec 2026, the
-  # app being sold in the App Store (testflight-testers).
+  # every push to main that changes code reaches TestFlight once Android is green (Peter, 30 Nov 2026, 06:01: "We need to
+  # get this synchronized ... at every code push we do in Android foss"), to every tester since 13 Dec 2026, the external
+  # ones by Beta App Review (testflight-testers); to the team's own testers only since 17 Dec 2026, the app being sold in
+  # the App Store (testflight-testers). foss is public: GitHub's Mac costs nothing here. For one hour on 29 Dec 2026 this
+  # job ran by hand only (5ca4662), a misreading: Peter's word of that morning was about the apps whose Mac minutes are
+  # billed (09:44: "die foss Variante kostet uns nichts bei github"), and the push's build is the one sent on to Apple as
+  # the update
   testflight:
     needs: android
-    if: github.event_name == 'workflow_dispatch' && inputs.testflight && inputs.notes_for_build == ''
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.testflight && inputs.notes_for_build == '')
     runs-on: macos-latest
     # the archive and the upload only; the wait for Apple's processing is the next job's, on Linux (18 Nov 2026: 0.10.0
     # waited 45 minutes here for a build Apple processed in about an hour, and failed)
