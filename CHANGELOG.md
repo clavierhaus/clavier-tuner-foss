@@ -16,6 +16,16 @@ Store held 1.1.0 that day (its own record, read 29 Dec 2026), released on 22 Dec
 strobe's choices, whole again since 23 Dec. Notes for Play and F-Droid in English, German and French
 (changelogs/29.txt). The testers' notes no longer carry 0.12.0's line that Done sets the bass.
 
+### 2026-12-29
+- **A release writes the iPhone's number with Android's** (Peter, asked whether `release-fdroid.sh` should do so: "Ja,
+  das macht es konsistenter"). The releases of 22 and 26 Dec wrote `versionName` and `versionCode` alone; the iPhone's
+  `MARKETING_VERSION` and the first line of its TestFlight notes stayed behind, and with two numbers `build.yml` built
+  nothing for TestFlight until someone noticed. The script now sets both to the version it releases, bumped by itself
+  or staged before, and stops if it cannot. The App Store's What's New (`release_notes.txt`) is left alone: its first
+  line keeps stopping `appstore.py` until that text is written for the version. Checked on copies: the tree as it
+  stood before the release of 1.1.2 comes out with one number on both phones, today's staged tree is not changed, and
+  a project file without the line stops the run. Nothing in the app changed.
+
 ### 2026-12-28
 - **The app suggests no octave type for the bass any more, and Done in the sampling no longer sets one** (Peter, after
   a tester's small upright was given 10:5 and sounded right only on 6:3: "10:5 kann bei einem kleinen Klavier einfach
