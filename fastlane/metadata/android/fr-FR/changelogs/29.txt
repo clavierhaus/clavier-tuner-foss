@@ -1,0 +1,1 @@
+1.1.3 : Terminé dans la mesure ne change plus le type d’octave des basses, et l’application n’en propose plus. Mesurée sur dix pianos, la proposition donnait 10:5 sur chacun, petits pianos droits compris. Les basses restent en 6:3 avec les six points ; sur les pianos à queue de plus de deux mètres, l’expérience plaide pour 10:5, à choisir sous Octaves.

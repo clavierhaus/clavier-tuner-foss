@@ -1,0 +1,1 @@
+1.1.3: Fertig im Vermessen ändert den Oktavtyp des Basses nicht mehr, und die App schlägt keinen mehr vor. An zehn Klavieren nachgemessen, nannte der Vorschlag auf jedem 10:5, auch auf kleinen Klavieren. Der Bass bleibt mit den sechs Punkten auf 6:3; auf Flügeln über zwei Meter Länge spricht die Erfahrung für 10:5, zu wählen unter Oktaven.

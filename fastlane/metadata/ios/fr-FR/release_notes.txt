@@ -1,8 +1,6 @@
-1.1.1
-Le stroboscope avance désormais au battement de la corde.
+1.1.3
+Les basses restent comme vous les réglez.
 
-- Chaque bande montre le battement de son partiel : plus le partiel est aigu, plus sa bande avance vite. Les barres ont la même taille dans chaque bande. Sur la cible, chaque bande s’arrête.
-- Attente après la frappe : une corde sonne un peu plus haut juste après la frappe que lorsqu’elle continue de sonner. − et + à côté de la note règlent combien de temps le stroboscope attend, par pas de 0,05 s. Augmentez la durée jusqu’à ce que le stroboscope ne le montre plus.
-- L’écran d’accord sans les trois étapes en haut, le stroboscope plus haut d’autant. Réglages › App › Écran d’accord masque ce dont vous n’avez pas besoin.
-- L’aide explique le stroboscope et l’attente.
-- Une nouvelle icône : le stroboscope sur une octave de piano.
+- Terminé dans la mesure ne change plus le type d’octave des basses, et l’application n’en propose plus. Les basses restent en 6:3 ; sur les pianos à queue de plus de deux mètres, l’expérience plaide pour 10:5, à choisir sous Octaves.
+- Le choix du stroboscope : sur les touches où le stroboscope avance au rythme de la cheville, « Tous les partiels » était coupé. Il est de nouveau accessible.
+- L’aide dit où se règle le type d’octave des basses.

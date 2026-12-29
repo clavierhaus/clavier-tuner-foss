@@ -1,0 +1,1 @@
+1.1.3: Done in the sampling no longer changes the bass's octave type, and the app no longer suggests one. Measured on ten pianos, the suggestion named 10:5 on every one, small uprights included. The bass stays on 6:3 with the six points; on grands over two metres long, experience favours 10:5, which you choose under Octaves.

@@ -1,6 +1,6 @@
-1.1.1
+1.1.3
 
-Neu in diesem Build
+Neu in 1.1.3
 - Fertig im Vermessen ändert den Oktavtyp des Basses nicht mehr, und die App schlägt keinen mehr vor. An zehn Klavieren nachgemessen, nannte der Vorschlag auf jedem 10:5, auch auf kleinen Klavieren. Der Bass bleibt mit den sechs Punkten auf 6:3; auf Flügeln über zwei Meter Länge spricht die Erfahrung für 10:5, zu wählen unter Oktaven.
 
 Neu in 1.1.1
@@ -8,6 +8,7 @@ Neu in 1.1.1
 - Neben dem Ton auf dem Stimmbildschirm stellen − und + ein, wie lange der Strobe nach einem Anschlag wartet, in Schritten von 0,05 s. Erhöhen, bis der Strobe das Absinken der Tonhöhe gleich nach dem Anschlag nicht mehr zeigt.
 - Der Stimmbildschirm ohne die drei Schritte, der Strobe um ihren Platz höher. Einstellungen › App › Stimmbildschirm schaltet aus, was Sie nicht brauchen: A4, die Oktavtypen, die Wahl des Strobes, die Zeilen unter dem Ton samt ihrem Feld und − und + des Wartens.
 - Die Hilfe sagt, wie der Strobe läuft und wozu das Warten dient.
+- In der Auswahl des Strobes ist „Alle Teiltöne“ nicht mehr abgeschnitten, wo der Strobe im Tempo des Stimmwirbels läuft.
 
 Neu in 1.0.3
 - Ein neues App-Symbol: der Strobe über einer Klavieroktave von C bis H, dazwischen der Name.
@@ -32,7 +33,6 @@ Neu in 0.12.0
 Geändert
 - Einstellungen als eine Liste je Reiter: Stimmen, Spreizung, Klavier, App, Erweitert, Hilfe, Über.
 - Hilfe gegliedert: ein Schnellstart in fünf Zeilen, darunter A4, das Vermessen, die Oktavtypen und der Stimmbildschirm; dann was jede Einstellung tut.
-- Fertig beim Vermessen setzt den Bass auf den Oktavtyp, den Ihre vermessenen Saiten nahelegen, und die Stimmung beginnt.
 
 Bitte ausprobieren
 - Ein Vermessen mit den acht Tasten, dann eine ganze Stimmung über die neuen Bildschirme: A4, Vermessen, Stimmen. Steht jeder Schritt, wo Sie ihn erwarten, und führt ein Tippen auf einen früheren Schritt zurück?

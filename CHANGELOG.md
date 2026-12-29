@@ -5,7 +5,16 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
-## After 1.1.2, not released
+## 1.1.3 -- 2026-12-29
+
+Staged in the session as 1.1.3 (code 29) on 29 Dec 2026, on Peter's word of 28 Dec, 21:29: asked whether the change
+below should be prepared as 1.1.3, the released 1.1.2 still setting the bass at Done, "Ja, es muss unbedingt im Bereich
+Stimmen 100%ige Übereinstimmung mit foss geben". For the tuner: Done in the sampling leaves the bass's octave type as
+it is set, 6:3 with the six points, and the app suggests none; 10:5 is his choice under Octaves. The iPhone's version
+and what its testers read say 1.1.3 with Android; they had stood at 1.1.1 since the release of 1.1.2 (below). The App
+Store held 1.1.0 that day (its own record, read 29 Dec 2026), released on 22 Dec, so its What's New also names the
+strobe's choices, whole again since 23 Dec. Notes for Play and F-Droid in English, German and French
+(changelogs/29.txt). The testers' notes no longer carry 0.12.0's line that Done sets the bass.
 
 ### 2026-12-28
 - **The app suggests no octave type for the bass any more, and Done in the sampling no longer sets one** (Peter, after
@@ -22,6 +31,17 @@ reconstructed from the commit history that day.
   lines on its eight keys and on Done, and the third section of Octave types and stretch (now "The bass"), in English,
   German and French. The store texts no longer say that the sampling suggests the bass's type. The measure itself
   (`OctaveSuggestion`) stays in the engine, called by no screen. Not compiled in the session.
+
+## 1.1.2 -- 2026-12-26
+
+Released from the X1 on 26 Dec 2026, 21:40, as 1.1.2 (code 28), its note the release script's own "Bug fixes and
+improvements.". Written here on 29 Dec 2026 from the commits; the release wrote no section. It held what had changed
+since 1.1.1: the progress keyboard without the caption above its keys (22 Dec); the strobe's window without the line on
+the pin's pace, which had cut off its third choice, All partials, on a key where that pace applies (23 Dec); a place at
+the right end of the stripped tuning screen's row for what an edition draws there, empty in the open source app
+(23 Dec); and the ready APKs leaving the GitHub releases once F-Droid publishes their version (26 Dec). As on 22 Dec the
+release wrote Android's number alone: the iPhone stayed at 1.1.1, and with two numbers no push's build reached
+TestFlight until 1.1.3 was staged.
 
 ## 1.1.1 -- 2026-12-22
 
