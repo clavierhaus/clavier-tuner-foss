@@ -30,7 +30,7 @@ Binaries: https://github.com/clavierhaus/clavier-tuner-foss/releases/download/v%
 Builds:
   - versionName: 1.1.3
     versionCode: 29
-    commit: 7f5f82d912f0ac0d13adbbcc1d6f528daf85f22a
+    commit: 6bc612dced92718f2b00b373d0d608657b7b546c
     subdir: androidApp
     gradle:
       - 'yes'       # the string, quoted: a bare yes is a YAML boolean and F-Droid's schema refuses it
