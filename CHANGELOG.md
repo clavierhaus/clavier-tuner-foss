@@ -5,6 +5,14 @@ day the change was made at the instrument or on the recordings; commits
 carry the detail. Kept from 27 September 2026 on; the earlier entries were
 reconstructed from the commit history that day.
 
+## Unreleased
+
+### 2026-12-29
+- **The iPhone is built on Peter's word only.** A push to `main` starts the Android checks alone (the core suite, the
+  screens' tests, the APK, and the check that both phones carry one version number); the TestFlight build runs when it
+  is chosen in Run workflow. From 30 Nov every push that changed code had built the iPhone app; with one tester and
+  Android tested first, a build for each push served nobody. Nothing in the app changed.
+
 ## 1.1.3 -- 2026-12-29
 
 Staged in the session as 1.1.3 (code 29) on 29 Dec 2026, on Peter's word of 28 Dec, 21:29: asked whether the change
