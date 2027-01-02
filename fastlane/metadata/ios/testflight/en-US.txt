@@ -30,12 +30,5 @@ New in 0.13.0 (under About, the version names the commit this build came from)
 - From C#6 to the top the strobe, as on every other key.
 - The strobe's choices close with the X in their corner or a tap anywhere outside them.
 
-New in 0.12.0
-- A new way through a tuning. A4 and the sampling are on one start screen: the edge across the top (A4, Temperament, Octaves, the samples), the three steps under it, the whole keyboard at the foot with the next key to sample dotted and named. The tuning screen has the same edge (A4, Octaves, Strobe) and the keyboard at the foot with the keys tuned in green; Progress is gone.
-
-Changed
-- Settings as one list per tab: Tuning, Stretch, Piano, App, Advanced, Help, About.
-- Help nested: a five-line Quick start with A4, the sampling, the octave types and the tuning screen under it; then what each setting does.
-
 Please try
 - A sampling with the eight keys, then a whole tuning through the new screens: A4, sampling, tuning. Does every step stay where you expect it, and does a tap on an earlier step take you back?

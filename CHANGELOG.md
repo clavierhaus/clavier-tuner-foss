@@ -33,6 +33,12 @@ version. Released from the X1 with `./scripts/release-fdroid.sh --version 1.1.4`
   German and French. Tests: `SettingsTest.bassOnTenFiveIsOffUntilTurnedOnAndChangesTheBassAlone` and
   `StretchPlacesTest.theBassSwitchIsOffUntilTurnedOnAndSetsTheBassAlone`. Not compiled in the session, and the
   layout check has not drawn it: unverified until the X1 or GitHub builds it.
+- **The testers' notes fit TestFlight again.** The German notes stood at 4093 characters with the lines for 1.1.4;
+  TestFlight takes 4000 (`testflight.py`). The run of the commit above built the iPhone app and uploaded it (1.1.4,
+  build 1281), then stopped at the notes: that build has no What to Test and was not given to the testers. The oldest
+  blocks, New in 0.12.0 and Changed, are out of both languages (German 3419 characters, English 3109, counted by the
+  script's own function); the build of this push carries the notes. The length is now counted in the session before
+  a push that touches the notes.
 
 ### 2026-12-29
 - **The iPhone is built on Peter's word only.** A push to `main` starts the Android checks alone (the core suite, the
