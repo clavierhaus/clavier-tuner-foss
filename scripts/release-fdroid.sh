@@ -14,8 +14,8 @@
 #   0. preflight: clean tree on main in sync with origin, gh authenticated, the signing key,
 #      apksigner 34, the helpers present and the recipe appender self-checked on a copy, the
 #      fdroiddata clone beside the repository; the engine gate (the core tests on the JVM).
-#   1. bump versionCode/versionName, and with them the iPhone's version and the first line of its
-#      TestFlight notes; roll CHANGELOG, write the fastlane changelog, commit, push.
+#   1. bump versionCode/versionName, and with them the iPhone's version; roll CHANGELOG, write the
+#      fastlane changelog, commit, push.
 #   2. the REPRODUCIBILITY PROOF on the bump commit -- scripts/verify-reproducible.sh builds it
 #      twice in independent worktrees; the unsigned APKs must be byte-identical. No proof, no
 #      release. Then scripts/release.sh: tag, the same build again (refused unless its bytes
@@ -186,20 +186,15 @@ if [ "$RESUME" -eq 0 ]; then
     sed -i "s/versionCode = $CUR_CODE/versionCode = $NEW_CODE/" "$GRADLE"
     sed -i "s/versionName = \"$CUR_NAME\"/versionName = \"$VERSION\"/" "$GRADLE"
   fi
-  # One version on both phones (Peter, 29 Dec 2026, "das macht es konsistenter"): the iPhone's version and the first line
-  # of what its testers read follow the number, bumped here or staged before. The releases of 22 and 26 Dec 2026 wrote
-  # Android's number alone; the iPhone stayed behind, and build.yml builds nothing for TestFlight while the two differ.
+  # One version on both phones (Peter, 29 Dec 2026, "das macht es konsistenter"): the iPhone's version follows the number,
+  # bumped here or staged before. The releases of 22 and 26 Dec 2026 wrote Android's number alone; the iPhone stayed
+  # behind, and build.yml builds nothing while the two differ. Until 2 Jan 2027 the first line of the testers' notes was
+  # set here too; the open source app has no testers' notes since.
   # The App Store's What's New (fastlane/metadata/ios/<locale>/release_notes.txt) is left as it is on purpose: its first
   # line stops appstore.py until that text is written for this version, so that no old text is sent to Apple.
   sed -i "s/^\( *MARKETING_VERSION: \)\"[^\"]*\"/\1\"$VERSION\"/" "$IOS_PROJECT"
   IOS_NOW="$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' "$IOS_PROJECT")"
   [ "$IOS_NOW" = "$VERSION" ] || die "$IOS_PROJECT says '${IOS_NOW:-nothing}' after the bump, not $VERSION: its MARKETING_VERSION line was not found"
-  for f in fastlane/metadata/ios/testflight/*.txt; do
-    if [ -f "$f" ]; then
-      sed -i "1s/.*/$VERSION/" "$f"
-      [ "$(head -n1 "$f")" = "$VERSION" ] || die "$f: its first line could not be set to $VERSION (an empty file?)"
-    fi
-  done
   # the changelog's Unreleased becomes this version (also for a tree staged at it, as 0.1.0 is)
   grep -q "^## $VERSION" CHANGELOG.md || sed -i "s/^## Unreleased/## Unreleased\n\n## $VERSION -- $(date +%Y-%m-%d)/" CHANGELOG.md
   mkdir -p fastlane/metadata/android/en-US/changelogs

@@ -17,6 +17,20 @@ read that day: its What's New is written against 1.1.3 and says how the bass beh
 version. Released from the X1 with `./scripts/release-fdroid.sh --version 1.1.4`.
 
 ### 2027-01-02
+- **No testers on TestFlight any more; the upload to Apple stays** (Peter, 10:38: "Wieso haben wur überhaupt noch
+  Testflight für foss? Die app it regulär im App store zu erwerben."; 10:41: "Ich she keinen Grund mehr dafür, etwas
+  kostenlos anzubieten, wenn wir im App Store die App verkaufen. Gut, dann ist der Upload noch verfügbar, aber es gibt
+  außer mir keine Tester mehr."). A push to `main` that changes code still builds the iPhone app and uploads it once
+  Android is green: the App Store's version takes its build from there (`appstore.py`). Nothing follows the upload. Gone:
+  `build.yml`'s jobs `testflight-testers` and `testflight-notes` with the input `notes_for_build`,
+  `testflight-catchup.yml`, `scripts/release-ios.sh`, and the testers' notes (`fastlane/metadata/ios/testflight/`). The
+  check of one version on both phones compares Android's `versionName` with the iPhone's `MARKETING_VERSION`, and
+  `release-fdroid.sh` no longer sets a note's first line. The input `test_ended` went with them: its build told the
+  public testers on 17 Dec that the test was over, reaches nobody now, and must never be attached to an App Store
+  version; the app's own code for it is untouched and the flag is passed empty, as every push has passed it.
+  `scripts/testflight.py` stays, `appstore.py` importing it and an edition's own release scripts calling it, and
+  `testflight_ready.py` beside it. The last run of the old step (53277972697) ended green: build 1282 of 1.1.4 went to
+  the team's own testers with its notes; build 1281 lies at Apple without. Nothing in the app changed.
 - **Bass on 10:5 (grands over 200 cm): a switch where the octave types are set** (Peter, 09:42: the bass stays on 6:3,
   "aber vielleicht wieder den Switch mit Flügel >200cm aund 10:5 als Empfehlung dafür angeben"; 09:47, to the switch
   as it is built here: "Ja"). It stands under Octaves, in the window of the A4 and sampling pages beside the six

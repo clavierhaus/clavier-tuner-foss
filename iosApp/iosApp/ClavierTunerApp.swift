@@ -13,7 +13,8 @@ struct TunerView: UIViewControllerRepresentable {
 
 // The end of the public test (Peter, 15 Dec 2026, the evening Apple approved the app: "distribute a foss version to
 // testflight that effectively shuts the app down"). Two things must both hold, or the tuner runs as ever: the build was
-// made as the test's last (ClavierTestEnded, set by build.yml's test_ended for that one build), and this copy came from
+// made as the test's last (ClavierTestEnded, set by build.yml's test_ended for that one build, 1242 of 17 Dec 2026; the
+// workflow has no such input since 2 Jan 2027, so no later build sets it), and this copy came from
 // TestFlight, whose receipt is named sandboxReceipt. A copy bought in the App Store never shows this, whatever its build.
 // The words are here and not in the app's table because the tuner, which holds the table, is not started.
 enum TestEnded {

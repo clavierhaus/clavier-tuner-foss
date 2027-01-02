@@ -322,7 +322,8 @@ def main():
     builds = asc.ok("GET", "/v1/builds", {"filter[app]": app["id"], "filter[preReleaseVersion.version]": version,
                                          "filter[processingState]": "VALID", "sort": "-uploadedDate", "limit": 1})["data"]
     if not builds:
-        sys.exit(f"  x  no processed build of {version} on TestFlight: run ./scripts/release-ios.sh first")
+        sys.exit(f"  x  no processed build of {version} at Apple: a push to main that changes code builds and uploads one "
+                 "(build.yml's testflight job), and Apple needs a while to process it")
     b = builds[0]
     asc.ok("PATCH", f"/v1/appStoreVersions/{v['id']}/relationships/build", data={"data": {"type": "builds", "id": b["id"]}})
     ok(f"build {b['attributes']['version']} attached")

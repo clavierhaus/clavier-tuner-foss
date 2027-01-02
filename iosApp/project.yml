@@ -33,9 +33,10 @@ targets:
         # (30 Nov 2026); build.yml passes it, a build without it shows the version alone
         ClavierCommit: "$(CLAVIER_COMMIT)"
         # the one build that ends the public test (Peter, 15 Dec 2026, the app approved for the App Store that evening:
-        # "distribute a foss version to testflight that effectively shuts the app down"): build.yml's test_ended passes
-        # YES, and the app, installed from TestFlight, then shows where it is sold instead of the tuner
-        # (ClavierTunerApp.swift). Every other build leaves it empty.
+        # "distribute a foss version to testflight that effectively shuts the app down"): build.yml's test_ended passed
+        # YES for it on 17 Dec 2026 (build 1242), and the app, installed from TestFlight, then shows where it is sold
+        # instead of the tuner (ClavierTunerApp.swift). Every other build leaves it empty, and build.yml has no way to
+        # set it since 2 Jan 2027, when the app's last testers went.
         ClavierTestEnded: "$(CLAVIER_TEST_ENDED)"
         NSMicrophoneUsageDescription: "Clavier Tuner listens to the string you strike to measure it. Nothing is recorded or sent."
         UILaunchScreen: {}

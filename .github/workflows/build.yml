@@ -12,12 +12,12 @@
 #            workflow -- the same app signed by Apple's
 #            automatic signing with the App Store Connect key and uploaded to TestFlight (8 Nov 2026, Peter:
 #            "let's work on getting it deployed on testflight"). Needs the repository's secrets APPLE_TEAM_ID,
-#            ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 (the .p8 file's text). After the upload scripts/testflight.py
-#            writes What to Test from fastlane/metadata/ios/testflight/ and gives the build to every tester group, the
-#            external ones by Beta App Review (since 13 Dec 2026 for a push's build too). Since 18 Nov 2026 the Mac only
-#            builds and uploads; the wait for Apple's processing, the notes and the testers are testflight-testers' on
-#            Linux, and ipa is left out when TestFlight is chosen. testflight-catchup.yml submits, every hour, the
-#            newest build Apple could not take into review while another was there.
+#            ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 (the .p8 file's text). The upload is how a build reaches
+#            Apple at all: the App Store's version takes its build from there (scripts/appstore.py). Nothing follows
+#            it since 2 Jan 2027 (Peter, of the app being sold in the App Store: "Gut, dann ist der Upload noch
+#            verfügbar, aber es gibt außer mir keine Tester mehr"): no What to Test is written and no run gives a
+#            build to a tester group. Until that day the jobs testflight-testers and testflight-notes did, and
+#            testflight-catchup.yml submitted a build to Beta App Review. ipa is left out when TestFlight is chosen.
 #
 # Why by hand (Peter, 2 Nov 2026): "only when I decide that a new version needs to be churned out and
 # that will only happen after I test android". The same rule as Pro's, whose free allowance the two
@@ -37,14 +37,6 @@ on:
         description: "Also sign the iPhone app and upload it to TestFlight"
         type: boolean
         default: false
-      test_ended:
-        description: "With testflight: the build that ends the public test. Installed from TestFlight it shows the App Store's link in place of the tuner. Never for the App Store."
-        type: boolean
-        default: false
-      notes_for_build:
-        description: "Only the notes and the testers, for a build already on TestFlight (its number); nothing is built"
-        type: string
-        default: ""
 
 # a push cancels an earlier push's run, never a run started by hand: a TestFlight upload must not be cut off by a
 # session pushing a text in the middle of it (10 Nov 2026)
@@ -54,23 +46,18 @@ concurrency:
 
 jobs:
   android:
-    if: github.event_name != 'workflow_dispatch' || inputs.notes_for_build == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       # one version on both phones (Peter, 30 Nov 2026, 05:57: "There needs to be full code and feature parity between
-      # Android foss and iOS testflight"): Android's versionName, the iPhone's MARKETING_VERSION and the first line of
-      # every TestFlight note are one number, or nothing is built
+      # Android foss and iOS testflight"): Android's versionName and the iPhone's MARKETING_VERSION are one number, or
+      # nothing is built. Until 2 Jan 2027 the first line of the testers' notes was a third; there are none since
       - name: One version on both phones
         run: |
           v="$(sed -n 's/.*versionName = "\(.*\)"/\1/p' androidApp/build.gradle.kts)"
           i="$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' iosApp/project.yml)"
           test -n "$v" && test "$v" = "$i" || { echo "Android says '$v', the iPhone '$i' (iosApp/project.yml)"; exit 1; }
-          for f in fastlane/metadata/ios/testflight/*.txt; do
-            h="$(head -n1 "$f" | tr -d '\r' | sed 's/[[:space:]]*$//')"
-            test "$h" = "$v" || { echo "$f is for '$h', the app is $v: write its notes first"; exit 1; }
-          done
           echo "$v on Android and the iPhone"
       - uses: actions/setup-java@v4
         with:
@@ -100,7 +87,7 @@ jobs:
             ui/build/reports/tests
 
   ios:
-    if: github.event_name == 'workflow_dispatch' && inputs.notes_for_build == ''
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
@@ -133,7 +120,7 @@ jobs:
 
   ipa:
     # not with a TestFlight upload, which builds the same app signed (18 Nov 2026: three Mac jobs for one release)
-    if: github.event_name == 'workflow_dispatch' && !inputs.testflight && inputs.notes_for_build == ''
+    if: github.event_name == 'workflow_dispatch' && !inputs.testflight
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
@@ -176,19 +163,20 @@ jobs:
           path: iosApp/ClavierTuner.ipa
           retention-days: 14
 
-  # every push to main that changes code reaches TestFlight once Android is green (Peter, 30 Nov 2026, 06:01: "We need to
-  # get this synchronized ... at every code push we do in Android foss"), to every tester since 13 Dec 2026, the external
-  # ones by Beta App Review (testflight-testers); to the team's own testers only since 17 Dec 2026, the app being sold in
-  # the App Store (testflight-testers). foss is public: GitHub's Mac costs nothing here. For one hour on 29 Dec 2026 this
+  # every push to main that changes code is built for the iPhone and uploaded to Apple once Android is green (Peter,
+  # 30 Nov 2026, 06:01: "We need to get this synchronized ... at every code push we do in Android foss"). It went to
+  # every tester from 13 Dec 2026, to the team's own only from 17 Dec, the app being sold in the App Store, and goes to
+  # none since 2 Jan 2027: the upload alone is left. foss is public: GitHub's Mac costs nothing here. For one hour on
+  # 29 Dec 2026 this
   # job ran by hand only (5ca4662), a misreading: Peter's word of that morning was about the apps whose Mac minutes are
   # billed (09:44: "die foss Variante kostet uns nichts bei github"), and the push's build is the one sent on to Apple as
   # the update
   testflight:
     needs: android
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.testflight && inputs.notes_for_build == '')
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.testflight)
     runs-on: macos-latest
-    # the archive and the upload only; the wait for Apple's processing is the next job's, on Linux (18 Nov 2026: 0.10.0
-    # waited 45 minutes here for a build Apple processed in about an hour, and failed)
+    # the archive and the upload only; nothing here waits for Apple's processing (18 Nov 2026: 0.10.0 waited 45 minutes
+    # here for a build Apple processed in about an hour, and failed)
     timeout-minutes: 60
     outputs:
       build: ${{ steps.archive.outputs.build }}
@@ -245,7 +233,7 @@ jobs:
             -destination 'generic/platform=iOS' -archivePath build/ClavierTuner.xcarchive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" CODE_SIGN_STYLE=Automatic \
             DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$BUILD" \
-            CLAVIER_COMMIT="$COMMIT" CLAVIER_TEST_ENDED="${{ (github.event_name == 'workflow_dispatch' && inputs.test_ended) && 'YES' || '' }}" archive
+            CLAVIER_COMMIT="$COMMIT" CLAVIER_TEST_ENDED="" archive
       - name: Signed for the App Store and uploaded to TestFlight
         run: |
           cd iosApp
@@ -264,68 +252,6 @@ jobs:
             -exportPath build/export -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
-      - name: The key removed
-        if: always()
-        run: rm -rf "$RUNNER_TEMP/keys"
-
-  # what the testers read, and the build to them (Peter, 10 Nov 2026: "Could you do this as a release-ios.sh in foss as
-  # soon as new things happen?"); the notes' first line must be this version, or nothing is sent. On Linux, after the
-  # upload: Apple's processing took about an hour for 0.10.0 (18 Nov 2026), and a Mac waiting for it is a Mac paid for
-  # doing nothing
-  testflight-testers:
-    needs: testflight
-    runs-on: ubuntu-latest
-    timeout-minutes: 100
-    env:
-      KEY_ID: ${{ secrets.ASC_KEY_ID }}
-      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
-      BUILD: ${{ needs.testflight.outputs.build }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: The App Store Connect key, for this run only
-        run: |
-          mkdir -p "$RUNNER_TEMP/keys"
-          printf '%s' "${{ secrets.ASC_KEY_P8 }}" > "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
-      # every build to every tester, the external ones by Beta App Review (Peter, 13 Dec 2026, 13:10: "Whenever I do a run
-      # either on github or codemagic, a new app release needs to be available as update on testflight"); until that day a
-      # push's build went to the team's own testers only and the external ones waited for release-ios.sh. A build Apple
-      # cannot take into review yet, another being there, is submitted by testflight-catchup.yml once that review is done.
-      # Since 17 Dec 2026 the app is sold in the App Store and the public test is over (Peter, 15 Dec 2026: "I want to keep
-      # testflight for every version. In two days distribute a foss version to testflight that effectively shuts the app
-      # down."): a build goes to the team's own testers only, no external group and no Beta App Review. The one build that
-      # tells the public testers so, a run by hand with test_ended, still goes to every group
-      - name: What to Test, and the build to the testers
-        run: |
-          python3 scripts/testflight.py --key "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" --key-id "$KEY_ID" --issuer "$ISSUER" \
-            --bundle-id at.clavierhaus.claviertuner --build "$BUILD" --notes fastlane/metadata/ios/testflight --wait 90 \
-            --version "$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' iosApp/project.yml)" \
-            ${{ !(github.event_name == 'workflow_dispatch' && inputs.test_ended) && '--internal-only' || '' }}
-      - name: The key removed
-        if: always()
-        run: rm -rf "$RUNNER_TEMP/keys"
-
-  # What to Test and the testers for a build already uploaded, without building it again (10 Nov 2026: build 175 was
-  # uploaded and processed, and its notes were refused for a wrong attribute name); on Linux, no Mac minutes
-  testflight-notes:
-    if: github.event_name == 'workflow_dispatch' && inputs.notes_for_build != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      KEY_ID: ${{ secrets.ASC_KEY_ID }}
-      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
-      BUILD: ${{ inputs.notes_for_build }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: The App Store Connect key, for this run only
-        run: |
-          test -n "$KEY_ID" && test -n "$ISSUER" && test -n "${{ secrets.ASC_KEY_P8 }}" || { echo "missing App Store Connect secret"; exit 1; }
-          mkdir -p "$RUNNER_TEMP/keys"
-          printf '%s' "${{ secrets.ASC_KEY_P8 }}" > "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
-      - name: What to Test, and the build to the testers
-        run: |
-          python3 scripts/testflight.py --key "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" --key-id "$KEY_ID" --issuer "$ISSUER" \
-            --bundle-id at.clavierhaus.claviertuner --build "$BUILD" --notes fastlane/metadata/ios/testflight --wait 10 \
-            --version "$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' iosApp/project.yml)"
       - name: The key removed
         if: always()
         run: rm -rf "$RUNNER_TEMP/keys"

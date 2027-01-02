@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """testflight_ready.py -- is App Store Connect ready for an upload, before the Mac is started?
 
-Run by release-ios.sh on the X1 before it starts the build (Peter, 22 Nov 2026, 22:12, after build 104 was built, uploaded and
+Run by a release-ios script on the X1 before it starts the build (this repository's own until 2 Jan 2027, an edition's
+since, from its copy of this repository; Peter, 22 Nov 2026, 22:12, after build 104 was built, uploaded and
 processed and only then refused for external testing by a missing Beta App Description: "Shit like that burns my money").
 It measures nothing and changes nothing: it reads App Store Connect with the same key the jobs use and says, by name, every
 field Apple will refuse the build for, so a missing one costs no Mac minute.

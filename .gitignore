@@ -19,5 +19,5 @@ iosApp/Payload/
 iosApp/*.ipa
 
 # Python leaves its byte code beside a script another imports (testflight_ready.py and appstore.py import testflight.py):
-# never ours to commit, and release-ios.sh refuses a working tree that shows it (7 Dec 2026)
+# never ours to commit (7 Dec 2026, when release-ios.sh, gone since 2 Jan 2027, refused a working tree that showed it)
 __pycache__/

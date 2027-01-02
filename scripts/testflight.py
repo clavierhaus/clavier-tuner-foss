@@ -3,7 +3,9 @@
 
 Run by the testflight job of .github/workflows/build.yml after the upload (Peter, 10 Nov 2026: "Could you do this as a
 release-ios.sh in foss as soon as new things happen?"). It reads no recording and measures nothing: it is release
-tooling, as release.sh is. In order:
+tooling, as release.sh is. Since 2 Jan 2027 nothing in this repository runs it: the open source app has no testers, and
+build.yml only uploads. It stays because appstore.py imports its token and calls, and because an edition's own release
+scripts run it from their copy of this repository. In order:
 
   1. waits until App Store Connect has processed the build just uploaded (its version and build number), up to
      --wait minutes; a build Apple refuses (FAILED, INVALID) stops here;
