@@ -230,3 +230,14 @@ tempérament* → *Partition*, and *l'octave du tempérament* → *la partition*
 *Le tempérament d'abord* → *La partition d'abord*; *sourdine* → *coin* for a mute and *étouffées* for strings
 muted; *remontées de diapason* → *mises au diapason*; *corde simple* → *corde non filée*, one word for one
 thing.
+
+## 11. 2 January 2027 — the bass on 10:5, the tuner's switch
+
+| Word | German | French | Where |
+|---|---|---|---|
+| Bass on 10:5 (grands over 200 cm) | *Bass auf 10:5 (Flügel über 200 cm)* | *Basses en 10:5 (pianos à queue de plus de 200 cm)* | the switch where the octave types are set: Octaves, and Settings › Stretch |
+
+Named by what it does, with whom it is for in brackets; never "suggested" or *Vorschlag*, which were the sampling's
+words (§9, retired) and are not used for it. It is the tuner's statement about his piano, not the app's: the switch
+"Grand 210 cm or longer" of 31 October 2026 left on 9 November because a tester read its line as the app's idea of his
+upright.

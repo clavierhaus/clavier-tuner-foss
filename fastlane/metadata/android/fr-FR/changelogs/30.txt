@@ -1,0 +1,1 @@
+1.1.4 : Un interrupteur là où se règlent les types d’octave : Basses en 10:5 (pianos à queue de plus de 200 cm). Activé, les basses sont en 10:5 au lieu de 6:3. Il reste désactivé tant que vous ne l’activez pas, et la mesure ne change rien. Sous Octaves et, pour les nouveaux accords, sous Réglages › Étirement.

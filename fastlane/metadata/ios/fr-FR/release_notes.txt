@@ -1,6 +1,6 @@
-1.1.3
-Les basses restent comme vous les réglez.
+1.1.4
+Un interrupteur pour les basses des grands pianos à queue.
 
-- Terminé dans la mesure ne change plus le type d’octave des basses, et l’application n’en propose plus. Les basses restent en 6:3 ; sur les pianos à queue de plus de deux mètres, l’expérience plaide pour 10:5, à choisir sous Octaves.
-- Le choix du stroboscope : sur les touches où le stroboscope avance au rythme de la cheville, « Tous les partiels » était coupé. Il est de nouveau accessible.
-- L’aide dit où se règle le type d’octave des basses.
+- Basses en 10:5 (pianos à queue de plus de 200 cm) : un interrupteur là où se règlent les types d’octave, sous Octaves et, pour les nouveaux accords, sous Réglages › Étirement. Activé, les basses sont en 10:5 au lieu de 6:3. Il reste désactivé tant que vous ne l’activez pas.
+- Sinon, les basses restent comme vous les réglez : Terminé dans la mesure ne change pas leur type d’octave, et l’application n’en propose aucun.
+- L’aide dit où se trouve l’interrupteur et ce qu’il fait.

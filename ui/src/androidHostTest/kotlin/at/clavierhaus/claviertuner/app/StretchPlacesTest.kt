@@ -1,8 +1,13 @@
 package at.clavierhaus.claviertuner.app
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.performClick
 import at.clavierhaus.claviertuner.i18n.Strings
+import at.clavierhaus.claviertuner.settings.OctaveType
 import at.clavierhaus.claviertuner.settings.TunerSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -48,9 +53,10 @@ class StretchPlacesTest {
     }
 
     /**
-     * The window names no octave type for the bass and offers none to take (28 Dec 2026). Until that day it said what the
+     * The window suggests no octave type for the bass and offers none to take (28 Dec 2026). Until that day it said what the
      * sampling suggested, with Use beside it; the suggestion named 10:5 on every piano measured and left the screens
-     * (OctaveSuggestion's own note). The bass's type is the tuner's alone, chosen at its place.
+     * (OctaveSuggestion's own note). The bass's type is the tuner's alone: chosen at its place, or by his switch "Bass on
+     * 10:5" (2 Jan 2027, below), which says nothing of the sampling.
      */
     @Test fun theWindowSuggestsNoOctaveTypeForTheBass() {
         Strings.use("en")
@@ -59,6 +65,31 @@ class StretchPlacesTest {
         assertFalse(shows("Suggest", substring = true))
         assertFalse(shows("suggest", substring = true))
         assertFalse(shows("Use 10:5"))
+    }
+
+    /**
+     * The switch "Bass on 10:5" (Peter, 2 Jan 2027) stands in the window beside the six points', named by what it does, and
+     * off. Turned on it puts the bass's end and A2 on 10:5; turned off they are back on 6:3 and nothing else has moved.
+     * Without the switch the window has one switch, and this fails at the count.
+     */
+    @Test fun theBassSwitchIsOffUntilTurnedOnAndSetsTheBassAlone() {
+        Strings.use("en")
+        val six = base.withSixPoints(true)
+        val s = mutableStateOf(six)
+        rule.setContent { TuningInfoDialog(s.value, { change -> s.value = change(s.value) }, {}) }
+        rule.waitForIdle()
+        assertTrue("the switch is on the screen under its name", shows("Bass on 10:5 (grands over 200 cm)"))
+        assertFalse("off until the tuner turns it on", s.value.bassOnTenFive)
+        // the six points' switch, then the bass's
+        rule.onAllNodes(isToggleable()).assertCountEquals(2)
+        rule.onAllNodes(isToggleable())[1].performClick()
+        rule.waitForIdle()
+        assertEquals(OctaveType.O10_5, s.value.octaveBass)
+        assertEquals(listOf(OctaveType.O10_5, OctaveType.O2_1, OctaveType.O4_1), s.value.stretchPoints.sortedBy { it.midi }.map { it.type })
+        assertEquals(six.copy(octaveBass = s.value.octaveBass, stretchPoints = s.value.stretchPoints), s.value)
+        rule.onAllNodes(isToggleable())[1].performClick()
+        rule.waitForIdle()
+        assertEquals(six, s.value)
     }
 
     @Test fun theLineOverTheTuningScreenSaysAllSixTypes() {

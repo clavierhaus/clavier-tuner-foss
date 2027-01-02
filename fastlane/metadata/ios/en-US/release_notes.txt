@@ -1,6 +1,6 @@
-1.1.3
-The bass stays as you set it.
+1.1.4
+A switch for the bass of long grands.
 
-- Done in the sampling no longer changes the bass's octave type, and the app no longer suggests one. The bass stays on 6:3; on grands over two metres long, experience favours 10:5, which you choose under Octaves.
-- The strobe's choices: on keys where the strobe runs at the pin's pace, All partials was cut off. It can be reached again.
-- Help says where the bass's octave type is set.
+- Bass on 10:5 (grands over 200 cm): a switch where the octave types are set, under Octaves and, for new tunings, under Settings › Stretch. On, the bass stands on 10:5 in place of 6:3. It is off until you turn it on.
+- The bass otherwise stays as you set it: Done in the sampling does not change its octave type, and the app suggests none.
+- Help says where the switch is and what it does.

@@ -1,4 +1,7 @@
-1.1.3
+1.1.4
+
+New in 1.1.4
+- A switch where the octave types are set: Bass on 10:5 (grands over 200 cm). On, the bass stands on 10:5 in place of 6:3, at the lowest key and, with six points, at A2. It is off until you turn it on; the sampling changes nothing, and the app suggests nothing. Under Octaves on the edge, and under Settings › Stretch for new tunings.
 
 New in 1.1.3
 - Done in the sampling no longer changes the bass's octave type, and the app no longer suggests one. Measured on ten pianos, the suggestion named 10:5 on every one, small uprights included. The bass stays on 6:3 with the six points; on grands over two metres long, experience favours 10:5, chosen under Octaves.

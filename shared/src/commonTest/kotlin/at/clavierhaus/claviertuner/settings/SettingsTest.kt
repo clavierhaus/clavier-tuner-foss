@@ -246,4 +246,24 @@ class SettingsTest {
             assertEquals(2, s.regionOf(70))
         }
     }
+
+    /**
+     * The switch "Bass on 10:5" (2 Jan 2027) is the bass's octave type seen another way. Off on a new phone and on either
+     * preset; on, the bass's end and every place below the temperament octave stand on 10:5 and nothing else changes; off,
+     * they are back on 6:3. A type chosen by hand shows on it too: it has no state of its own.
+     */
+    @Test
+    fun bassOnTenFiveIsOffUntilTurnedOnAndChangesTheBassAlone() {
+        for (start in listOf(TunerSettings(), TunerSettings().withSixPoints(true), SettingsModel.NEW_PHONE)) {
+            assertEquals(false, start.bassOnTenFive, "off until the tuner turns it on")
+            val on = start.withBassOnTenFive(true)
+            assertEquals(true, on.bassOnTenFive)
+            assertEquals(OctaveType.O10_5, on.octaveBass)
+            assertEquals(start.stretchPoints.map { if (it.midi < start.temperamentLowMidi) OctaveType.O10_5 else it.type }, on.stretchPoints.map { it.type })
+            assertEquals(start.copy(octaveBass = on.octaveBass, stretchPoints = on.stretchPoints), on, "widths, middle and treble untouched")
+            assertEquals(start, on.withBassOnTenFive(false), "off, the bass is back on 6:3")
+        }
+        assertEquals(true, TunerSettings().copy(octaveBass = OctaveType.O10_5).bassOnTenFive)
+        assertEquals(false, TunerSettings().copy(octaveBass = OctaveType.O4_2).bassOnTenFive)
+    }
 }

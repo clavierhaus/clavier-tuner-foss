@@ -62,7 +62,7 @@ internal fun helpTopics(rangeFixed: Boolean, temperaments: Boolean, own: Map<Str
             named("settings.stretchDefault", "help.set.s2"),
             named("settings.matchWindow", "help.adv.s5", "settings.note.reading"),
         ),
-        t(K.settings_tab_stretch) to listOf(line("help.set.s4")),
+        t(K.settings_tab_stretch) to listOf(line("help.set.s4"), named("settings.bassTenFive", "settings.note.bassTenFive")),
         t(K.settings_tab_piano) to listOf(
             if (rangeFixed) named("settings.lowestKey", "settings.note.range") else named("settings.lowestKey", "help.set.s5"),
         ),

@@ -39,7 +39,8 @@ import at.clavierhaus.claviertuner.ui.WordButton
  *
  * It measures nothing: the step strip says which step is drawn, and the octaves' work shows the settings in force, as
  * TuningInfoDialog shows them. Until 28 Dec 2026 it also said which octave type the sampling suggested for the bass; no
- * screen suggests one since (OctaveSuggestion's own note).
+ * screen suggests one since (OctaveSuggestion's own note). The switch "Bass on 10:5" beside the presets is the tuner's
+ * (2 Jan 2027, BassTenFiveRow).
  */
 
 /**
@@ -106,6 +107,8 @@ internal fun OctavesWork(
                 Box(Modifier.weight(1f)) { Choices(stretchPresetLabels(), StretchPreset.of(s).ordinal) { i -> onChange { StretchPreset.entries[i].applyTo(it) } } }
                 InfoButton(t(K.settings_sixPoints), listOf(t(K.settings_stretchThreeNote), t(K.settings_stretchSixNote)).joinToString("\n\n"))
             }
+            // the bass on 10:5, the tuner's switch (2 Jan 2027; TuningInfo's BassTenFiveRow says what it is)
+            BassTenFiveRow(s, onChange)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // shrinks where the column is narrow ("Temperament octave" ran past it at 829 x 392, 25 Nov 2026)
                 TextBlock(listOf(t(K.settings_temperamentOctave)), Modifier.weight(1f), size = 15.sp, minSize = 10.sp, color = white)

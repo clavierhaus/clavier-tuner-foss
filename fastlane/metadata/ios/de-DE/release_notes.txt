@@ -1,6 +1,6 @@
-1.1.3
-Der Bass bleibt, wie Sie ihn einstellen.
+1.1.4
+Ein Schalter für den Bass langer Flügel.
 
-- Fertig im Vermessen ändert den Oktavtyp des Basses nicht mehr, und die App schlägt keinen mehr vor. Der Bass bleibt auf 6:3; auf Flügeln über zwei Meter Länge spricht die Erfahrung für 10:5, zu wählen unter Oktaven.
-- Die Auswahl des Strobes: Auf Tasten, auf denen der Strobe im Tempo des Stimmwirbels läuft, war „Alle Teiltöne“ abgeschnitten. Es ist wieder erreichbar.
-- Die Hilfe sagt, wo der Oktavtyp des Basses eingestellt wird.
+- Bass auf 10:5 (Flügel über 200 cm): ein Schalter bei den Oktavtypen, unter Oktaven und, für neue Stimmungen, unter Einstellungen › Spreizung. Ein steht der Bass auf 10:5 statt 6:3. Er ist aus, bis Sie ihn einschalten.
+- Sonst bleibt der Bass, wie Sie ihn einstellen: Fertig im Vermessen ändert seinen Oktavtyp nicht, und die App schlägt keinen vor.
+- Die Hilfe sagt, wo der Schalter steht und was er tut.

@@ -57,7 +57,8 @@ fun tuningInfoLine(s: TunerSettings, a4Hz: Double): String =
  * The window behind the line. [onChange] changes the settings in force; [onClose] closes it. From 10 Nov until 28 Dec 2026
  * its title's row said which octave type the sampling suggested for the bass, with a chip to take it; it names none since
  * (Peter, 28 Dec 2026, of 10:5 suggested on a small upright: "also stimmt unsere Bemessungsgrundlage nicht";
- * OctaveSuggestion's own note says what was measured).
+ * OctaveSuggestion's own note says what was measured). Since 2 Jan 2027 the switch "Bass on 10:5" stands beside the six
+ * points' ([BassTenFiveRow]): the tuner's, off until he turns it on, and nothing the sampling says.
  */
 @Composable
 fun TuningInfoDialog(
@@ -85,7 +86,14 @@ fun TuningInfoDialog(
             // switch for a grand of 210 cm or longer stood here until that day: the sampling is the piano's measure
             TextBlock(listOf(t(K.tuning_infoOrders)), Modifier.fillMaxWidth(), size = 14.sp, color = Color(Brand.WHITE_MUTED))
             Spacer(Modifier.height(4.dp))
-            SwitchRow(t(K.settings_sixPoints), s.hasPlaces, info = t(K.settings_note_sixPoints)) { on -> onChange { it.withSixPoints(on) } }
+            // the two switches share one row, so the window is no taller than it was: at its fullest, with the way back and
+            // the six places in it, it has to fit the smallest phone (LayoutCheckTest's "info six")
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(Modifier.weight(1f)) {
+                    SwitchRow(t(K.settings_sixPoints), s.hasPlaces, info = t(K.settings_note_sixPoints)) { on -> onChange { it.withSixPoints(on) } }
+                }
+                BassTenFiveRow(s, onChange, Modifier.weight(1f))
+            }
             Spacer(Modifier.height(8.dp))
             // with the six points on, the six places themselves stand here, where the three regions stood (Peter, 9 Nov
             // 2026: "it must be obvious for a tuner"): a switch alone left the table looking as it had
@@ -129,6 +137,27 @@ fun TuningInfoDialog(
                 )
             }
         }
+    }
+}
+
+/**
+ * The switch "Bass on 10:5 (grands over 200 cm)", wherever the octave types are set: this window, the octave types in the
+ * tuning screen's work, and Settings › Stretch (Peter, 2 Jan 2027, 09:42: "sollten 6:3 als default im Bass wählen, aber
+ * vielleicht wieder den Switch mit Flügel >200cm aund 10:5 als Empfehlung dafür angeben"; 09:47, to the switch as it
+ * stands here: "Ja"). It shows [TunerSettings.bassOnTenFive] and sets [TunerSettings.withBassOnTenFive]: the bass's octave
+ * type seen another way, with no state of its own, so the type chosen at the bass's place and this switch cannot say two
+ * things.
+ *
+ * It is named by what it does, and says whom it is for in its name: the switch "Grand 210 cm or longer" of 31 Oct 2026 left
+ * on 9 Nov because a tester read its line as the app's idea of his upright. Off until the tuner turns it on; no window
+ * opens with it by itself, and the sampling changes nothing. What it says is Peter's experience on grands of that length,
+ * which no measurement we hold contradicts; it is not read from the strings.
+ */
+@Composable
+fun BassTenFiveRow(s: TunerSettings, onChange: ((TunerSettings) -> TunerSettings) -> Unit, modifier: Modifier = Modifier) {
+    // one child of its parent, the row and the line under it together: a column that spaces its children leaves them whole
+    Column(modifier) {
+        SwitchRow(t(K.settings_bassTenFive), s.bassOnTenFive, info = t(K.settings_note_bassTenFive)) { on -> onChange { it.withBassOnTenFive(on) } }
     }
 }
 

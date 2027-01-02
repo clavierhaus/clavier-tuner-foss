@@ -65,8 +65,10 @@ the quick start.
   there; the tuning does not.
 - **The bass's octave type is yours.** A tuning starts on the six-point
   stretch with 6:3 in the bass, and the sampling does not change it. On
-  grands over two metres long, experience favours 10:5 in the bass: choose it
-  under Octaves. (Up to 1.1.2 the app took a type suggested by the sampling.
+  grands over 200 cm long, experience favours 10:5 in the bass: switch on
+  *Bass on 10:5* under Octaves, or under Settings › Stretch for new tunings.
+  The switch is off until you turn it on, and every octave type stays yours
+  to choose. (Up to 1.1.2 the app took a type suggested by the sampling.
   Measured on ten pianos, that suggestion named 10:5 on every one, small
   uprights included, and it was taken out.)
 - **Follows the key.** Strike a note and the screen is on it — the key is

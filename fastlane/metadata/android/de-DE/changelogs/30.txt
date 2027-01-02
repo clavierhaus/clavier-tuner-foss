@@ -1,0 +1,1 @@
+1.1.4: Ein Schalter bei den Oktavtypen: Bass auf 10:5 (Flügel über 200 cm). Ein steht der Bass auf 10:5 statt 6:3. Er ist aus, bis Sie ihn einschalten, und das Vermessen ändert nichts. Unter Oktaven und, für neue Stimmungen, unter Einstellungen › Spreizung.

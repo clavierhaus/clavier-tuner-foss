@@ -597,13 +597,26 @@ data class TunerSettings(
 
     /**
      * These settings with the bass on [type] (10 Nov 2026, the sampling's suggestion taken, OctaveSuggestion): the bass's
-     * end and every place below the temperament octave; the widths and the treble stay as they are. No screen calls it
-     * since 28 Dec 2026, when the suggestion left them (OctaveSuggestion).
+     * end and every place below the temperament octave; the widths and the treble stay as they are. No screen called it
+     * from 28 Dec 2026, when the suggestion left them (OctaveSuggestion), until 2 Jan 2027; since then the switch "Bass
+     * on 10:5" does ([withBassOnTenFive]).
      */
     fun withBassOctave(type: OctaveType): TunerSettings = copy(
         octaveBass = type,
         stretchPoints = stretchPoints.map { if (it.midi < temperamentLowMidi && type in BASS_OCTAVES) it.copy(type = type) else it },
     )
+
+    /**
+     * True while the bass's end stands on 10:5: what the switch "Bass on 10:5 (grands over 200 cm)" shows (Peter, 2 Jan
+     * 2027, 09:42: 6:3 the bass's default, "aber vielleicht wieder den Switch mit Flügel >200cm aund 10:5 als Empfehlung
+     * dafür angeben"; asked whether to build it named by what it does, off until he turns it on: "Ja"). It is the bass's
+     * octave type seen another way: nothing is stored for it, nothing is read from the strings, and no screen sets it by
+     * itself. The length is the tuner's to know; what the sampling measures tells no size (OctaveSuggestion's own note).
+     */
+    val bassOnTenFive: Boolean get() = octaveBass == OctaveType.O10_5
+
+    /** These settings with the switch "Bass on 10:5" [on] or off: the bass on 10:5, or back on 6:3, as [withBassOctave] sets it. */
+    fun withBassOnTenFive(on: Boolean): TunerSettings = withBassOctave(if (on) OctaveType.O10_5 else OctaveType.O6_3)
 
     /** These settings with the place at [point]'s key set to [point]; a key with no place adds none. */
     fun withPoint(point: StretchPoint): TunerSettings = copy(stretchPoints = stretchPoints.map { if (it.midi == point.midi) point else it })

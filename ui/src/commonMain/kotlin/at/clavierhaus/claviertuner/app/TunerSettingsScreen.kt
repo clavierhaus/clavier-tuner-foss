@@ -271,6 +271,9 @@ private fun stretchPages(s: TunerSettings, model: SettingsModel): List<SettingsP
             ChoiceRow(t(K.settings_stretchPoints), stretchPresetLabels(), StretchPreset.of(s).ordinal) { i ->
                 model.update { StretchPreset.entries[i].applyTo(it) }
             }
+            // the bass on 10:5 for new tunings, under the preset it sits on: a preset chosen afterwards puts the bass back
+            // on 6:3, and the switch shows it (2 Jan 2027, BassTenFiveRow)
+            BassTenFiveRow(s, { change -> model.update(change) })
             TextBlock(listOf(t(K.settings_stretchBoth)), Modifier.fillMaxWidth(), size = 14.sp, color = Color(Brand.WHITE_MUTED))
         },
         right = { TextBlock(listOf(t(K.settings_stretchThreeNote), t(K.settings_stretchSixNote)), Modifier.fillMaxSize(), size = 14.sp, color = Color(Brand.WHITE_MUTED)) })

@@ -7,6 +7,33 @@ reconstructed from the commit history that day.
 
 ## Unreleased
 
+## 1.1.4 -- 2027-01-02
+
+Staged in the session as 1.1.4 (code 30) on 2 Jan 2027, on Peter's word of that morning (09:47, asked whether to build
+the switch below, first here as 1.1.4: "Ja"). For the tuner: a switch, Bass on 10:5 (grands over 200 cm), where the
+octave types are set, off until he turns it on. The iPhone's version and what its testers read say 1.1.4 with Android.
+Notes for Play and F-Droid in English, German and French (changelogs/30.txt). Which version the App Store holds was not
+read that day: its What's New is written against 1.1.3 and says how the bass behaves, which is true from any earlier
+version. Released from the X1 with `./scripts/release-fdroid.sh --version 1.1.4`.
+
+### 2027-01-02
+- **Bass on 10:5 (grands over 200 cm): a switch where the octave types are set** (Peter, 09:42: the bass stays on 6:3,
+  "aber vielleicht wieder den Switch mit Flügel >200cm aund 10:5 als Empfehlung dafür angeben"; 09:47, to the switch
+  as it is built here: "Ja"). It stands under Octaves, in the window of the A4 and sampling pages beside the six
+  points' switch and among the octave types on the tuning screen, and under Settings › Stretch for new tunings. On,
+  the bass's end and, with six points, A2 stand on 10:5; off, on 6:3. It is the bass's octave type seen another way
+  and keeps nothing of its own (`TunerSettings.bassOnTenFive`, `withBassOnTenFive`; the row is `BassTenFiveRow`): a
+  type chosen at the bass's place shows on it, and a preset chosen afterwards puts the bass back on 6:3. Off until
+  the tuner turns it on; no window opens by itself, and the sampling changes nothing, as since 1.1.3. It is named by
+  what it does: the switch "Grand 210 cm or longer" of 31 Oct 2026 left on 9 Nov because a tester read its line as
+  the app's idea of his upright. What it says is experience on grands of that length; nothing is read from the
+  strings for it, and the app still suggests nothing from the sampling. In the window the two switches share one row,
+  so the window is no taller than it was. Help: Octave types and stretch › The bass says where the switch is
+  (`help.oct.s2`), and Settings › Stretch names it and says what it does (`settings.note.bassTenFive`), in English,
+  German and French. Tests: `SettingsTest.bassOnTenFiveIsOffUntilTurnedOnAndChangesTheBassAlone` and
+  `StretchPlacesTest.theBassSwitchIsOffUntilTurnedOnAndSetsTheBassAlone`. Not compiled in the session, and the
+  layout check has not drawn it: unverified until the X1 or GitHub builds it.
+
 ### 2026-12-29
 - **The iPhone is built on Peter's word only.** A push to `main` starts the Android checks alone (the core suite, the
   screens' tests, the APK, and the check that both phones carry one version number); the TestFlight build runs when it

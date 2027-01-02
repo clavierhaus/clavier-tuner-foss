@@ -1,0 +1,1 @@
+1.1.4: A switch where the octave types are set: Bass on 10:5 (grands over 200 cm). On, the bass stands on 10:5 in place of 6:3. It is off until you turn it on, and the sampling changes nothing. Under Octaves, and under Settings › Stretch for new tunings.
